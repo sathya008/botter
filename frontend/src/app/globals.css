@@ -1,0 +1,334 @@
+body {
+  --bg-color: linear-gradient(
+    90deg,
+    #04041e 5%,
+    rgb(35, 35, 89) 24%,
+    #000000 100%
+  );
+  background: var(--bg-color);
+  font-family: "DM Sans", Arial, sans-serif;
+}
+
+.bg-color {
+  background: linear-gradient(
+    to bottom,
+    rgba(232, 247, 252, 1) 0%,
+    rgba(249, 249, 249, 1) 100%
+  );
+}
+
+.machine {
+  width: 12vw;
+  fill: #000000;
+}
+
+.small-shadow,
+.medium-shadow,
+.large-shadow {
+  fill: rgba(0, 0, 0, 0.05);
+}
+
+.small {
+  -webkit-animation: counter-rotation 2.5s infinite linear;
+  -moz-animation: counter-rotation 2.5s infinite linear;
+  -o-animation: counter-rotation 2.5s infinite linear;
+  animation: counter-rotation 2.5s infinite linear;
+  -webkit-transform-origin: 100.136px 225.345px;
+  -ms-transform-origin: 100.136px 225.345px;
+  transform-origin: 100.136px 225.345px;
+}
+
+.small-shadow {
+  -webkit-animation: counter-rotation 2.5s infinite linear;
+  -moz-animation: counter-rotation 2.5s infinite linear;
+  -o-animation: counter-rotation 2.5s infinite linear;
+  animation: counter-rotation 2.5s infinite linear;
+  -webkit-transform-origin: 110.136px 235.345px;
+  -ms-transform-origin: 110.136px 235.345px;
+  transform-origin: 110.136px 235.345px;
+}
+
+.medium {
+  -webkit-animation: rotation 3.75s infinite linear;
+  -moz-animation: rotation 3.75s infinite linear;
+  -o-animation: rotation 3.75s infinite linear;
+  animation: rotation 3.75s infinite linear;
+  -webkit-transform-origin: 254.675px 379.447px;
+  -ms-transform-origin: 254.675px 379.447px;
+  transform-origin: 254.675px 379.447px;
+}
+
+.medium-shadow {
+  -webkit-animation: rotation 3.75s infinite linear;
+  -moz-animation: rotation 3.75s infinite linear;
+  -o-animation: rotation 3.75s infinite linear;
+  animation: rotation 3.75s infinite linear;
+  -webkit-transform-origin: 264.675px 389.447px;
+  -ms-transform-origin: 264.675px 389.447px;
+  transform-origin: 264.675px 389.447px;
+}
+
+.large {
+  -webkit-animation: counter-rotation 5s infinite linear;
+  -moz-animation: counter-rotation 5s infinite linear;
+  -o-animation: counter-rotation 5s infinite linear;
+  animation: counter-rotation 5s infinite linear;
+  -webkit-transform-origin: 461.37px 173.694px;
+  -ms-transform-origin: 461.37px 173.694px;
+  transform-origin: 461.37px 173.694px;
+}
+
+.large-shadow {
+  -webkit-animation: counter-rotation 5s infinite linear;
+  -moz-animation: counter-rotation 5s infinite linear;
+  -o-animation: counter-rotation 5s infinite linear;
+  animation: counter-rotation 5s infinite linear;
+  -webkit-transform-origin: 471.37px 183.694px;
+  -ms-transform-origin: 471.37px 183.694px;
+  transform-origin: 471.37px 183.694px;
+}
+
+@-webkit-keyframes rotation {
+  from {
+    -webkit-transform: rotate(0deg);
+  }
+  to {
+    -webkit-transform: rotate(359deg);
+  }
+}
+@-moz-keyframes rotation {
+  from {
+    -moz-transform: rotate(0deg);
+  }
+  to {
+    -moz-transform: rotate(359deg);
+  }
+}
+@-o-keyframes rotation {
+  from {
+    -o-transform: rotate(0deg);
+  }
+  to {
+    -o-transform: rotate(359deg);
+  }
+}
+@keyframes rotation {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(359deg);
+  }
+}
+
+@-webkit-keyframes counter-rotation {
+  from {
+    -webkit-transform: rotate(359deg);
+  }
+  to {
+    -webkit-transform: rotate(0deg);
+  }
+}
+@-moz-keyframes counter-rotation {
+  from {
+    -moz-transform: rotate(359deg);
+  }
+  to {
+    -moz-transform: rotate(0deg);
+  }
+}
+@-o-keyframes counter-rotation {
+  from {
+    -o-transform: rotate(359deg);
+  }
+  to {
+    -o-transform: rotate(0deg);
+  }
+}
+@keyframes counter-rotation {
+  from {
+    transform: rotate(359deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.logo-cover {
+  position: relative;
+  height: 6vh;
+  width: 10vw;
+  margin: 0 auto;
+}
+
+@media only screen and (max-width: 768px) {
+  .logo-cover {
+    width: 30vw;
+  }
+}
+
+.custom-container-fluid {
+  --bs-gutter-x: 10rem !important;
+}
+
+/* .dropdown-nav:hover > .dropdown-nav-menu {
+  display: block;
+}
+
+.dropdown-nav > .dropdown-nav-toggle:active {
+  pointer-events: none;
+} */
+.navbar:hover {
+  background: black;
+  color: white;
+}
+.navbar {
+  background: rgba(6, 6, 6, 0.292);
+}
+
+@media only screen and (max-width: 768px) {
+  .custom-container-fluid {
+    --bs-gutter-x: 0.5rem !important;
+  }
+}
+
+.nav-dropdown-menu {
+  background: #000000 !important;
+}
+
+.nav-dropdown-item {
+  background: #000000 !important;
+  color: var(--bs-nav-link-color) !important;
+  font-size: 0.9rem;
+}
+
+.nav-dropdown-item:hover {
+  background: #000000 !important;
+  color: rgb(59, 59, 236) !important;
+}
+
+.carousel-caption {
+  top: 0rem !important;
+  color: #fff !important;
+  text-align: left !important;
+  right: 0% !important;
+  left: 0% !important;
+  padding-top: 0% !important;
+  bottom: 0rem !important;
+  padding-bottom: 0rem !important;
+}
+
+.navbar-nav .nav-link {
+  color: #fff;
+}
+.dropend .dropdown-toggle {
+  color: salmon;
+  margin-left: 1em;
+}
+.dropdown-item:hover {
+  background-color: lightsalmon;
+  color: #fff;
+}
+.dropdown .dropdown-menu {
+  display: none;
+}
+.dropdown:hover > .dropdown-menu,
+.dropend:hover > .dropdown-menu {
+  display: block;
+  margin-top: 0.125em;
+  margin-left: 0.125em;
+}
+@media screen and (min-width: 769px) {
+  .dropend:hover > .dropdown-menu {
+    position: absolute;
+    top: 0;
+    left: 100%;
+  }
+  .dropend .dropdown-toggle {
+    margin-left: 0.5em;
+  }
+}
+
+.nav-dropdown-w-50vw {
+  width: 50vw;
+}
+
+.pink_text {
+  background: linear-gradient(
+    88deg,
+    #ffa37b -11.16%,
+    #fa6bbe 46.95%,
+    #732bf7 94.89%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.body-black-bg {
+  background: linear-gradient(360deg, black, transparent);
+}
+
+.text-color-white {
+  color: white !important;
+}
+
+.no-border {
+  border: 0;
+  box-shadow: none; /* You may want to include this as bootstrap applies these styles too */
+}
+
+.form-floating .form-control,
+.form-floating .form-select {
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid #000;
+  padding-left: 0.2em;
+}
+.form-floating .form-control:focus,
+.form-floating .form-select:focus {
+  box-shadow: none;
+  border-bottom: 2px solid blue;
+}
+.form-floating .form-control:focus + label,
+.form-floating .form-select:focus + label {
+  color: blue;
+}
+.form-floating .form-control + label,
+.form-floating .form-select + label {
+  padding-left: 0;
+  transition: all 0.5s;
+}
+.btn-outline-primary {
+  color: blue;
+  border-color: blue;
+  border-radius: 0;
+}
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background-color: blue;
+  color: #fff;
+  box-shadow: 0 4px 6px rgba(22, 22, 26, 0.18);
+}
+
+input,
+input[type="password"],
+input[type="search"] {
+  cursor: auto;
+}
+
+.fa-facebook-square:hover {
+  background: linear-gradient(
+    88deg,
+    #ffa37b -11.16%,
+    #fa6bbe 46.95%,
+    #732bf7 94.89%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+a {
+  text-decoration: none !important;
+}

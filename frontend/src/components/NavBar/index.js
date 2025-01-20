@@ -1,0 +1,251 @@
+import { headers } from "next/headers";
+import CustomImage from "../custom/Image";
+import styles from "./styles.module.css";
+import OutLinedButton from "../custom/OutLinedButton";
+import Link from "next/link";
+
+export const SERVICES = [
+  "Marketing Subscription",
+  "Predictive Market Analysis",
+  "Social Media",
+  "Branding",
+  "Lead Generation",
+  "Web Development",
+  "Tech Development",
+];
+
+export const INDUSTRIES = [
+  {
+    name: "B2B Businesses",
+    child: [
+      {
+        name: "B2B Email Marketing",
+      },
+      {
+        name: "SEO",
+      },
+      {
+        name: "Linkedin Outreach",
+      },
+      {
+        name: "Market Analysis",
+      },
+    ],
+  },
+  {
+    name: "Large Companies",
+    child: [
+      {
+        name: "Large Companies LinkedIn Outreach",
+      },
+      {
+        name: "Large Companies Though Leader Page management",
+      },
+      {
+        name: "Large Companies Social Media",
+      },
+      {
+        name: "Large Companies newsletter",
+      },
+    ],
+  },
+  {
+    name: "Small Business",
+    child: [
+      {
+        name: "Small Business Linkedin Outreach",
+      },
+      {
+        name: "Small Business Go to market Strategy",
+      },
+      {
+        name: "Small Business Predictive Market Analysis",
+      },
+    ],
+  },
+  {
+    name: "SaaS",
+    child: [],
+  },
+];
+
+export const COMPANY = [
+  {
+    name: "About",
+    link: "about-us",
+  },
+  {
+    name: "Blog",
+    link: "blogs",
+  },
+  {
+    name: "Contact",
+    link: "contact-us",
+  },
+];
+
+const NavBar = async () => {
+  const headersList = await headers();
+  return (
+    <nav className="navbar navbar-dark navbar-expand-sm sticky-top">
+      <div className="container-fluid custom-container-fluid">
+        <Link href="/">
+          <div className="navbar-brand">
+            <CustomImage
+              src={"/bot-logo-white.png"}
+              wrapperClss={styles.logo_img_container}
+              height="auto"
+              width="8vw"
+            />
+          </div>
+        </Link>
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarText"
+          aria-controls="navbarText"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
+
+        <div className="collapse navbar-collapse" id="navbarText">
+          <ul className="navbar-nav me-auto mb-2 mb-lg-0 m-auto">
+            <li className={`nav-item dropdown dropdown-nav px-1`}>
+              <a
+                className="nav-link dropdown-toggle dropdown-nav-toggle"
+                href="#"
+                id="servicesDropDown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Services
+              </a>
+              <ul
+                className="dropdown-menu dropdown-nav-menu nav-dropdown-menu"
+                aria-labelledby="servicesDropDown"
+              >
+                {SERVICES.map((service, serviceIndex) => {
+                  return (
+                    <li key={`service-${serviceIndex}`}>
+                      <Link href={`/services/${service}`}>
+                        <span
+                          className="dropdown-item nav-dropdown-item"
+                          href={`/services/${service}`}
+                        >
+                          {service}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </li>
+            <li className={`nav-item dropdown dropdown-nav px-1`}>
+              <a
+                className="nav-link dropdown-toggle dropdown-nav-toggle"
+                href="#"
+                id="industriesDropDown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Industries
+              </a>
+              <ul
+                className="dropdown-menu dropdown-nav-menu nav-dropdown-menu w-auto"
+                aria-labelledby="industriesDropDown"
+              >
+                {INDUSTRIES.map((industry, industryIndex) => {
+                  return (
+                    <li key={`industry-${industryIndex}`}>
+                      <a className="dropdown-item nav-dropdown-item" href="#">
+                        {industry.name}
+                      </a>
+
+                      <div className="row px-5">
+                        {industry.child.map(
+                          (industryBusiness, industryBusinessIdx) => {
+                            return (
+                              <div
+                                className="col-sm-12"
+                                key={`${industryIndex}-${industryBusinessIdx}-${industryBusiness.name}`}
+                              >
+                                <Link
+                                  href={`/industries/${industryBusiness.name}`}
+                                >
+                                  <span className="dropdown-item nav-dropdown-item">
+                                    {industryBusiness.name}
+                                  </span>
+                                </Link>
+                              </div>
+                            );
+                          }
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </li>
+            <li className="nav-item px-1">
+              <a className="nav-link" href="#">
+                Success Stories
+              </a>
+            </li>
+            <li className="nav-item px-1">
+              <a className="nav-link" href="#">
+                Our People
+              </a>
+            </li>
+            <li className="nav-item px-1">
+              <a className="nav-link" href="#">
+                Pricing
+              </a>
+            </li>
+
+            <li className={`nav-item dropdown dropdown-nav px-1`}>
+              <a
+                className="nav-link dropdown-toggle dropdown-nav-toggle"
+                href="#"
+                id="companyDropDown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Company
+              </a>
+              <ul
+                className="dropdown-menu dropdown-nav-menu nav-dropdown-menu"
+                aria-labelledby="companyDropDown"
+              >
+                {COMPANY?.map((companyMenu, companyMenuIdx) => {
+                  return (
+                    <li key={`${companyMenuIdx}-company`}>
+                      <Link href={`/${companyMenu.link}`}>
+                        <span className="dropdown-item nav-dropdown-item">
+                          {companyMenu.name}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </li>
+            <li className="nav-item px-1">
+              <a className="nav-link" href="#">
+                Events
+              </a>
+            </li>
+          </ul>
+          <OutLinedButton />
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default NavBar;
