@@ -4,8 +4,10 @@ import style from "./styles.module.css";
 
 const OurExpertArticle = () => {
   return (
-    <div className={`container-fluid custom-container-fluid`}>
-      <h1 className={`${style.article_heading} pink_text`}>Our Articles</h1>
+    <div className={`container-fluid custom-container-fluid pt-5`}>
+      <h1 className={`${style.article_heading} pink_text pt-2`}>
+        Our Articles
+      </h1>
       <div className="row g-4">
         {[1, 2, 3, 4, 5, 6].map((blog, blogIdx) => {
           return (

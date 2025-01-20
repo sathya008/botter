@@ -1,4 +1,5 @@
 import Banner from "@/components/Banner";
+import MarketingSubscriptionCard from "@/components/MarketingSubscriptionCard";
 import OurExpertArticle from "@/components/OurExpertArticle";
 
 // const fetchPosts = async () => {
@@ -22,6 +23,7 @@ const HomePage = async () => {
     <>
       <Banner />
       <OurExpertArticle />
+      <MarketingSubscriptionCard />
     </>
   );
 };
