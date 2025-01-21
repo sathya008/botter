@@ -1,8 +1,8 @@
 import { headers } from "next/headers";
 import CustomImage from "../custom/Image";
 import styles from "./styles.module.css";
-import OutLinedButton from "../custom/OutLinedButton";
 import Link from "next/link";
+import ContactUsBtn from "../Btn/ContactUs";
 
 export const SERVICES = [
   "Marketing Subscription",
@@ -202,9 +202,9 @@ const NavBar = async () => {
               </a>
             </li>
             <li className="nav-item px-1">
-              <a className="nav-link" href="#">
-                Pricing
-              </a>
+              <Link href={`/pricing`}>
+                <span className="nav-link">Pricing</span>
+              </Link>
             </li>
 
             <li className={`nav-item dropdown dropdown-nav px-1`}>
@@ -241,7 +241,7 @@ const NavBar = async () => {
               </a>
             </li>
           </ul>
-          <OutLinedButton />
+          <ContactUsBtn />
         </div>
       </div>
     </nav>

@@ -15,7 +15,7 @@ const OurExpertArticle = () => {
               <div className={`${style.article_bg}`}>
                 <div className="p-3 border border-1 rounded-3">
                   <div className="px-3">
-                    <span class="badge bg-primary">Primary</span>
+                    <span className="badge bg-primary">Primary</span>
                   </div>
                   <div className="p-3 border-1 rounded-1">
                     <CustomImage src={`/blog/image.png`} />

@@ -1,35 +1,35 @@
 import styles from "./styles.module.css";
 
 const BitCoin = () => {
-  return <i class="fa fa-btc" aria-hidden="true"></i>;
+  return <i className="fa fa-btc" aria-hidden="true"></i>;
 };
 
 const SaaS = () => {
-  return <i class="fa fa-sitemap" aria-hidden="true"></i>;
+  return <i className="fa fa-sitemap" aria-hidden="true"></i>;
 };
 
 const B2B = () => {
-  return <i class="fa fa-briefcase" aria-hidden="true"></i>;
+  return <i className="fa fa-briefcase" aria-hidden="true"></i>;
 };
 
 const Game = () => {
-  return <i class="fa fa-gamepad" aria-hidden="true"></i>;
+  return <i className="fa fa-gamepad" aria-hidden="true"></i>;
 };
 
 const Software = () => {
-  return <i class="fa fa-code" aria-hidden="true"></i>;
+  return <i className="fa fa-code" aria-hidden="true"></i>;
 };
 
 const Small = () => {
-  return <i class="fa fa-compress" aria-hidden="true"></i>;
+  return <i className="fa fa-compress" aria-hidden="true"></i>;
 };
 
 const StartUp = () => {
-  return <i class="fa fa-space-shuttle" aria-hidden="true"></i>;
+  return <i className="fa fa-space-shuttle" aria-hidden="true"></i>;
 };
 
 const Dollar = () => {
-  return <i class="fa fa-usd" aria-hidden="true"></i>;
+  return <i className="fa fa-usd" aria-hidden="true"></i>;
 };
 
 const DATA = [
@@ -110,7 +110,7 @@ const DATA = [
 const MarketingSubscriptionCard = () => {
   return (
     <div
-      class={`container-fluid custom-container-fluid ${styles.subscription_container}`}
+      className={`container-fluid custom-container-fluid ${styles.subscription_container}`}
     >
       <div className={`text-center ${styles.subscription_title} m-auto`}>
         Get a full marketing department by subscription in your industry
@@ -119,15 +119,15 @@ const MarketingSubscriptionCard = () => {
         All marketing services in one package with successfull experience in
         your niche
       </div>
-      <div class="row">
+      <div className="row">
         {DATA.map((marketing, marketingIdx) => {
           return (
             <div
-              class="col-lg-3 col-md-4 col-12 py-4"
+              className="col-lg-3 col-md-4 col-12 py-4"
               key={`marketing-${marketingIdx}`}
             >
               <div
-                class={`h-100 p-4 border border-1 rounded-3 ${styles.subscription_wrapper}`}
+                className={`h-100 p-4 border border-1 rounded-3 ${styles.subscription_wrapper}`}
               >
                 <div className={`${styles.subscription_icon}`}>
                   {marketing.icon}

@@ -1,0 +1,79 @@
+.pricing_page_wrapper {
+  background: linear-gradient(
+    88deg,
+    #3500aa -11.16%,
+    #004a59 46.95%,
+    #160338 94.89%
+  );
+}
+
+.pricing_container {
+  padding-top: 5%;
+  padding-bottom: 5%;
+}
+
+.pricing_title {
+  font-size: 4rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.pricing_sub_title {
+  width: 50%;
+  margin: 0 auto;
+}
+
+.subscription_container {
+  padding-top: 8%;
+  padding-bottom: 5%;
+}
+
+.plan_wrapper {
+  color: white;
+  width: 90%;
+  margin: 0 auto;
+  padding: 0 10%;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.plan_wrapper:hover {
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.721);
+}
+
+.plan_type {
+  font-size: 0.9rem;
+}
+
+.plan_name {
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+.time_label {
+  color: #a1a1a9;
+  font-size: 1rem;
+}
+
+.plan_type_content {
+  border-color: #ffffff !important;
+}
+
+.plan_pricing {
+  font-size: 1.5rem;
+  color: white;
+}
+
+.plan_per_hr {
+  font-size: 1rem;
+  color: #a1a1a9;
+}
+
+.price_bg_first {
+  background: radial-gradient(circle 20vh at 47% 3%, #00bffb, #0000);
+}
+
+.price_bg_second {
+  background: radial-gradient(circle 20vh at 47% 3%, #e3d6ff, #1b022e00);
+}

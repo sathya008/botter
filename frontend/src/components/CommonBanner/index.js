@@ -42,7 +42,7 @@ const CommonBanner = () => {
                   <div className="col-md-6 d-flex align-items-center justify-content-center py-3">
                     Meet Bot Promo
                     <i
-                      class="fa fa-chevron-circle-right px-4"
+                      className="fa fa-chevron-circle-right px-4"
                       aria-hidden="true"
                     ></i>
                   </div>

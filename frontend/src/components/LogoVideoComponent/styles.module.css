@@ -1,0 +1,9 @@
+.video_wrapper {
+  position: fixed;
+  width: 20vw;
+  bottom: 2%;
+  right: 1%;
+  color: white;
+  border-radius: 2%;
+  z-index: 1;
+}
