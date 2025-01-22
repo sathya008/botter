@@ -113,3 +113,27 @@
 .banner_services_wrapper_content {
   font-size: 1rem;
 }
+
+.banner_services_tile {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+
+  -webkit-mask-image: -webkit-linear-gradient(
+    0deg,
+    transparent,
+    #121212 50%,
+    #121212 50%,
+    transparent
+  );
+  mask-image: -webkit-linear-gradient(
+    0deg,
+    transparent,
+    #121212 50%,
+    #121212 50%,
+    transparent
+  );
+}
+
+.services_control_icons {
+  font-size: 3rem;
+}

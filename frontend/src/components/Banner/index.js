@@ -5,7 +5,7 @@ import styles from "./styles.module.css";
 import CustomImage from "../custom/Image";
 import CustomButton from "../custom/CustomButton";
 import BookDemoBtn from "../BookDemoBtn";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 const BANNER_SERVICES = [
   {
@@ -31,12 +31,17 @@ const BANNER_SERVICES = [
 ];
 
 const Banner = () => {
+  const bannerServicesRef = useRef();
   useEffect(() => {
     document.body.style.setProperty(
       "--bg-color",
       "linear-gradient(90deg, #04041e 5%,rgb(35, 35, 89) 24%, #000000 100%)"
     );
   }, []);
+
+  const scrollBannerServices = (scrollOffset) => {
+    bannerServicesRef.current.scrollLeft += scrollOffset;
+  };
 
   return (
     <div className={`container-fluid custom-container-fluid`}>
@@ -46,28 +51,6 @@ const Banner = () => {
         data-bs-ride="carousel"
         style={{ height: "90vh" }}
       >
-        <div className="carousel-indicators">
-          <button
-            type="button"
-            data-bs-target="#carouselExampleDark"
-            data-bs-slide-to="0"
-            className="active"
-            aria-current="true"
-            aria-label="Slide 1"
-          ></button>
-          <button
-            type="button"
-            data-bs-target="#carouselExampleDark"
-            data-bs-slide-to="1"
-            aria-label="Slide 2"
-          ></button>
-          <button
-            type="button"
-            data-bs-target="#carouselExampleDark"
-            data-bs-slide-to="2"
-            aria-label="Slide 3"
-          ></button>
-        </div>
         <div
           className={`carousel-inner ${styles.carousel_inner} d-flex align-items-center`}
         >
@@ -95,7 +78,10 @@ const Banner = () => {
                     <BookDemoBtn />
                   </div>
                 </div>
-                <div className="d-flex overflow-auto pt-5 gap-5">
+                <div
+                  className={`d-flex overflow-auto pt-5 gap-5 ${styles.banner_services_tile}`}
+                  ref={bannerServicesRef}
+                >
                   {BANNER_SERVICES.map((bannerObj, dataIdx) => {
                     return (
                       <div
@@ -118,34 +104,24 @@ const Banner = () => {
                     );
                   })}
                 </div>
+                <div
+                  className={`text-center ${styles.services_control_icons} text-white`}
+                >
+                  <i
+                    class="fa fa-chevron-circle-left px-2 cursor-pointer"
+                    aria-hidden="true"
+                    onClick={() => scrollBannerServices(-100)}
+                  ></i>
+                  <i
+                    class="fa fa-chevron-circle-right px-2 cursor-pointer"
+                    aria-hidden="true"
+                    onClick={() => scrollBannerServices(100)}
+                  ></i>
+                </div>
               </div>
             </div>
           </div>
         </div>
-        {/* <button
-          className="carousel-control-prev"
-          type="button"
-          data-bs-target="#carouselExampleDark"
-          data-bs-slide="prev"
-        >
-          <span
-            className="carousel-control-prev-icon"
-            aria-hidden="true"
-          ></span>
-          <span className="visually-hidden">Previous</span>
-        </button>
-        <button
-          className="carousel-control-next"
-          type="button"
-          data-bs-target="#carouselExampleDark"
-          data-bs-slide="next"
-        >
-          <span
-            className="carousel-control-next-icon"
-            aria-hidden="true"
-          ></span>
-          <span className="visually-hidden">Next</span>
-        </button> */}
       </div>
     </div>
   );

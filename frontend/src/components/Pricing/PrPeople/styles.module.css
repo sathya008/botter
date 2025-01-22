@@ -1,0 +1,48 @@
+.pricing_people_tile {
+  border: 0.1rem solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.9rem;
+  padding: 2%;
+  background: #232246;
+  color: white;
+
+  width: calc(20% - 30px);
+  min-width: calc(20% - 30px);
+}
+
+.pricing_people_tile_title {
+  font-size: 5rem;
+}
+
+.pricing_people_tile_sub_title {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.pricing_people_tile_sub_description {
+  font-size: 1rem;
+  font-weight: 100;
+}
+
+.pr_people_wrapper {
+  -webkit-mask-image: -webkit-linear-gradient(
+    0deg,
+    transparent,
+    #121212 50%,
+    #121212 50%,
+    transparent
+  );
+  mask-image: -webkit-linear-gradient(
+    0deg,
+    transparent,
+    #121212 50%,
+    #121212 50%,
+    transparent
+  );
+
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+.pr_control_icons {
+  font-size: 3rem;
+}

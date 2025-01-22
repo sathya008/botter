@@ -1,5 +1,6 @@
 import ContactUsBtn from "@/components/Btn/ContactUs";
 import styles from "./style.module.css";
+import PrPeople from "@/components/Pricing/PrPeople";
 
 const DATA = [
   {
@@ -28,10 +29,25 @@ const DATA = [
   },
 ];
 
+const STRATEGIES = [
+  {
+    name: "Social Media Strategies",
+    description:
+      "Make waves on social with smart, engaging content that keeps your audience hooked.",
+  },
+  {
+    name: "Website Development",
+    description:
+      "Make your online home inviting with feature-packed websites that turn visitors into customers.",
+  },
+];
+
 const Pricing = () => {
   return (
-    <div className={styles.pricing_page_wrapper}>
-      <div className={`container ${styles.pricing_container}`}>
+    <div
+      className={`${styles.pricing_page_wrapper} ${styles.pricing_page_planet}`}
+    >
+      <div className={`container ${styles.pricing_container} `}>
         <div
           className={`text-white text-center m-auto ${styles.pricing_title}`}
         >
@@ -86,7 +102,44 @@ const Pricing = () => {
             );
           })}
         </div>
+        <div className="py-5">
+          <div className={`${styles.pricing_services_wrapper_title} lh-sm`}>
+            <div className="pink_text text-center fw-bolder fs-1">
+              All the marketing muscle
+            </div>
+            <div className="text-center text-white fw-bolder fs-1">
+              you'll ever need
+            </div>
+            <div className="text-white text-center pb-5">
+              Digital marketing & Branding and design
+            </div>
+          </div>
+
+          <div
+            className={`row g-0 ${styles.pricing_services_wrapper} p-3 py-5 border border-1 rounded-3`}
+          >
+            {[0, 1, 0, 1].map((item, itemIdx) => {
+              return [0, 1, 0, 1].map((childItem, childItemIdx) => {
+                return (
+                  <div className={`col-md-3 col-12 text-white pt-2`}>
+                    <div className={`${styles.pricing_services_title}`}>
+                      <i
+                        class="fa fa-medium px-2 pink_text"
+                        aria-hidden="true"
+                      ></i>
+                      {STRATEGIES[childItem].name}
+                    </div>
+                    <div className={`${styles.pricing_services_description}`}>
+                      {STRATEGIES[childItem].description}
+                    </div>
+                  </div>
+                );
+              });
+            })}
+          </div>
+        </div>
       </div>
+      <PrPeople />
     </div>
   );
 };

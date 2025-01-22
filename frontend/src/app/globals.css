@@ -336,3 +336,7 @@ a {
 .cursor-pointer {
   cursor: pointer;
 }
+
+.border_bottom_light {
+  border-bottom: 0.5px solid #a1a1a9;
+}
