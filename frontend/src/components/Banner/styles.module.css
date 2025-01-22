@@ -132,6 +132,7 @@
     #121212 50%,
     transparent
   );
+  scroll-behavior: smooth;
 }
 
 .services_control_icons {

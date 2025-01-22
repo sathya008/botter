@@ -28,7 +28,7 @@ const Footer = () => {
                 key={`services-footer-${serviceIdx}`}
               >
                 <a className="dropdown-item nav-dropdown-item" href="#">
-                  {service}
+                  {service?.name}
                 </a>
               </div>
             );

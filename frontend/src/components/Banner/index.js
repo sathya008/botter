@@ -49,7 +49,7 @@ const Banner = () => {
         id="carouselExampleDark"
         className="carousel carousel-dark slide"
         data-bs-ride="carousel"
-        style={{ height: "90vh" }}
+        style={{ height: "100vh" }}
       >
         <div
           className={`carousel-inner ${styles.carousel_inner} d-flex align-items-center`}

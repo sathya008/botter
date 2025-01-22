@@ -340,3 +340,60 @@ a {
 .border_bottom_light {
   border-bottom: 0.5px solid #a1a1a9;
 }
+
+.hide-scroll {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+  scroll-behavior: smooth;
+}
+
+.accordion-item {
+  background: transparent !important;
+  color: white !important;
+}
+
+.accordion-button {
+  /* background: transparent !important; */
+  font-size: 1.3rem !important;
+  font-weight: 400 !important;
+
+  background: linear-gradient(
+    88deg,
+    #ffa37b -11.16%,
+    #fa6bbe 46.95%,
+    #732bf7 94.89%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.accordion-button:focus {
+  box-shadow: none !important;
+}
+
+.accordion-button:after {
+  color: white !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e") !important;
+}
+
+.accordion-toggle {
+  background-color: gray;
+  display: block;
+  padding: 10px;
+  margin: -10px -15px;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+
+.accordion-button.collapsed {
+  background: linear-gradient(
+    88deg,
+    #f3f3f3 -11.16%,
+    #ffffff 46.95%,
+    #ffffff 94.89%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

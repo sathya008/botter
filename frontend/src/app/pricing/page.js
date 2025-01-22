@@ -1,6 +1,7 @@
 import ContactUsBtn from "@/components/Btn/ContactUs";
 import styles from "./style.module.css";
 import PrPeople from "@/components/Pricing/PrPeople";
+import InlineCommonCard from "@/components/custom/InlineCommonCard";
 
 const DATA = [
   {
@@ -121,18 +122,11 @@ const Pricing = () => {
             {[0, 1, 0, 1].map((item, itemIdx) => {
               return [0, 1, 0, 1].map((childItem, childItemIdx) => {
                 return (
-                  <div className={`col-md-3 col-12 text-white pt-2`}>
-                    <div className={`${styles.pricing_services_title}`}>
-                      <i
-                        class="fa fa-medium px-2 pink_text"
-                        aria-hidden="true"
-                      ></i>
-                      {STRATEGIES[childItem].name}
-                    </div>
-                    <div className={`${styles.pricing_services_description}`}>
-                      {STRATEGIES[childItem].description}
-                    </div>
-                  </div>
+                  <InlineCommonCard
+                    key={`pricing-column-${childItemIdx}`}
+                    name={`Social Media Strategies`}
+                    description={`Make your online home inviting with feature-packed websites that turn visitors into customers.`}
+                  />
                 );
               });
             })}

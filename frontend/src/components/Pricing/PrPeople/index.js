@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import styles from "./styles.module.css";
+import PrCard from "./PrCard";
 const PrPeople = () => {
   const prPeopleRef = useRef();
 
@@ -26,41 +27,19 @@ const PrPeople = () => {
         ref={prPeopleRef}
       >
         {[0, 1, 2, 3, 4, 5, 6].map((prPeopleTile, prPeopleTileIdx) => {
-          return (
-            <div
-              className={`py-3 text-center ${styles.pricing_people_tile}`}
-              key={`pr-people-${prPeopleTileIdx}`}
-            >
-              <div
-                className={`text-center ${styles.pricing_people_tile_title}`}
-              >
-                <i class="fa fa-medium px-2 pink_text" aria-hidden="true"></i>
-              </div>
-              <div
-                className={`text-center ${styles.pricing_people_tile_sub_title} py-2`}
-              >
-                Every service under the sun
-              </div>
-              <div
-                className={`text-center ${styles.pricing_people_tile_sub_description} py-3`}
-              >
-                You get your own personal marketing strategist ready to listen
-                and help you plan your brand's every move.
-              </div>
-            </div>
-          );
+          return <PrCard key={`pr-card-${prPeopleTileIdx}`} />;
         })}
       </div>
       <div className={`text-center ${styles.pr_control_icons} text-white py-3`}>
         <i
           class="fa fa-chevron-circle-left px-2 cursor-pointer"
           aria-hidden="true"
-          onClick={() => scroll(-100)}
+          onClick={() => scroll(-500)}
         ></i>
         <i
           class="fa fa-chevron-circle-right px-2 cursor-pointer"
           aria-hidden="true"
-          onClick={() => scroll(100)}
+          onClick={() => scroll(500)}
         ></i>
       </div>
     </div>

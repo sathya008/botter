@@ -15,17 +15,18 @@ const ContactUs = () => {
             Book a demo and discovery call to get a look at:
           </div>
           <div className={`${style.contact_content_li}`}>
-            <div className="py-2">&#10003; How NinjaPromo works</div>
+            <div className="py-2">How It Works</div>
             <div className="py-2">
-              &#10003; How you can do marketing at scale better, faster and
-              cheaper
+              &#10003; Book a Consultation: Let’s understand your challenges and
+              goals.
             </div>
             <div className="py-2">
-              &#10003; How we’re different from agencies, freelancers and
-              in-house marketing teams (hint: we’re 15x faster than hiring!)
+              &#10003; Data-Driven Analysis: We dive into the numbers to craft a
+              strategy tailored to your business.
             </div>
             <div className="py-2">
-              &#10003; The most suitable subscription plan for your needs
+              &#10003; Execute & Grow: Watch your startup thrive with our
+              fail-proof strategies.
             </div>
           </div>
         </div>

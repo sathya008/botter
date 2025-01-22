@@ -1,7 +1,11 @@
 import CommonBanner from "@/components/CommonBanner";
 
 const ServicesPage = () => {
-  return <CommonBanner />;
+  return (
+    <>
+      <CommonBanner />
+    </>
+  );
 };
 
 export default ServicesPage;

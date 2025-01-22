@@ -5,13 +5,22 @@ import Link from "next/link";
 import ContactUsBtn from "../Btn/ContactUs";
 
 export const SERVICES = [
-  "Marketing Subscription",
-  "Predictive Market Analysis",
-  "Social Media",
-  "Branding",
-  "Lead Generation",
-  "Web Development",
-  "Tech Development",
+  {
+    name: "Marketing Subscription",
+  },
+  {
+    name: "Predictive Market Analysis",
+    url: "predictive-analysis",
+  },
+  {
+    name: "Social Media",
+  },
+  {
+    name: "Branding",
+  },
+  {
+    name: "Tech Development",
+  },
 ];
 
 export const INDUSTRIES = [
@@ -131,12 +140,13 @@ const NavBar = async () => {
                 {SERVICES.map((service, serviceIndex) => {
                   return (
                     <li key={`service-${serviceIndex}`}>
-                      <Link href={`/services/${service}`}>
-                        <span
-                          className="dropdown-item nav-dropdown-item"
-                          href={`/services/${service}`}
-                        >
-                          {service}
+                      <Link
+                        href={`/services/${
+                          service?.url ? service?.url : service.name
+                        }`}
+                      >
+                        <span className="dropdown-item nav-dropdown-item">
+                          {service?.name}
                         </span>
                       </Link>
                     </li>
