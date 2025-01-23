@@ -31,7 +31,7 @@ const FaQ = ({ data = DATA }) => {
         <div className="accordion accordion-flush" id="faqAccordian">
           {data.map((faq, faqIdx) => {
             return (
-              <div className="accordion-item">
+              <div className="accordion-item" key={`key-faq-${faqIdx}`}>
                 <h2 className="accordion-header" id={`flush-${faqIdx}`}>
                   <button
                     className="accordion-button collapsed"

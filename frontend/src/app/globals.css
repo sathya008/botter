@@ -430,3 +430,8 @@ a {
     -webkit-transform: rotate(-4deg);
   }
 }
+
+.card-hover:hover {
+  cursor: pointer;
+  background: #948f8f26;
+}

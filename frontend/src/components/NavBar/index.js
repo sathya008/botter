@@ -14,7 +14,8 @@ export const SERVICES = [
     url: "predictive-analysis",
   },
   {
-    name: "Social Media",
+    name: "Lead Generation",
+    url: "lead-generation",
   },
   {
     name: "Branding",

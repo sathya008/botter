@@ -4,6 +4,7 @@ import PrCard from "@/components/Pricing/PrPeople/PrCard";
 import ClientTestimonial from "@/components/ClientTestimonial";
 import FaQ from "../FAQ";
 import Link from "next/link";
+import BookYourConsultation from "@/components/custom/BookYourConsultation";
 
 const WHAT_WE_OFFER = [
   {
@@ -211,26 +212,8 @@ const MarketingStrategies = () => {
         </div>
       </div>
       <ClientTestimonial data={CLIENT_TESTIMONIAL} />
-      <FaQ />
-
-      <div>
-        <div className={`${styles.marketing_strategies_title} lh-sm`}>
-          <div className="text-center fw-bolder fs-1 w-75 m-auto pb-1">
-            <span className="text-white">
-              {" "}
-              Ready to Take Your Marketing to the Next Level?
-            </span>
-          </div>
-        </div>
-        <div className="text-center fs-1 tossing">
-          <Link href={`/contact-us`}>
-            <span className="pink_text ">Book Your Consultation Today.</span>
-          </Link>
-          <div className="fs-4 text-white">
-            Let’s create a roadmap for success!
-          </div>
-        </div>
-      </div>
+      <FaQ data={FAQ_DATA} />
+      <BookYourConsultation />
     </div>
   );
 };
