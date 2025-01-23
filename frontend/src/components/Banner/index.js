@@ -1,48 +1,18 @@
 "use client";
 
-import Image from "next/image";
 import styles from "./styles.module.css";
 import CustomImage from "../custom/Image";
-import CustomButton from "../custom/CustomButton";
 import BookDemoBtn from "../BookDemoBtn";
 import { useEffect, useRef } from "react";
-
-const BANNER_SERVICES = [
-  {
-    name: "Top Startup",
-    content: "Top Digital Marketing Agencies For Startups",
-  },
-  {
-    name: "Sortlist",
-    content: "Best Advertising Agency In The World",
-  },
-  {
-    name: "Fintech Drift",
-    content: "Best Marketing Agencies For Fintech Companies",
-  },
-  {
-    name: "Influencing",
-    content: "Best Digital Agency for Influencer Marketing",
-  },
-  {
-    name: "Best Agency",
-    content: "Best Digital Agency for Email Marketing",
-  },
-];
+import Clients from "../Clients";
 
 const Banner = () => {
-  const bannerServicesRef = useRef();
   useEffect(() => {
     document.body.style.setProperty(
       "--bg-color",
       "linear-gradient(90deg, #04041e 5%,rgb(35, 35, 89) 24%, #000000 100%)"
     );
   }, []);
-
-  const scrollBannerServices = (scrollOffset) => {
-    bannerServicesRef.current.scrollLeft += scrollOffset;
-  };
-
   return (
     <div className={`container-fluid custom-container-fluid`}>
       <div
@@ -78,46 +48,7 @@ const Banner = () => {
                     <BookDemoBtn />
                   </div>
                 </div>
-                <div
-                  className={`d-flex overflow-auto pt-5 gap-5 ${styles.banner_services_tile}`}
-                  ref={bannerServicesRef}
-                >
-                  {BANNER_SERVICES.map((bannerObj, dataIdx) => {
-                    return (
-                      <div
-                        key={`banner-${dataIdx}`}
-                        className={`${styles.banner_services_wrapper} px-3 border border-1 rounded-1 d-flex align-items-center`}
-                      >
-                        <div>
-                          <div
-                            className={`${styles.banner_services_wrapper_title}`}
-                          >
-                            {bannerObj.name}
-                          </div>
-                          <div
-                            className={`${styles.banner_services_wrapper_content} py-2`}
-                          >
-                            {bannerObj.content}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-                <div
-                  className={`text-center ${styles.services_control_icons} text-white`}
-                >
-                  <i
-                    class="fa fa-chevron-circle-left px-2 cursor-pointer"
-                    aria-hidden="true"
-                    onClick={() => scrollBannerServices(-100)}
-                  ></i>
-                  <i
-                    class="fa fa-chevron-circle-right px-2 cursor-pointer"
-                    aria-hidden="true"
-                    onClick={() => scrollBannerServices(100)}
-                  ></i>
-                </div>
+                <Clients />
               </div>
             </div>
           </div>

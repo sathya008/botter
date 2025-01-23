@@ -435,3 +435,11 @@ a {
   cursor: pointer;
   background: #948f8f26;
 }
+.bot-col-4 {
+  width: calc(25% - 2%) !important;
+  min-width: calc(25% - 2%) !important;
+}
+.bot-col-3 {
+  width: calc(33.33% - 100px) !important;
+  min-width: calc(33.33% - 100px) !important;
+}

@@ -2,6 +2,7 @@ import CustomImage from "../custom/Image";
 import style from "./styles.module.css";
 import logoStyle from "../NavBar/styles.module.css";
 import { COMPANY, INDUSTRIES, SERVICES } from "../NavBar";
+import Link from "next/link";
 
 const Footer = () => {
   return (
@@ -71,32 +72,51 @@ const Footer = () => {
             Follow Us On
           </div>
           <div className="py-1">
-            <a href="#" className={`pe-2`}>
+            <Link
+              href="https://www.facebook.com/profile.php?id=61550572990313"
+              className={`pe-2`}
+              target="_blank"
+            >
               <i
                 className={`fa fa-3x fa-facebook-square ${style.share_button}`}
               ></i>
-            </a>
-            <a href="#" className={`px-2`}>
-              <i
-                className={`fa fa-3x fa-twitter-square ${style.share_button}`}
-              ></i>
-            </a>
-            <a href="#" className={`px-2`}>
+            </Link>
+            <Link
+              href="https://www.instagram.com/thebotagency/"
+              className={`px-2`}
+              target="_blank"
+            >
+              <i className={`fa fa-3x fa-instagram ${style.share_button}`}></i>
+            </Link>
+            <Link
+              href="https://www.linkedin.com/company/the-bot-agency-india/"
+              className={`px-2`}
+              target="_blank"
+            >
               <i
                 className={`fa fa-3x fa-linkedin-square ${style.share_button}`}
               ></i>
-            </a>
-            <a href="#" className={`px-2`}>
-              <i
-                className={`fa fa-3x fa-google-plus-square ${style.share_button}`}
-              ></i>
-            </a>
-            <a href="#" className={`ps-2`}>
-              <i
-                className={`fa fa-3x fa-envelope-square ${style.share_button}`}
-              ></i>
-            </a>
+            </Link>
           </div>
+        </div>
+      </div>
+      <div className="d-flex justify-content-center">
+        <div>© 2024 TheBot. All rights reserved.</div>
+        <div className="px-3">
+          <Link
+            className="dropdown-item nav-dropdown-item"
+            href={"/privacy-policy"}
+          >
+            Privacy Policy
+          </Link>
+        </div>
+        <div>
+          <Link
+            className="dropdown-item nav-dropdown-item"
+            href={"/terms-and-condition"}
+          >
+            Terms & Conditions
+          </Link>
         </div>
       </div>
     </footer>

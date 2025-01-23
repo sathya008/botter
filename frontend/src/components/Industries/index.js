@@ -1,0 +1,180 @@
+import CustomSubscriptionCard from "@/components/custom/CustomSubscriptionCard";
+import styles from "./styles.module.css";
+import ClientTestimonial from "@/components/ClientTestimonial";
+import BookYourConsultation from "@/components/custom/BookYourConsultation";
+import FaQ from "../Services/FAQ";
+import HowItWorks from "../Services/HowItWorks";
+import WhatWeOffer from "../Services/WhatWeOffer";
+
+const Industries = ({
+  serviceData = [],
+  whyChooseUs = [],
+  whatWeOffer = [],
+  OurResults = [],
+  howItWorks = [],
+  clienTestimonialData = [],
+  faqData = [],
+  ourProcess = [],
+  bookConsultTitle = "CTA: Your Growth Journey Begins Here",
+  bookConsultDescription = "Let us design a future-proof brand and build tech solutions that elevate your business!",
+  industriesWeServe = [],
+}) => {
+  return (
+    <div className={styles.brading_bg}>
+      <div className="container">
+        {serviceData?.length > 0 && (
+          <div className={`${styles.brading_title} lh-sm`}>
+            <div className="text-center fw-bolder fs-1 w-75 m-auto pb-5">
+              <span className={`text-white `}>Our Services </span>
+            </div>
+          </div>
+        )}
+
+        {serviceData.map((service, serviceIdx) => {
+          return (
+            <div key={`services-${serviceIdx}`}>
+              <div className="fw-bolder fs-3 text-white pb-2 pt-1 text-center">
+                {service.name}
+              </div>
+              <div className="row m-auto d-flex justify-content-center">
+                {service?.children?.map((serviceChild, serviceChildIdx) => {
+                  return (
+                    <CustomSubscriptionCard
+                      name={serviceChild.name}
+                      description={serviceChild.description}
+                      icon={serviceChild.icon}
+                      key={`services-child-${serviceChildIdx}`}
+                      label=""
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+        {whyChooseUs?.length > 0 && (
+          <div className="text-center text-white">
+            <div className="fw-bolder fs-1 py-4">Why Choose Us</div>
+            <div className="row g-3 fs-5">
+              {whyChooseUs?.map((why_choose_us, why_choose_idx) => {
+                return (
+                  <div
+                    className="col-md-4 col-12"
+                    key={`why-choose-us-${why_choose_idx}`}
+                  >
+                    <div className="h-100 p-4">
+                      <i class="fa fa-check pe-2" aria-hidden="true"></i>
+                      {why_choose_us.name}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {whatWeOffer?.length > 0 && (
+          <WhatWeOffer
+            data={whatWeOffer}
+            col={` bot-col-12 ${
+              whatWeOffer?.length > 3 ? "bot-col-4" : "bot-col-3"
+            }`}
+          />
+        )}
+
+        {ourProcess?.length > 0 && (
+          <div className="text-center text-white pb-5">
+            <div className="fw-bolder fs-1 py-4">Our Process</div>
+            <div className="row g-3 fs-5">
+              {ourProcess?.map((process, processIdx) => {
+                return (
+                  <div
+                    className="col-md-4 col-12"
+                    key={`our-process-${processIdx}`}
+                  >
+                    <div className="border border-1 rounded-3 p-3 card-hover h-100 p-4">
+                      <div className="fw-bolder fs-5 pb-2">
+                        <i class="fa fa-check pe-3" aria-hidden="true"></i>
+                        {process.name}
+                      </div>
+                      <div className="fw-light fs-6">{process.description}</div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+        {howItWorks?.length > 0 && (
+          <HowItWorks
+            data={howItWorks}
+            col={` bot-col-12 ${
+              howItWorks?.length > 3 ? "bot-col-4" : "bot-col-3"
+            }`}
+          />
+        )}
+
+        {OurResults?.length > 0 && (
+          <div className="text-center text-white pb-5">
+            <div className="fw-bolder fs-1 py-4">Our Results</div>
+            <div className="row g-3 fs-5">
+              {OurResults?.map((results, resultsIdx) => {
+                return (
+                  <div
+                    className="col-md-4 col-12"
+                    key={`results-${resultsIdx}`}
+                  >
+                    <div className="h-100 p-4">
+                      <i class="fa fa-check pe-2" aria-hidden="true"></i>
+                      {results.name}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {industriesWeServe?.length > 0 && (
+          <div className="text-center text-white pb-5">
+            <div className="fw-bolder fs-1 py-4">Industries We Serve</div>
+            <div className="row g-3 fs-5">
+              {industriesWeServe?.map((process, processIdx) => {
+                return (
+                  <div
+                    className="col-md-6 col-12"
+                    key={`our-process-${processIdx}`}
+                  >
+                    <div className="border border-1 rounded-3 p-3 card-hover h-100 p-4 text-start">
+                      <div className="fw-bolder fs-5 pb-2">
+                        {process?.icon ? (
+                          process.icon
+                        ) : (
+                          <i class="fa fa-check pe-3" aria-hidden="true"></i>
+                        )}
+                        {process.name}
+                      </div>
+                      <div className="fw-light fs-6">{process.description}</div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {clienTestimonialData?.length > 0 && (
+          <ClientTestimonial data={clienTestimonialData} />
+        )}
+
+        {faqData?.length > 0 && <FaQ data={faqData} />}
+        <BookYourConsultation
+          name={bookConsultTitle}
+          description={bookConsultDescription}
+        />
+      </div>
+    </div>
+  );
+};
+
+export default Industries;

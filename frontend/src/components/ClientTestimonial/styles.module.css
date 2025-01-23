@@ -3,12 +3,12 @@
   box-shadow: 0 0 20px 0 rgba(18, 18, 18, 0.05);
   background: rgba(255, 255, 255, 0.03);
   border-radius: 1rem;
-  padding: 5%;
+  padding: 3%;
   color: white;
 }
 
 .testimonial_msg {
-  font-size: 2rem;
+  font-size: 1.5rem;
 }
 
 .testimonial_author {

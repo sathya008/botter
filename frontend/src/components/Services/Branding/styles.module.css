@@ -1,0 +1,17 @@
+.brading_title {
+  font-size: 4.5rem;
+}
+
+.brading_bg {
+  background: linear-gradient(180deg, #04041e05 5%, #232359 70%, #0000 100%);
+  /* padding-top: 5%; */
+  padding-bottom: 5%;
+}
+
+.branding_set_us_part_wrapper {
+  width: 75vw;
+}
+
+.image_container {
+  width: 25vw;
+}

@@ -4,6 +4,7 @@ const ServicesPage = () => {
   return (
     <>
       <CommonBanner />
+      <h1>Commin Soon</h1>
     </>
   );
 };

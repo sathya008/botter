@@ -1,4 +1,5 @@
 import Banner from "@/components/Banner";
+import Clients from "@/components/Clients";
 import LogoVideoComponent from "@/components/LogoVideoComponent";
 import MarketingSubscriptionCard from "@/components/MarketingSubscriptionCard";
 import OurExpertArticle from "@/components/OurExpertArticle";
@@ -26,6 +27,7 @@ const HomePage = async () => {
       <OurExpertArticle />
       <MarketingSubscriptionCard />
       <LogoVideoComponent />
+      <Clients />
     </>
   );
 };

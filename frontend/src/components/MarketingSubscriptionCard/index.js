@@ -1,3 +1,4 @@
+import CustomSubscriptionCard from "../custom/CustomSubscriptionCard";
 import styles from "./styles.module.css";
 
 const BitCoin = () => {
@@ -122,31 +123,12 @@ const MarketingSubscriptionCard = () => {
       <div className="row">
         {DATA.map((marketing, marketingIdx) => {
           return (
-            <div
-              className="col-lg-3 col-md-4 col-12 py-4"
-              key={`marketing-${marketingIdx}`}
-            >
-              <div
-                className={`h-100 p-4 border border-1 rounded-3 ${styles.subscription_wrapper}`}
-              >
-                <div className={`${styles.subscription_icon}`}>
-                  {marketing.icon}
-                </div>
-                <div className={`${styles.subscription_label} py-2`}>
-                  <span
-                    className={`border border-1 rounded-3 py-1 px-3 ${styles.subscription_label_content}`}
-                  >
-                    Department
-                  </span>
-                </div>
-                <div className={`${styles.subscription_name}`}>
-                  {marketing.name}
-                </div>
-                <div className={`${styles.subscription_description} pt-3`}>
-                  {marketing.description}
-                </div>
-              </div>
-            </div>
+            <CustomSubscriptionCard
+              name={marketing.name}
+              icon={marketing.icon}
+              description={marketing.description}
+              key={`marketingIdx-${marketingIdx}`}
+            />
           );
         })}
       </div>

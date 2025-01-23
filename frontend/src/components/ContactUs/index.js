@@ -9,24 +9,47 @@ const ContactUs = () => {
       <div className="row g-0 py-2">
         <div className="col-md-6 col-sm-12">
           <div className={`${style.contact_content_title}`}>
-            Ready to take your marketing to the next level?
+            Transform Your Business with Our Marketing Solutions
           </div>
           <div className={`pt-4 pb-4 ${style.contact_content_sub_title}`}>
-            Book a demo and discovery call to get a look at:
+            Schedule a personalized demo and discovery call to explore:{" "}
           </div>
           <div className={`${style.contact_content_li}`}>
-            <div className="py-2">How It Works</div>
             <div className="py-2">
-              &#10003; Book a Consultation: Let’s understand your challenges and
-              goals.
+              &#10003; How our advanced bot agency operates to deliver
+              exceptional results.
             </div>
             <div className="py-2">
-              &#10003; Data-Driven Analysis: We dive into the numbers to craft a
-              strategy tailored to your business.
+              &#10003; Ways to scale your marketing efficiently—better, faster,
+              and more cost-effectively.
             </div>
             <div className="py-2">
-              &#10003; Execute & Grow: Watch your startup thrive with our
-              fail-proof strategies.
+              &#10003; The perfect subscription plan tailored to meet your
+              unique needs.
+            </div>
+          </div>
+          <div className={`pt-4 pb-4 ${style.contact_content_sub_title}`}>
+            Take the first step toward smarter marketing today!
+          </div>
+          <div
+            className={`text-start py-3 px-3 ${style.bg_white} text-black border border-1 rounded-3`}
+          >
+            <div className="fs-6 fw-normal">
+              <div className="">
+                <i class="fa fa-phone pe-4" aria-hidden="true"></i>
+                <span>+91 9619905777</span>
+              </div>
+              <div className="py-2">
+                <i class="fa fa-envelope pe-4" aria-hidden="true"></i>
+                <span>harry@thebot.agency</span>
+              </div>
+              <div>
+                <i class="fa fa-map-marker pe-4" aria-hidden="true"></i>
+                <span>
+                  Aaradhya Square B Wing 1005, Naidu Colony, Ghatkopar East
+                  Mumbai 400075.
+                </span>
+              </div>
             </div>
           </div>
         </div>

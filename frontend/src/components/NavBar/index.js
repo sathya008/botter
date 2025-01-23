@@ -19,64 +19,56 @@ export const SERVICES = [
   },
   {
     name: "Branding",
+    url: "branding",
+  },
+  {
+    name: "Web Development",
+    url: "web-development",
+  },
+  {
+    name: "Social Media Management",
+    url: "social-media-management",
   },
   {
     name: "Tech Development",
+    url: "tech-development",
   },
 ];
 
 export const INDUSTRIES = [
   {
     name: "B2B Businesses",
-    child: [
-      {
-        name: "B2B Email Marketing",
-      },
-      {
-        name: "SEO",
-      },
-      {
-        name: "Linkedin Outreach",
-      },
-      {
-        name: "Market Analysis",
-      },
-    ],
+    url: "b2b-business",
+    // child: [
+    //   {
+    //     name: "B2B Email Marketing",
+    //   },
+    //   {
+    //     name: "SEO",
+    //   },
+    //   {
+    //     name: "Linkedin Outreach",
+    //   },
+    //   {
+    //     name: "Market Analysis",
+    //   },
+    // ],
   },
   {
-    name: "Large Companies",
-    child: [
-      {
-        name: "Large Companies LinkedIn Outreach",
-      },
-      {
-        name: "Large Companies Though Leader Page management",
-      },
-      {
-        name: "Large Companies Social Media",
-      },
-      {
-        name: "Large Companies newsletter",
-      },
-    ],
+    name: "B2C Businesses",
+    url: "b2c-business",
   },
   {
-    name: "Small Business",
-    child: [
-      {
-        name: "Small Business Linkedin Outreach",
-      },
-      {
-        name: "Small Business Go to market Strategy",
-      },
-      {
-        name: "Small Business Predictive Market Analysis",
-      },
-    ],
+    name: "Logistics Businesses",
+    url: "logistics-businesses",
   },
   {
-    name: "SaaS",
-    child: [],
+    name: "Saas Company",
+    url: "saas-company",
+  },
+  {
+    name: "Start Up",
+    url: "start-up",
   },
 ];
 
@@ -174,31 +166,42 @@ const NavBar = async () => {
                 {INDUSTRIES.map((industry, industryIndex) => {
                   return (
                     <li key={`industry-${industryIndex}`}>
-                      <a className="dropdown-item nav-dropdown-item" href="#">
-                        {industry.name}
-                      </a>
-
-                      <div className="row px-5">
-                        {industry.child.map(
-                          (industryBusiness, industryBusinessIdx) => {
-                            return (
-                              <div
-                                className="col-sm-12"
-                                key={`${industryIndex}-${industryBusinessIdx}-${industryBusiness.name}`}
-                              >
-                                <Link
-                                  href={`/industries/${industryBusiness.name}`}
-                                >
-                                  <span className="dropdown-item nav-dropdown-item">
-                                    {industryBusiness.name}
-                                  </span>
-                                </Link>
-                              </div>
-                            );
-                          }
-                        )}
-                      </div>
+                      <Link
+                        href={`/industries/${
+                          industry?.url ? industry?.url : industry.name
+                        }`}
+                      >
+                        <span className="dropdown-item nav-dropdown-item">
+                          {industry?.name}
+                        </span>
+                      </Link>
                     </li>
+                    // <li key={`industry-${industryIndex}`}>
+                    //   <a className="dropdown-item nav-dropdown-item" href="#">
+                    //     {industry.name}
+                    //   </a>
+
+                    //   <div className="row px-5">
+                    //     {industry.child.map(
+                    //       (industryBusiness, industryBusinessIdx) => {
+                    //         return (
+                    //           <div
+                    //             className="col-sm-12"
+                    //             key={`${industryIndex}-${industryBusinessIdx}-${industryBusiness.name}`}
+                    //           >
+                    //             <Link
+                    //               href={`/industries/${industryBusiness.name}`}
+                    //             >
+                    //               <span className="dropdown-item nav-dropdown-item">
+                    //                 {industryBusiness.name}
+                    //               </span>
+                    //             </Link>
+                    //           </div>
+                    //         );
+                    //       }
+                    //     )}
+                    //   </div>
+                    // </li>
                   );
                 })}
               </ul>
