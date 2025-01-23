@@ -21,7 +21,7 @@ const DATA = [
   },
 ];
 
-const FaQ = () => {
+const FaQ = ({ data = DATA }) => {
   return (
     <div className="row g-0 py-5">
       <div className="col-md-4">
@@ -29,7 +29,7 @@ const FaQ = () => {
       </div>
       <div className="col-md-8">
         <div className="accordion accordion-flush" id="faqAccordian">
-          {DATA.map((faq, faqIdx) => {
+          {data.map((faq, faqIdx) => {
             return (
               <div className="accordion-item">
                 <h2 className="accordion-header" id={`flush-${faqIdx}`}>

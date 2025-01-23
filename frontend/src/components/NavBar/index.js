@@ -6,7 +6,8 @@ import ContactUsBtn from "../Btn/ContactUs";
 
 export const SERVICES = [
   {
-    name: "Marketing Subscription",
+    name: "Marketing Strategies",
+    url: "marketing-strategies",
   },
   {
     name: "Predictive Market Analysis",

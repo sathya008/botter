@@ -1,0 +1,29 @@
+.marketing_strategies_title {
+  font-size: 2rem;
+}
+
+.marketing_strategies_sub_title {
+  letter-spacing: 0.2rem;
+}
+
+.image_container {
+  width: 25vw !important;
+}
+
+.marketing_strategies_content_title {
+  font-size: 1.5rem;
+}
+
+.marketing_strategies_content_description {
+  font-size: 1rem;
+}
+
+.what_we_offer_col {
+  width: calc(25% - 30px) !important;
+  min-width: calc(25% - 30px) !important;
+}
+
+.why_choose_us_col {
+  width: calc(33.33% - 30px) !important;
+  min-width: calc(33.33% - 30px) !important;
+}

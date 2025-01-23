@@ -19,7 +19,7 @@ const CLIENT_TESTIMONIAL = [
     name: "Siva, CTO, VOW Life",
   },
 ];
-const ClientTestimonial = () => {
+const ClientTestimonial = ({ data = CLIENT_TESTIMONIAL }) => {
   const testimonialRef = useRef();
 
   const testimonialScroll = (scrollOffset) => {
@@ -34,11 +34,12 @@ const ClientTestimonial = () => {
           className={`d-flex overflow-auto gap-5 hide-scroll`}
           ref={testimonialRef}
         >
-          {CLIENT_TESTIMONIAL.map((client, clientIdx) => {
+          {data.map((client, clientIdx) => {
             return (
               <div
                 className={`${style.testimonial_content} d-flex`}
                 style={{ flexDirection: "column" }}
+                key={`testimonial-${clientIdx}`}
               >
                 <div
                   className={`${style.testimonial_msg}`}
