@@ -231,7 +231,7 @@ const PredectiveAnalysis = () => {
           className={`${styles.predictive_analysis_title} lh-sm text-center text-white`}
         >
           <div className="d-flex pt-5 text-start">
-            <div className={""}>
+            <div className={styles.why_service_for_img}>
               <CustomImage src={"/world.png"} />
             </div>
 
@@ -276,10 +276,7 @@ const PredectiveAnalysis = () => {
           className={`${styles.predictive_analysis_title} lh-sm text-center text-white`}
         >
           <div className="d-flex pt-5 text-start">
-            <div
-              className="d-flex align-items-center px-3 w-75"
-              style={{ paddingLeft: "5% !important" }}
-            >
+            <div className="d-flex align-items-center px-3 w-75">
               <div>
                 <h1 className="fw-bolder fs-1 m-auto pb-2">
                   <span
@@ -308,7 +305,7 @@ const PredectiveAnalysis = () => {
                 </ul>
               </div>
             </div>
-            <div className={""}>
+            <div className={styles.why_service_for_img}>
               <CustomImage src={"/world.png"} />
             </div>
           </div>
