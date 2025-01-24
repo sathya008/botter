@@ -178,6 +178,17 @@ const OUR_RESULTS = [
   },
 ];
 
+export async function generateMetadata({ params, searchParams }, parent) {
+  const id = params.id;
+  // const product = await fetchPosts();
+  return {
+    title: "Tech Development & Business Process Automation Solutions",
+    description:
+      "Tech Development: Our services include business process audits, tailored application development, automation solutions, and real-time dashboards.",
+    keywords: "Customized Tech development",
+  };
+}
+
 const TechDevelopmentPage = () => {
   return (
     <>

@@ -2,78 +2,16 @@ import CustomImage from "@/components/custom/Image";
 import Branding from "@/components/Services/Branding";
 import TitleBanner from "@/components/TitleBanner";
 
-const SERVICES_DATA = [
-  {
-    name: "Tech Development: Innovate, Automate, Elevate",
-    children: [
-      {
-        name: "Business Process Audit",
-        icon: <i className="fa fa-btc" aria-hidden="true"></i>,
-        description:
-          "We analyze your existing processes to identify inefficiencies and opportunities for improvement.",
-      },
-      {
-        name: "Custom Application Development",
-        icon: <i className="fa fa-btc" aria-hidden="true"></i>,
-        description:
-          "Tailor-made tech solutions designed to align with your business goals and optimize workflows.",
-      },
-      {
-        name: "Automation & Dashboards",
-        icon: <i className="fa fa-btc" aria-hidden="true"></i>,
-        description:
-          "Simplify operations with dashboards for expense tracking, time management, and productivity enhancement.",
-      },
-      {
-        name: "Proven Results",
-        icon: <i className="fa fa-btc" aria-hidden="true"></i>,
-        description:
-          "Clients save up to 5% in operational costs, boosting profitability and efficiency.",
-      },
-    ],
-  },
-  {
-    name: "Brand Strategy & Development: Build a Brand That Inspires",
-    children: [
-      {
-        name: "Brand Strategy",
-        icon: <i className="fa fa-btc" aria-hidden="true"></i>,
-        description:
-          "A well-defined roadmap that ensures your brand stands out and connects with the right audience.",
-      },
-      {
-        name: "Brand Style Guides",
-        icon: <i className="fa fa-btc" aria-hidden="true"></i>,
-        description:
-          "Consistency is key—our style guides cover everything from fonts to tone, ensuring your brand is cohesive across all touchpoints.",
-      },
-      {
-        name: "Brand Design",
-        icon: <i className="fa fa-btc" aria-hidden="true"></i>,
-        description:
-          "Eye-catching designs that resonate with your target audience and reflect your core values.",
-      },
-      {
-        name: "Brand Development",
-        icon: <i className="fa fa-btc" aria-hidden="true"></i>,
-        description:
-          "From ideation to execution, we bring your brand to life with tailored strategies.",
-      },
-      {
-        name: "Brand Management",
-        icon: <i className="fa fa-btc" aria-hidden="true"></i>,
-        description:
-          "Keep your brand relevant and impactful with ongoing management and evolution.",
-      },
-      {
-        name: "Logo Design",
-        icon: <i className="fa fa-btc" aria-hidden="true"></i>,
-        description:
-          "Memorable logos that make a lasting impression and establish a unique identity.",
-      },
-    ],
-  },
-];
+export async function generateMetadata({ params, searchParams }, parent) {
+  const id = params.id;
+  // const product = await fetchPosts();
+  return {
+    title: "SEO Services for Leads | The Bot Agency",
+    description:
+      "SEO Services for Leads: Our tailored strategies help you rank higher, attract more traffic, and generate qualified leads with on-page, off-page, and local SEO techniques",
+    keywords: "Affordable SEO services",
+  };
+}
 
 const HOW_IT_WORKS = [
   {

@@ -185,6 +185,17 @@ const WHAT_SETS_UP = [
   },
 ];
 
+export async function generateMetadata({ params, searchParams }, parent) {
+  const id = params.id;
+  // const product = await fetchPosts();
+  return {
+    title: "Branding Strategy Service | The Bot Agency",
+    description:
+      "At The Bot Agency, we specialize in creating unique and memorable brands. From crafting brand strategies and designs to developing strong brand identities, we help businesses stand out and connect with their audience effectively.",
+    keywords: "Branding Strategy",
+  };
+}
+
 const BrandingPage = () => {
   return (
     <>

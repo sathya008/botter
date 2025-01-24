@@ -161,6 +161,17 @@ const OUR_RESULTS = [
   },
 ];
 
+export async function generateMetadata({ params, searchParams }, parent) {
+  const id = params.id;
+  // const product = await fetchPosts();
+  return {
+    title: "Social Media Management| The Bot Agency",
+    description:
+      "Social Media Management: From content creation to data-backed insights, we ensure your brand stands out and thrives on every platform.",
+    keywords: "Social Media Management",
+  };
+}
+
 const SocialMediaMgmtPage = () => {
   return (
     <>

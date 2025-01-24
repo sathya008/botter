@@ -167,6 +167,17 @@ const OUR_RESULTS = [
   },
 ];
 
+export async function generateMetadata({ params, searchParams }, parent) {
+  const id = params.id;
+  // const product = await fetchPosts();
+  return {
+    title: "Professional Development Services | The Bot Agency",
+    description:
+      "At The Bot Agency, we specialize in website development that not only look stunning but also drive traffic, generate leads, and enhance business growth",
+    keywords: "High-performance website Development",
+  };
+}
+
 const WebDevelopmentPage = () => {
   return (
     <>
