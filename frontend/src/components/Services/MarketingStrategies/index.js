@@ -45,7 +45,7 @@ const CLIENT_TESTIMONIAL = [
   {
     content:
       "The strategy they provided gave us a clear direction! Our in-house team executed it seamlessly, and we saw a 40% increase in leads within three months.",
-    name: "Sanskar Founder, Step Tech",
+    name: "Sanskar Dubey, Step Consultancy",
   },
   {
     content:

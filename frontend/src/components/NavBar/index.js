@@ -33,6 +33,10 @@ export const SERVICES = [
     name: "Tech Development",
     url: "tech-development",
   },
+  {
+    name: "Seo",
+    url: "seo",
+  },
 ];
 
 export const INDUSTRIES = [

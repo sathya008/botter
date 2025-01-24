@@ -61,12 +61,31 @@ const Branding = ({
               {whyChooseUs?.map((why_choose_us, why_choose_idx) => {
                 return (
                   <div
-                    className="col-md-4 col-12"
+                    className="col-md-4 col-12 d-flex align-items-stretch"
                     key={`why-choose-us-${why_choose_idx}`}
                   >
-                    <div className="h-100 p-4">
-                      <i class="fa fa-check pe-2" aria-hidden="true"></i>
+                    {/* <div className="h-100 p-4">
+                      <i className="fa fa-check pe-2" aria-hidden="true"></i>
                       {why_choose_us.name}
+                    </div> */}
+                    <div
+                      className="card p-3"
+                      // style="width: 18rem;"
+                      // style={{ width: "18rem" }}
+                      key={`why-choose-us-${why_choose_idx}`}
+                      style={{
+                        background: "transparent",
+                        borderColor: "white",
+                      }}
+                    >
+                      <div className="card-body ">
+                        <h5 className="card-title text-white fs-3">
+                          <span className="step">{why_choose_idx + 1}</span>
+                        </h5>
+                        <h6 className="card-subtitle mb-2 text-white fs-4 py-3">
+                          {why_choose_us.name}
+                        </h6>
+                      </div>
                     </div>
                   </div>
                 );
@@ -95,7 +114,7 @@ const Branding = ({
                     key={`what-sets-up-${resultsIdx}`}
                   >
                     <div className="h-100 p-4">
-                      <i class="fa fa-check pe-2" aria-hidden="true"></i>
+                      <i className="fa fa-check pe-2" aria-hidden="true"></i>
                       {results.name}
                     </div>
                   </div>
@@ -123,10 +142,31 @@ const Branding = ({
                     className="col-md-4 col-12"
                     key={`results-${resultsIdx}`}
                   >
-                    <div className="h-100 p-4">
-                      <i class="fa fa-check pe-2" aria-hidden="true"></i>
-                      {results.name}
+                    <div
+                      className="card mb-3"
+                      style={{
+                        background: "transparent",
+                        borderColor: "white",
+                      }}
+                    >
+                      <div className="row g-0">
+                        <div className="col-md-4">
+                          <CustomImage src={"/world.png"} />
+                        </div>
+                        <div className="col-md-8 d-flex align-items-center">
+                          <div className="card-body ">
+                            <div className="card-text text-white">
+                              {results.name}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
+
+                    {/* <div className="h-100 p-4">
+                      <i className="fa fa-check pe-2" aria-hidden="true"></i>
+                      {results.name}
+                    </div> */}
                   </div>
                 );
               })}

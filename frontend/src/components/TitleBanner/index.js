@@ -9,7 +9,7 @@ const TitleBanner = ({
   fontSize = "4.5rem",
   subTitle = "",
   introduction = "",
-  height = "100vh",
+  height = "40vh",
   showContactUs = true,
   bgColor = "linear-gradient(90deg, rgba(110,64,231,1) 0%, rgba(137,158,216,1) 28%, rgba(89,133,184,1) 50%, rgba(83,197,166,1) 68%, rgba(19,107,126,1) 100%)",
 }) => {
@@ -33,19 +33,16 @@ const TitleBanner = ({
             <div className="carousel-caption d-flex align-items-center justify-content-center">
               <div className="text-center w-75">
                 <div
-                  className={`${styles.banner_title} m-auto`}
+                  className={`${styles.banner_title} m-auto pink_text`}
                   style={{ fontSize: fontSize }}
                 >
                   {title}
                 </div>
-                {subTitle && (
-                  <div className={`${styles.banner_sub_title} m-auto py-3`}>
-                    {subTitle}
-                  </div>
-                )}
-                {introduction}
+
                 {showContactUs && (
-                  <div className={`row g-0 m-auto ${styles.banner_btn} py-5`}>
+                  <div
+                    className={`row g-0 m-auto ${styles.banner_btn} py-5 w-50`}
+                  >
                     <div className="col-md-6">
                       <BookDemoBtn />
                     </div>
@@ -63,6 +60,18 @@ const TitleBanner = ({
           </div>
         </div>
       </div>
+
+      <hr class="mt-4 mb-4" />
+
+      {subTitle && (
+        <div
+          className={`w-50 text-white ${styles.banner_sub_title} m-auto py-3`}
+        >
+          <h2 className="text-center pink_text">{subTitle}</h2>
+        </div>
+      )}
+      <div className="text-center text-white">{introduction}</div>
+      <hr class="mt-4 mb-4" />
     </div>
   );
 };
