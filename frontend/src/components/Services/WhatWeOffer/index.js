@@ -20,7 +20,7 @@ const WhatWeOffer = ({ data = [], col = "col-md-3 col-12" }) => {
       <div
         className={`d-flex overflow-auto gap-3 pt-5 pb-2 hide-scroll ${
           data?.length < 4 && "justify-content-center"
-        }`}
+        } flex-wrap`}
         ref={whatWeOfferRef}
       >
         {data.map((row, rowIdx) => {

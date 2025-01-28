@@ -143,7 +143,11 @@ const NavBar = async () => {
                           service?.url ? service?.url : service.name
                         }`}
                       >
-                        <span className="dropdown-item nav-dropdown-item">
+                        <span
+                          className="dropdown-item nav-dropdown-item"
+                          data-bs-toggle="collapse"
+                          data-bs-target=".navbar-collapse.show"
+                        >
                           {service?.name}
                         </span>
                       </Link>
@@ -175,7 +179,11 @@ const NavBar = async () => {
                           industry?.url ? industry?.url : industry.name
                         }`}
                       >
-                        <span className="dropdown-item nav-dropdown-item">
+                        <span
+                          className="dropdown-item nav-dropdown-item"
+                          data-bs-toggle="collapse"
+                          data-bs-target=".navbar-collapse.show"
+                        >
                           {industry?.name}
                         </span>
                       </Link>
@@ -245,7 +253,11 @@ const NavBar = async () => {
                   return (
                     <li key={`${companyMenuIdx}-company`}>
                       <Link href={`/${companyMenu.link}`}>
-                        <span className="dropdown-item nav-dropdown-item">
+                        <span
+                          className="dropdown-item nav-dropdown-item"
+                          data-bs-toggle="collapse"
+                          data-bs-target=".navbar-collapse.show"
+                        >
                           {companyMenu.name}
                         </span>
                       </Link>

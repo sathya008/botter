@@ -208,13 +208,13 @@ const LeadGeneration = () => {
             </div>
           </div>
           <div
-            className={`d-flex overflow-auto gap-3 py-5 justify-content-center`}
+            className={`d-flex overflow-auto gap-3 py-5 justify-content-center flex-wrap`}
           >
             {WHY_CHOOSE_US.map((row, rowIdx) => {
               return (
                 <PrCard
                   key={`why-choose-us-${rowIdx}`}
-                  className={styles.why_choose_us_col}
+                  className={"bot-col-4"}
                   name={row.name}
                   description={row.content}
                 />
@@ -275,13 +275,13 @@ const LeadGeneration = () => {
           </div>
         </div>
         <div
-          className={`d-flex overflow-auto gap-3 py-5 justify-content-center`}
+          className={`d-flex overflow-auto gap-3 py-5 justify-content-center flex-wrap`}
         >
           {HOW_IT_WORKS.map((row, rowIdx) => {
             return (
               <PrCard
                 key={`what-we-offer-${rowIdx}`}
-                className={styles.how_it_works_col}
+                className={"bot-col-4"}
                 name={row.name}
                 description={row.content}
               />

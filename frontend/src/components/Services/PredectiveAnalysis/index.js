@@ -190,7 +190,7 @@ const PredectiveAnalysis = () => {
             <span className="text-white">What’s Included in</span>
             <span className="pink_text"> Our Predictive Analysis Service?</span>
           </h1>
-          <div className="d-flex overflow-auto gap-3">
+          <div className="d-flex overflow-auto gap-3 flex-wrap justify-content-center">
             {SERVICES.map((row, rowIdx) => {
               return (
                 <PrCard
@@ -212,7 +212,9 @@ const PredectiveAnalysis = () => {
             <span className="text-white">Why Choose Our </span>
             <span className="pink_text"> Predictive Analysis Service?</span>
           </h1>
-          <div className={`d-flex overflow-auto gap-3 `}>
+          <div
+            className={`d-flex overflow-auto gap-3 flex-wrap justify-content-center`}
+          >
             {WHY_CHOOSE_SERVICES.map((row, rowIdx) => {
               return (
                 <PrCard

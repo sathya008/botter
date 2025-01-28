@@ -19,11 +19,11 @@
 }
 
 .what_we_offer_col {
-  width: calc(25% - 30px) !important;
-  min-width: calc(25% - 30px) !important;
+  width: calc(25% - 30px);
+  min-width: calc(25% - 30px);
 }
 
 .why_choose_us_col {
-  width: calc(33.33% - 30px) !important;
-  min-width: calc(33.33% - 30px) !important;
+  width: calc(33.33% - 30px);
+  min-width: calc(33.33% - 30px);
 }

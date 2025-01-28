@@ -21,7 +21,7 @@ const HowItWorks = ({ data = [], col = "col-md-3 col-12" }) => {
       <div
         className={`d-flex overflow-auto gap-3 pt-5 pb-2 hide-scroll ${
           data?.length < 4 && "justify-content-center"
-        }`}
+        } flex-wrap`}
         ref={howItWorksRef}
       >
         {data.map((row, rowIdx) => {
@@ -35,17 +35,19 @@ const HowItWorks = ({ data = [], col = "col-md-3 col-12" }) => {
           );
         })}
       </div>
-      <div class="d-flex justify-content-end fs-1 text-white">
-        <i
-          class="fa fa-chevron-circle-left px-2 cursor-pointer"
-          aria-hidden="true"
-          onClick={() => scroll(-500)}
-        ></i>
-        <i
-          class="fa fa-chevron-circle-right px-2 cursor-pointer"
-          aria-hidden="true"
-          onClick={() => scroll(500)}
-        ></i>
+      <div className="d-none-sm">
+        <div class="d-flex justify-content-end fs-1 text-white justify-content-center">
+          <i
+            class="fa fa-chevron-circle-left px-2 cursor-pointer"
+            aria-hidden="true"
+            onClick={() => scroll(-500)}
+          ></i>
+          <i
+            class="fa fa-chevron-circle-right px-2 cursor-pointer"
+            aria-hidden="true"
+            onClick={() => scroll(500)}
+          ></i>
+        </div>
       </div>
     </div>
   );

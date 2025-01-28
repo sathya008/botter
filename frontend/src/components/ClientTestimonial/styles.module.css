@@ -23,3 +23,10 @@
   -ms-overflow-style: none; /* Internet Explorer 10+ */
   scroll-behavior: smooth;
 }
+
+@media (max-width: 768px) {
+  .testimonial_content {
+    width: calc(100% - 30px) !important;
+    min-width: calc(100% - 30px) !important;
+  }
+}

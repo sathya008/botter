@@ -18,13 +18,13 @@
 }
 
 .predictive_anlys_strategy_col {
-  width: calc(33.33% - 30px) !important;
-  min-width: calc(33.33% - 30px) !important;
+  width: calc(33.33% - 30px);
+  min-width: calc(33.33% - 30px);
 }
 
 .predictive_anlys_why_choose_col {
-  width: calc(25% - 30px) !important;
-  min-width: calc(25% - 30px) !important;
+  width: calc(25% - 30px);
+  min-width: calc(25% - 30px);
 }
 
 .predictive_anlys_why_choose_wrapper {

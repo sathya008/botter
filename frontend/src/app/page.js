@@ -156,7 +156,7 @@ const HomePage = async () => {
             </div>
           </div>
           <div
-            className={`d-flex overflow-auto gap-3 py-5 justify-content-center`}
+            className={`d-flex overflow-auto gap-3 py-5 justify-content-center flex-wrap`}
           >
             {WHY_CHOOSE_US.map((row, rowIdx) => {
               return (
