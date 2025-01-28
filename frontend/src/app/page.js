@@ -121,7 +121,7 @@ const HomePage = async () => {
   return (
     <>
       <Banner />
-      <div className="container-fluid custom-container-fluid">
+      <div className="container">
         <div className={`${style.testimonial_wrapper}`}>
           <h1 className="pink_text pb-4">About Us</h1>
           <div className={`d-flex overflow-auto gap-5 hide-scroll`}>
@@ -148,7 +148,7 @@ const HomePage = async () => {
       <OurExpertArticle data={WHAT_WE_OFFER} />
       <MarketingSubscriptionCard />
 
-      <div className="container-fluid custom-container-fluid">
+      <div className="container">
         <div className="py-5">
           <div className={`lh-sm`}>
             <div className="text-center fw-bolder fs-1 w-75 m-auto pb-1">

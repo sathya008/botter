@@ -12,9 +12,7 @@ const CommonBanner = () => {
     );
   }, []);
   return (
-    <div
-      className={`container-fluid custom-container-fluid ${styles.banner_bg} common-bg`}
-    >
+    <div className={`container ${styles.banner_bg} common-bg`}>
       <div
         id="carouselExampleDark"
         className="carousel carousel-dark slide"

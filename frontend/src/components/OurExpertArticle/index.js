@@ -4,7 +4,7 @@ import style from "./styles.module.css";
 
 const OurExpertArticle = ({ data = [] }) => {
   return (
-    <div className={`container-fluid custom-container-fluid pt-5`}>
+    <div className={`container pt-5`}>
       <h1 className={`${style.article_heading} pink_text pt-2`}>
         What We Offer
       </h1>

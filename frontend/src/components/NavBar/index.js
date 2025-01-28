@@ -95,7 +95,7 @@ const NavBar = async () => {
   const headersList = await headers();
   return (
     <nav className="navbar navbar-dark navbar-expand-sm sticky-top">
-      <div className="container-fluid custom-container-fluid">
+      <div className="container">
         <Link href="/">
           <div className="navbar-brand">
             <CustomImage

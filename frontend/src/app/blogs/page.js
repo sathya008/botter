@@ -39,9 +39,7 @@ const BlogListPage = () => {
   return (
     <>
       <TitleBanner title={`The Bot Blog`} />
-      <div
-        className={`container-fluid custom-container-fluid ${style.blog_page_bg} py-5`}
-      >
+      <div className={`container ${style.blog_page_bg} py-5`}>
         <div className={`container`}>
           <div className="row g-0">
             {BLOG_LIST.map((blog, blogIdx) => {

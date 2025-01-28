@@ -7,7 +7,7 @@ import Link from "next/link";
 const Footer = () => {
   return (
     <footer
-      className={`container-fluid custom-container-fluid text-color-white footer mt-auto py-3 text-white ${style.footer_container}`}
+      className={`container text-color-white footer mt-auto py-3 text-white ${style.footer_container}`}
     >
       <div className="row g-0 pt-4">
         <div className="col-md-2">

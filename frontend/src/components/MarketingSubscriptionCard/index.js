@@ -71,9 +71,7 @@ const DATA = [
 
 const MarketingSubscriptionCard = () => {
   return (
-    <div
-      className={`container-fluid custom-container-fluid ${styles.subscription_container}`}
-    >
+    <div className={`container ${styles.subscription_container}`}>
       <div className={`text-center ${styles.subscription_title} m-auto`}>
         Who We Serve
       </div>

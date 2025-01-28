@@ -4,7 +4,7 @@ import style from "./styles.module.css";
 const ContactUs = () => {
   return (
     <div
-      className={`container-fluid custom-container-fluid text-color-white py-5  ${style.contact_us_container}`}
+      className={`container text-color-white py-5  ${style.contact_us_container}`}
     >
       <div className="row g-0 py-2">
         <div className="col-md-6 col-sm-12">
