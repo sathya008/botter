@@ -1,6 +1,6 @@
 .img_container {
   width: 20vw;
-  background: white;
+  background: gray;
 }
 
 .client_logo_wrapper {
@@ -28,8 +28,9 @@
 }
 
 .track:hover {
-  animation: marquee 60s linear infinite !important;
+  /* animation: marquee 60s linear infinite !important; */
   cursor: pointer;
+  animation-play-state: paused;
 }
 
 @keyframes marquee {
