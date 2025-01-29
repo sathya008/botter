@@ -117,6 +117,17 @@ const content = `<p><span style="font-weight: 400;">The Bot Agency (&ldquo;we,&r
 <li><span style="font-weight: 400;"> Via Email: harry@thebot.agency</span></li>
 </ul>`;
 
+export async function generateMetadata({ params, searchParams }, parent) {
+  const id = params.id;
+  // const product = await fetchPosts();
+  return {
+    title: "Privacy Policy | The Bot Agency",
+    description:
+      "Learn how The Bot Agency collects, uses, and protects your data. Our Privacy Policy ensures transparency and compliance with data privacy regulations.",
+    keywords: "Privacy Policy",
+  };
+}
+
 const PrivacyPlicyPage = () => {
   return (
     <div className={styles.terms_policy_bg}>

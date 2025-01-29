@@ -5,6 +5,7 @@ import Script from "next/script";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import ContactUs from "@/components/ContactUs";
+import LaunchingModal from "@/components/LaunchingModal";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,6 +38,7 @@ export default function RootLayout({ children }) {
           <ContactUs />
           <Footer />
         </div>
+        <LaunchingModal />
         <Script src="https://code.jquery.com/jquery-2.1.3.min.js"></Script>
         <Script
           src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"

@@ -4,7 +4,10 @@ import styles from "./styles.module.css";
 import BookDemoBtn from "../BookDemoBtn";
 import { useEffect } from "react";
 
-const CommonBanner = () => {
+const CommonBanner = ({
+  title = "All your marketing needs in one single monthly subscription",
+  subTitle = "Crystal-clear hourly billing and hundreds of marketing and creative experts at your disposal. That's what you get when you sign up for thebot all-in-one marketing service.",
+}) => {
   useEffect(() => {
     document.body.style.setProperty(
       "--bg-color",
@@ -26,12 +29,10 @@ const CommonBanner = () => {
             <div className="carousel-caption d-flex align-items-center justify-content-center">
               <div className="text-center">
                 <div className={`${styles.banner_title} py-5 m-auto`}>
-                  All your marketing needs in one single monthly subscription
+                  {title}
                 </div>
                 <div className={`m-auto ${styles.banner_sub_title} pb-5`}>
-                  Crystal-clear hourly billing and hundreds of marketing and
-                  creative experts at your disposal. That's what you get when
-                  you sign up for thebot all-in-one marketing service.
+                  {subTitle}
                 </div>
                 <div className={`row g-0 m-auto ${styles.banner_btn}`}>
                   <div className="col-md-6">

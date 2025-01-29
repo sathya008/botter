@@ -87,7 +87,7 @@ const MarketingStrategies = () => {
   return (
     <div className="container">
       <div>
-        <div className="py-5">
+        {/* <div className="py-5">
           <div className={`${styles.marketing_strategies_title} lh-sm`}>
             <div className="text-center fw-bolder fs-1 w-75 m-auto pb-1">
               <span className="pink_text">
@@ -103,7 +103,7 @@ const MarketingStrategies = () => {
               Struggling to Strategize, Even with a Team?{" "}
             </div>
           </div>
-        </div>
+        </div> */}
         <div className="d-flex g-5 align-items-center">
           <div className="text-white">
             <div className={styles.marketing_strategies_content_title}>

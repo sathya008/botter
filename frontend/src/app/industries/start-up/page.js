@@ -168,6 +168,18 @@ const HOW_IT_WORKS = [
   },
 ];
 
+export async function generateMetadata({ params, searchParams }, parent) {
+  const id = params.id;
+  // const product = await fetchPosts();
+  return {
+    title:
+      "Helping Start-Ups Build, Scale, and Achieve Sustainable Growth | The Bot Agency",
+    description:
+      "Transform your start-up into a thriving business with expert strategies from The Bot Agency. We provide tailored solutions for sustainable growth.",
+    keywords: "Start-up Branding Strategies",
+  };
+}
+
 const StartUpPage = () => {
   return (
     <>

@@ -191,6 +191,18 @@ const INDUSTRIES_WE_SERVE = [
   },
 ];
 
+export async function generateMetadata({ params, searchParams }, parent) {
+  const id = params.id;
+  // const product = await fetchPosts();
+  return {
+    title:
+      "Comprehensive Growth Strategies for B2B Businesses | The Bot Agency",
+    description:
+      "Discover how The Bot Agency empowers B2B businesses with market analysis, LinkedIn outreach, SEO, and email marketing to drive growth, build connections, and stay ahead of the competition.",
+    keywords: "B2B Business Growth Solutions",
+  };
+}
+
 const B2BIndustriesPage = () => {
   return (
     <>

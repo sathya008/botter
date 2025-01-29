@@ -38,6 +38,17 @@ const content = `<p><span style="font-weight: 400;">Welcome to https://thebot.ag
 <p><span style="font-weight: 400;">These Terms of Use shall be governed by and construed in accordance with the laws of India. Any disputes arising out of or in connection with these terms shall be subject to the exclusive jurisdiction of the courts located in India. If you have any questions or concerns regarding these Terms of Use, please contact us using the provided contact information on our website. </span></p>
 <p><strong>Last Updated: 4-09-2023</strong></p>`;
 
+export async function generateMetadata({ params, searchParams }, parent) {
+  const id = params.id;
+  // const product = await fetchPosts();
+  return {
+    title: "Terms & Conditions | The Bot Agency",
+    description:
+      "Review the terms and conditions of using The Bot Agency’s services. Understand your rights, responsibilities, and our policies to ensure a clear and smooth experience.",
+    keywords: "Terms & Conditions",
+  };
+}
+
 const PrivacyPlicyPage = () => {
   return (
     <div className={styles.terms_condition_bg}>

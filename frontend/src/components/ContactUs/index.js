@@ -1,4 +1,5 @@
 import CustomButton from "../custom/CustomButton";
+import ContactUsForm from "./form";
 import style from "./styles.module.css";
 
 const ContactUs = () => {
@@ -63,46 +64,7 @@ const ContactUs = () => {
                 <div className={`${style.contact_form_title} py-3`}>
                   BOOK A CALL WITH US
                 </div>
-                <div className="form-floating mb-3">
-                  <input
-                    type="text"
-                    className="form-control"
-                    id="firstName"
-                    placeholder="First Name"
-                  />
-                  <label htmlFor="firstName">First Name</label>
-                </div>
-                <div className="form-floating mb-3">
-                  <input
-                    type="text"
-                    className="form-control"
-                    id="lastName"
-                    placeholder="Last Name"
-                  />
-                  <label htmlFor="lastName">Last Name</label>
-                </div>
-                <div className="form-floating mb-3">
-                  <input
-                    type="email"
-                    className="form-control"
-                    id="workEmail"
-                    placeholder="Work Email"
-                  />
-                  <label htmlFor="floatingInput">Work Email</label>
-                </div>
-                <div className="form-floating mb-3">
-                  <textarea
-                    className="form-control"
-                    placeholder="What tasks would you like to solve?"
-                    id="floatingTextarea2"
-                  ></textarea>
-                  <label htmlFor="floatingTextarea2">
-                    What tasks would you like to solve?
-                  </label>
-                </div>
-                <div className="mb-3 mt-5">
-                  <CustomButton title={`Book Demo`} />
-                </div>
+                <ContactUsForm />
               </div>
             </div>
           </div>

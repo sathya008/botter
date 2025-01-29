@@ -15,7 +15,11 @@ export async function generateMetadata({ params, searchParams }, parent) {
 const LeadGenerationPage = () => {
   return (
     <>
-      <CommonBanner />
+      <CommonBanner
+        title={`Struggling to Generate High-Quality Leads?`}
+        subTitle={`You’ve tried every method under the sun – yet the leads aren’t
+              flowing in, or worse, they’re just not the right ones.`}
+      />
       <LeadGeneration />
     </>
   );

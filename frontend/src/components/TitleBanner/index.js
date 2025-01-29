@@ -20,16 +20,16 @@ const TitleBanner = ({
     <div className={`container ${styles.banner_bg} common-bg`}>
       <div
         id="carouselExampleDark"
-        className="carousel carousel-dark slide"
+        className={`carousel carousel-dark slide ${styles.title_bar_container} d-flex align-items-center`}
         data-bs-ride="carousel"
         style={{ height: height ? height : "100vh" }}
       >
         <div
-          className={`carousel-inner ${styles.carousel_inner} d-flex align-items-center`}
+          className={`carousel-inner ${styles.carousel_inner} row d-flex align-items-center m-auto`}
         >
           <div className={`carousel-item active`} data-bs-interval="10000">
             <div className="carousel-caption d-flex align-items-center justify-content-center">
-              <div className="text-center w-75">
+              <div className="text-center col-md-8 col-sm-12">
                 <div
                   className={`${styles.banner_title} m-auto pink_text`}
                   style={{ fontSize: fontSize }}
@@ -38,13 +38,11 @@ const TitleBanner = ({
                 </div>
 
                 {showContactUs && (
-                  <div
-                    className={`row g-0 m-auto ${styles.banner_btn} py-5 w-50`}
-                  >
-                    <div className="col-md-6">
+                  <div className={`row g-0 m-auto ${styles.banner_btn} py-5`}>
+                    <div className="col-md-6 col-sm-12">
                       <BookDemoBtn />
                     </div>
-                    <div className="col-md-6 d-flex align-items-center justify-content-center py-3">
+                    <div className="col-md-6 col-sm-12 d-flex align-items-center justify-content-center py-3">
                       Meet Bot Promo
                       <i
                         className="fa fa-chevron-circle-right px-4"

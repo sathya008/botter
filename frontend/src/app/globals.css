@@ -592,3 +592,19 @@ hr {
     display: none !important;
   }
 }
+
+.modal-content {
+  border: none !important;
+  border-radius: 2px !important;
+  box-shadow: 0 16px 28px 0 rgba(0, 0, 0, 0.22),
+    0 25px 55px 0 rgba(0, 0, 0, 0.21) !important;
+}
+
+/* .modal.fade .modal-dialog {
+  transition: transform 0.75s ease-in !important;
+  transform: rotate(75deg) !important;
+} */
+
+.modal.fade.zoom:not(.show) .modal-dialog {
+  transform: scale(0.8);
+}

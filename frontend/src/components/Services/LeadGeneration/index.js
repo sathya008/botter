@@ -143,7 +143,7 @@ const LeadGeneration = () => {
       <div>
         <div className="py-5">
           <div className={`${styles.lead_generation_title} lh-sm`}>
-            <div className="text-center fw-bolder fs-1 w-75 m-auto pb-1">
+            {/* <div className="text-center fw-bolder fs-1 w-75 m-auto pb-1">
               <span className="pink_text">
                 Struggling to Generate High-Quality Leads?
               </span>
@@ -153,7 +153,7 @@ const LeadGeneration = () => {
             >
               You’ve tried every method under the sun – yet the leads aren’t
               flowing in, or worse, they’re just not the right ones.{" "}
-            </div>
+            </div> */}
             <div
               className={`text-white text-center fw-bolder fs-2 w-75 m-auto py-3 ${styles.lead_generation_sub_title}`}
             >

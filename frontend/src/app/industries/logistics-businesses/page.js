@@ -202,6 +202,18 @@ const INDUSTRIES_WE_SERVE = [
   },
 ];
 
+export async function generateMetadata({ params, searchParams }, parent) {
+  const id = params.id;
+  // const product = await fetchPosts();
+  return {
+    title:
+      "Streamline Logistics Business with Tailored Digital Solutions | The Bot Agency",
+    description:
+      "Empower your logistics business with tech-driven growth strategies from The Bot Agency. We help you optimize operations, attract clients, and scale efficiently.",
+    keywords: "Logistics Business Consultancy",
+  };
+}
+
 const LogisticsBusinessesPage = () => {
   return (
     <>

@@ -207,6 +207,18 @@ const OUR_PROCESS = [
   },
 ];
 
+export async function generateMetadata({ params, searchParams }, parent) {
+  const id = params.id;
+  // const product = await fetchPosts();
+  return {
+    title:
+      "Boost SaaS Business Growth with Data-Driven Marketing Strategies | The Bot Agency",
+    description:
+      "The Bot Agency specializes in scaling SaaS businesses with tailored marketing strategies. We deliver measurable results that drive user acquisition and business growth.",
+    keywords: "SaaS Business Performance Marketing",
+  };
+}
+
 const SaasCompanyPage = () => {
   return (
     <>

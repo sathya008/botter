@@ -97,7 +97,11 @@ const NavBar = async () => {
     <nav className="navbar navbar-dark navbar-expand-sm sticky-top">
       <div className="container">
         <Link href="/">
-          <div className="navbar-brand">
+          <div
+            className="navbar-brand"
+            data-bs-toggle="collapse"
+            data-bs-target=".navbar-collapse.show"
+          >
             <CustomImage
               src={"/bot-logo-white.png"}
               wrapperClss={styles.logo_img_container}
@@ -219,18 +223,34 @@ const NavBar = async () => {
               </ul>
             </li>
             <li className="nav-item px-1">
-              <a className="nav-link" href="#">
+              <a
+                className="nav-link"
+                href="#"
+                data-bs-toggle="collapse"
+                data-bs-target=".navbar-collapse.show"
+              >
                 Success Stories
               </a>
             </li>
             <li className="nav-item px-1">
-              <a className="nav-link" href="#">
+              <a
+                className="nav-link"
+                href="#"
+                data-bs-toggle="collapse"
+                data-bs-target=".navbar-collapse.show"
+              >
                 Our People
               </a>
             </li>
             <li className="nav-item px-1">
               <Link href={`/pricing`}>
-                <span className="nav-link">Pricing</span>
+                <span
+                  className="nav-link"
+                  data-bs-toggle="collapse"
+                  data-bs-target=".navbar-collapse.show"
+                >
+                  Pricing
+                </span>
               </Link>
             </li>
 
@@ -267,7 +287,12 @@ const NavBar = async () => {
               </ul>
             </li>
             <li className="nav-item px-1">
-              <a className="nav-link" href="#">
+              <a
+                className="nav-link"
+                href="#"
+                data-bs-toggle="collapse"
+                data-bs-target=".navbar-collapse.show"
+              >
                 Events
               </a>
             </li>

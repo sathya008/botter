@@ -32,6 +32,10 @@
   width: 100%;
 }
 
+/* .title_bar_container {
+  height: 40vh;
+} */
+
 @media (max-width: 768px) {
   .banner_title {
     font-size: 1.5rem !important;
@@ -44,4 +48,7 @@
   .banner_btn {
     width: 100%;
   }
+  /* .title_bar_container {
+    height: 100vh !important;
+  } */
 }
