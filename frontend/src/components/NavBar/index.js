@@ -74,6 +74,10 @@ export const INDUSTRIES = [
     name: "Start Up",
     url: "start-up",
   },
+  {
+    name: "B2b Exporter",
+    url: "b2b-exporter",
+  },
 ];
 
 export const COMPANY = [

@@ -18,6 +18,8 @@ const Industries = ({
   bookConsultTitle = "CTA: Your Growth Journey Begins Here",
   bookConsultDescription = "Let us design a future-proof brand and build tech solutions that elevate your business!",
   industriesWeServe = [],
+  whyChooseUsSubTitle = "",
+  exporterGuarantee = false,
 }) => {
   return (
     <div className={styles.brading_bg}>
@@ -55,6 +57,9 @@ const Industries = ({
         {whyChooseUs?.length > 0 && (
           <div className="text-center text-white">
             <div className="fw-bolder fs-1 py-4">Why Choose Us</div>
+            {whyChooseUsSubTitle && (
+              <div className="fs-4 py-4 pink_text">{whyChooseUsSubTitle}</div>
+            )}
             <div className="row g-3 fs-5">
               {whyChooseUs?.map((why_choose_us, why_choose_idx) => {
                 return (
@@ -69,6 +74,80 @@ const Industries = ({
                   </div>
                 );
               })}
+            </div>
+          </div>
+        )}
+
+        {exporterGuarantee && (
+          <div>
+            <div className="text-center text-white pb-5">
+              <div className="fw-bolder fs-1 py-4">
+                Pain-Free Exporting – Guaranteed!
+              </div>
+              <div className="row">
+                <div className="col-md-6 col-12">
+                  <div className="border border-1 rounded-3 p-1 card-hover h-100">
+                    <div
+                      className="card p-3"
+                      style={{
+                        background: "transparent",
+                        borderColor: "white",
+                      }}
+                    >
+                      <div className="card-body text-start text-white">
+                        <div className="fw-bolder fs-5 pb-2  pink_text">
+                          <i class="fa fa-bolt me-2" aria-hidden="true"></i>
+                          Say Goodbye to :
+                        </div>
+                        <ol>
+                          <li>
+                            Endless hours spent at trade shows with little ROI.
+                          </li>
+                          <li>
+                            Unpredictable cold outreach that leads nowhere.
+                          </li>
+                          <li>
+                            Guessing which countries might work for your
+                            product.
+                          </li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="col-md-6 col-12">
+                  <div className="border border-1 rounded-3 p-1 card-hover h-100">
+                    <div
+                      className="card p-3"
+                      style={{
+                        background: "transparent",
+                        borderColor: "white",
+                      }}
+                    >
+                      <div className="card-body text-start text-white">
+                        <div className="fw-bolder fs-5 pb-2 pink_text">
+                          <i class="fa fa-flag me-2" aria-hidden="true"></i>
+                          Say Hello to :
+                        </div>
+                        <ol>
+                          <li>
+                            Data-driven, targeted strategies that save you time
+                            and money.{" "}
+                          </li>
+                          <li>
+                            Exclusive export enquiries in 3 global markets
+                            within months.
+                          </li>
+                          <li>
+                            A streamlined, modern approach to connecting with
+                            international buyers.{" "}
+                          </li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         )}

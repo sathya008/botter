@@ -3,14 +3,14 @@
 import OutLinedButton from "@/components/custom/OutLinedButton";
 import { useRouter } from "next/navigation";
 
-const ContactUsBtn = () => {
+const ContactUsBtn = ({ title = "Contact Us" }) => {
   const router = useRouter();
 
   return (
     <OutLinedButton
-      name={"Contact Us"}
+      name={title}
       onClick={() => {
-        router.push("contact-us");
+        router.push("/contact-us");
       }}
     />
   );

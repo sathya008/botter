@@ -20,6 +20,7 @@ const Branding = ({
   whatSetsUp = [],
   bookConsultTitle = "CTA: Your Growth Journey Begins Here",
   bookConsultDescription = "Let us design a future-proof brand and build tech solutions that elevate your business!",
+  whyChooseUsSubTitle = "",
 }) => {
   return (
     <div className={styles.brading_bg}>
@@ -56,7 +57,10 @@ const Branding = ({
         })}
         {whyChooseUs?.length > 0 && (
           <div className="text-center text-white">
-            <div className="fw-bolder fs-1 py-4">Why Choose Us</div>
+            <div className="fw-bolder fs-1 pt-4">Why Choose Us</div>
+            {whyChooseUsSubTitle && (
+              <div className="fs-4 py-4 pink_text">{whyChooseUsSubTitle}</div>
+            )}
             <div className="row g-3 fs-5">
               {whyChooseUs?.map((why_choose_us, why_choose_idx) => {
                 return (

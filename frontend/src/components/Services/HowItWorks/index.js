@@ -19,9 +19,7 @@ const HowItWorks = ({ data = [], col = "col-md-3 col-12" }) => {
         </div>
       </div>
       <div
-        className={`d-flex overflow-auto gap-3 pt-5 pb-2 hide-scroll ${
-          data?.length < 4 && "justify-content-center"
-        } flex-wrap`}
+        className={`d-flex overflow-auto gap-3 pt-5 pb-2 hide-scroll justify-content-center flex-wrap`}
         ref={howItWorksRef}
       >
         {data.map((row, rowIdx) => {
