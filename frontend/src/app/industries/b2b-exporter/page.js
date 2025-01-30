@@ -8,10 +8,11 @@ export async function generateMetadata({ params, searchParams }, parent) {
   const id = params.id;
   // const product = await fetchPosts();
   return {
-    title: "SEO Services for Leads | The Bot Agency",
+    title: "Data-Driven Export Solutions | The Bot Agenc",
     description:
-      "SEO Services for Leads: Our tailored strategies help you rank higher, attract more traffic, and generate qualified leads with on-page, off-page, and local SEO techniques",
-    keywords: "Affordable SEO services",
+      "Our data-backed export solutions help manufacturers in petrochemical, construction, and pharmaceutical industries secure exclusive B2B leads in 3 global markets. Guaranteed enquiries or 100% money back within 6 months.",
+    keywords:
+      "Data-driven B2B export solutions, Custom machinery export services",
   };
 }
 

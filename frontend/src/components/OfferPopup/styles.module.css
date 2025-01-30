@@ -32,3 +32,9 @@
   top: 50%;
   transform: rotate(90deg);
 }
+
+@media (max-width: 768px) {
+  .offer_button_container {
+    right: -10%;
+  }
+}
