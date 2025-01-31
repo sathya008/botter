@@ -117,7 +117,6 @@ const HOW_IT_WORKS = [
 ];
 
 const HomePage = async () => {
-  // const data = await fetchPosts();
   return (
     <>
       <Banner />

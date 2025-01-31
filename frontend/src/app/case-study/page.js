@@ -1,0 +1,70 @@
+import CustomImage from "@/components/custom/Image";
+import style from "./style.module.css";
+import CommonBanner from "@/components/CommonBanner";
+import TitleBanner from "@/components/TitleBanner";
+import Link from "next/link";
+
+const CASE_STUDY_LIST = [
+  {
+    name: "Turning Challenges into Opportunities: Rajog GroundScrew’s International Growth Story",
+    date: new Date(),
+    time_to_read: "12 mins",
+    written_by: "The Bot",
+    slug: "turning-challenges-into-opportunities-rajog-groundscrews-international-growth-story",
+    img: "/blog/start up blog.jpg",
+  },
+];
+
+const CaseStudyListPage = () => {
+  return (
+    <>
+      <TitleBanner
+        title={`The Bot Case Studies`}
+        bgColor="linear-gradient(90deg, #04041e 5%,rgb(35, 35, 89) 24%, #000000 100%)"
+      />
+      <div className={`container ${style.blog_page_bg} py-5`}>
+        <div className={`container`}>
+          <div className="row g-0 justify-content-start">
+            {CASE_STUDY_LIST.map((case_study, caseStudyIdx) => {
+              return (
+                <div
+                  className="col-md-3 col-sm-12"
+                  key={`case-study-${caseStudyIdx}`}
+                >
+                  <div className={`${style.blog_container}`}>
+                    <CustomImage
+                      src={case_study.img}
+                      imgClass={style.blog_img}
+                      wrapperClss={style.img_wrapper}
+                    />
+                    <div className="px-3">
+                      <div className={`${style.blog_item__info} pb-2`}>
+                        <span className="pe-2">
+                          {case_study.date.toISOString().split("T")[0]}
+                        </span>
+                        <span>
+                          <i
+                            className={`fa fa-circle ${style.dot_icon} pe-2`}
+                            aria-hidden="true"
+                          ></i>
+                          {case_study.time_to_read}
+                        </span>
+                      </div>
+                      <div className={`${style.blog_title}`}>
+                        <Link href={`/case-study/${case_study.slug}`}>
+                          {case_study.name}
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default CaseStudyListPage;

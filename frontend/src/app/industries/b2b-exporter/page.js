@@ -1,3 +1,4 @@
+import B2BExporterVideo from "@/components/B2b-Exporter-Video";
 import CustomImage from "@/components/custom/Image";
 import Industries from "@/components/Industries";
 import OfferPopUp from "@/components/OfferPopup";
@@ -140,7 +141,7 @@ const B2BExporterPage = () => {
         }
         bgColor="linear-gradient(to top, #30cfd0 0%, #330867 100%)"
       />
-      <div className="">
+      {/* <div className="">
         <div className="container py-5">
           <div className="card mb-3">
             <div className="row g-0">
@@ -176,37 +177,23 @@ const B2BExporterPage = () => {
               </div>
             </div>
           </div>
-          {/* <div className="row g-0">
-            <div className="col-md-6 col-12">
-              <h1 className="fs-1 text-center">
-                Are You Struggling with These SEO Challenges?
-              </h1>
-              <ul className="ul-align-center">
-                <li className="py-1">
-                  Your website isn’t appearing on the first page of search
-                  results.
-                </li>
-                <li className="py-1">
-                  Potential customers are finding your competitors instead of
-                  you.
-                </li>
-                <li className="py-1">
-                  You’re getting traffic, but no leads or conversions.
-                </li>
-                <li className="py-1">
-                  You’re unsure how to optimize your website for better
-                  rankings.
-                </li>
-                <li className="py-1">
-                  If this sounds familiar, you’re losing valuable business every
-                  day!
-                </li>
-              </ul>
+          <div className="card mb-3">
+            <div className="row g-0">
+              <div className="col-md-4">
+                <iframe
+                  width="420"
+                  height="315"
+                  src="https://www.youtube.com/embed/wkaRICh0xnA"
+                  frameborder="0"
+                  allowfullscreen
+                ></iframe>
+              </div>
             </div>
-            <div className="col-md-6 col-12">aslkdjalskjd</div>
-          </div> */}
+          </div>
         </div>
-      </div>
+      </div> */}
+      <B2BExporterVideo />
+
       <Industries
         howItWorks={HOW_IT_WORKS}
         clienTestimonialData={CLIENT_TESTIMONIAL}

@@ -28,7 +28,7 @@ const TitleBanner = ({
           className={`carousel-inner ${styles.carousel_inner} row d-flex align-items-center m-auto`}
         >
           <div className={`carousel-item active`} data-bs-interval="10000">
-            <div className="carousel-caption d-flex align-items-center justify-content-center">
+            <div className="carousel-caption d-flex align-items-center justify-content-center m-auto">
               <div className="text-center col-md-8 col-sm-12">
                 <div
                   className={`${styles.banner_title} m-auto pink_text`}
@@ -57,17 +57,22 @@ const TitleBanner = ({
         </div>
       </div>
 
-      <hr class="mt-4 mb-4" />
-
       {subTitle && (
-        <div
-          className={`w-50 text-white ${styles.banner_sub_title} m-auto py-3`}
-        >
-          <h2 className="text-center pink_text">{subTitle}</h2>
-        </div>
+        <>
+          <hr class="mt-4 mb-4" />
+          <div
+            className={`w-50 text-white ${styles.banner_sub_title} m-auto py-3`}
+          >
+            <h2 className="text-center pink_text">{subTitle}</h2>
+          </div>
+        </>
       )}
-      <div className="text-center text-white">{introduction}</div>
-      <hr class="mt-4 mb-4" />
+      {introduction && (
+        <>
+          <div className="text-center text-white">{introduction}</div>
+          <hr class="mt-4 mb-4" />
+        </>
+      )}
     </div>
   );
 };

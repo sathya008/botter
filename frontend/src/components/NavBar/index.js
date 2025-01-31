@@ -43,20 +43,6 @@ export const INDUSTRIES = [
   {
     name: "B2B Businesses",
     url: "b2b-business",
-    // child: [
-    //   {
-    //     name: "B2B Email Marketing",
-    //   },
-    //   {
-    //     name: "SEO",
-    //   },
-    //   {
-    //     name: "Linkedin Outreach",
-    //   },
-    //   {
-    //     name: "Market Analysis",
-    //   },
-    // ],
   },
   {
     name: "B2C Businesses",
@@ -75,7 +61,7 @@ export const INDUSTRIES = [
     url: "start-up",
   },
   {
-    name: "B2b Exporter",
+    name: "B2B Exporter",
     url: "b2b-exporter",
   },
 ];
@@ -227,24 +213,27 @@ const NavBar = async () => {
               </ul>
             </li>
             <li className="nav-item px-1">
-              <a
-                className="nav-link"
-                href="#"
-                data-bs-toggle="collapse"
-                data-bs-target=".navbar-collapse.show"
-              >
-                Success Stories
-              </a>
+              <Link href={`/blogs`}>
+                <span
+                  className="nav-link"
+                  href="#"
+                  data-bs-toggle="collapse"
+                  data-bs-target=".navbar-collapse.show"
+                >
+                  Blogs
+                </span>
+              </Link>
             </li>
             <li className="nav-item px-1">
-              <a
-                className="nav-link"
-                href="#"
-                data-bs-toggle="collapse"
-                data-bs-target=".navbar-collapse.show"
-              >
-                Our People
-              </a>
+              <Link href={`/case-study`}>
+                <span
+                  className="nav-link"
+                  data-bs-toggle="collapse"
+                  data-bs-target=".navbar-collapse.show"
+                >
+                  Case Studies
+                </span>
+              </Link>
             </li>
             <li className="nav-item px-1">
               <Link href={`/pricing`}>
@@ -257,8 +246,18 @@ const NavBar = async () => {
                 </span>
               </Link>
             </li>
+            <li className="nav-item px-1">
+              <a
+                className="nav-link"
+                href="/about-us"
+                data-bs-toggle="collapse"
+                data-bs-target=".navbar-collapse.show"
+              >
+                About Us
+              </a>
+            </li>
 
-            <li className={`nav-item dropdown dropdown-nav px-1`}>
+            {/* <li className={`nav-item dropdown dropdown-nav px-1`}>
               <a
                 className="nav-link dropdown-toggle dropdown-nav-toggle"
                 href="#"
@@ -289,8 +288,8 @@ const NavBar = async () => {
                   );
                 })}
               </ul>
-            </li>
-            <li className="nav-item px-1">
+            </li> */}
+            {/* <li className="nav-item px-1">
               <a
                 className="nav-link"
                 href="#"
@@ -299,7 +298,7 @@ const NavBar = async () => {
               >
                 Events
               </a>
-            </li>
+            </li> */}
           </ul>
           <ContactUsBtn />
         </div>

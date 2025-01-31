@@ -6,48 +6,39 @@ import Link from "next/link";
 
 const BLOG_LIST = [
   {
-    name: "7 Best Crowdfunding Marketing Agencies to Turn Ideas Into Reality",
+    name: "Lead Generation for Small Agencies: A Proven Path to Success",
     date: new Date(),
     time_to_read: "12 mins",
     written_by: "The Bot",
-    slug: "7-best-crowdfunding-marketing-agencies-to-turn-ideas-into-reality",
+    slug: "lead-generation-for-small-agencies-a-proven-path-to-success",
+    img: "/blog/start up blog.jpg",
   },
   {
-    name: "7 Best Crowdfunding Marketing Agencies to Turn Ideas Into Reality",
+    name: "How to Build a Profitable Business in the Modern Era",
     date: new Date(),
     time_to_read: "12 mins",
     written_by: "The Bot",
-    slug: "7-best-crowdfunding-marketing-agencies-to-turn-ideas-into-reality",
-  },
-  {
-    name: "7 Best Crowdfunding Marketing Agencies to Turn Ideas Into Reality",
-    date: new Date(),
-    time_to_read: "12 mins",
-    written_by: "The Bot",
-    slug: "7-best-crowdfunding-marketing-agencies-to-turn-ideas-into-reality",
-  },
-  {
-    name: "7 Best Crowdfunding Marketing Agencies to Turn Ideas Into Reality",
-    date: new Date(),
-    time_to_read: "12 mins",
-    written_by: "The Bot",
-    slug: "7-best-crowdfunding-marketing-agencies-to-turn-ideas-into-reality",
+    slug: "how-to-build-a-profitable-business-in-the-modern-era",
+    img: "/blog/b2b business.jpg",
   },
 ];
 
 const BlogListPage = () => {
   return (
     <>
-      <TitleBanner title={`The Bot Blog`} />
-      <div className={`container ${style.blog_page_bg} py-5`}>
+      <TitleBanner
+        title={`The Bot Blog`}
+        bgColor="linear-gradient(90deg, #04041e 5%,rgb(35, 35, 89) 24%, #000000 100%)"
+      />
+      <div className={`${style.blog_page_bg} py-5`}>
         <div className={`container`}>
-          <div className="row g-0">
+          <div className="row g-0 justify-content-start">
             {BLOG_LIST.map((blog, blogIdx) => {
               return (
                 <div className="col-md-3 col-sm-12" key={`blog-${blogIdx}`}>
                   <div className={`${style.blog_container}`}>
                     <CustomImage
-                      src={"/blog/blog.png"}
+                      src={blog.img}
                       imgClass={style.blog_img}
                       wrapperClss={style.img_wrapper}
                     />
