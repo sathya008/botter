@@ -6,11 +6,16 @@ import SuccessMessage from "./SuccessMsg";
 const ContactUsForm = () => {
   const [loc, setLoc] = useState("");
   const [loader, setLoader] = useState(false);
+  const [host, setHost] = useState("");
+
   useEffect(() => {
     navigator.geolocation.getCurrentPosition(function (position) {
       setLoc(`${position.coords.latitude},${position.coords.longitude}`);
     });
     console.log(process.env.NEXT_PUBLIC_API_BASE_URL);
+    if (window) {
+      setHost(window.location.href);
+    }
   }, []);
   const saveContactUs = async (e) => {
     setLoader(true);
@@ -32,6 +37,7 @@ const ContactUsForm = () => {
         alert("Something went wrong, will keep in touch with you !");
       });
   };
+
   return (
     <>
       {loader && (
@@ -57,7 +63,7 @@ const ContactUsForm = () => {
         }}
         id="contact-us-form"
       >
-        <input type="hidden" value={window.location.href} name="source" />
+        <input type="hidden" value={host} name="source" />
         <input type="hidden" value={loc} name="location" />
 
         <div className="form-floating mb-3">
