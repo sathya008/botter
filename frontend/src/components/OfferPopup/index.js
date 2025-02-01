@@ -66,9 +66,7 @@ const OfferPopUp = () => {
                   <div className="form py-4">
                     <ol>
                       <li>Invest just ₹3 Lakhs to expand globally.</li>
-                      <li>
-                        100% Money-Back Guarantee if no enquiries are generated
-                      </li>
+                      <li>We guarantee results every single time</li>
                       <li>
                         Exclusive Offer: Limited to the first 5 exporters only
                       </li>
