@@ -82,7 +82,7 @@ const Footer = () => {
               ></i>
             </Link>
             <Link
-              href="https://www.instagram.com/thebotagency/"
+              href="https://www.instagram.com/thebot.agency/"
               className={`px-2`}
               target="_blank"
             >

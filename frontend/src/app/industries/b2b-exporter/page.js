@@ -11,7 +11,7 @@ export async function generateMetadata({ params, searchParams }, parent) {
   return {
     title: "Data-Driven Export Solutions | The Bot Agenc",
     description:
-      "Our data-backed export solutions help manufacturers in petrochemical, construction, and pharmaceutical industries secure exclusive B2B leads in 3 global markets. Guaranteed enquiries or 100% money back within 6 months.",
+      "Our data-backed export solutions help manufacturers in petrochemical, construction, and pharmaceutical industries secure exclusive B2B leads in 3 global markets. Guaranteed enquiries or We guarantee results within 6 months.",
     keywords:
       "Data-driven B2B export solutions, Custom machinery export services",
   };
@@ -287,7 +287,7 @@ const B2BExporterPage = () => {
           "Export Your Custom Machinery to 3 Countries with Just ₹3 Lakhs!"
         }
         fontSize="3rem"
-        subTitle="Guaranteed Export Enquiries or 100% Money Back in 6 Months"
+        subTitle="Guaranteed Export Enquiries or We guarantee results in 6 Months"
         introduction={
           "It’s time to leave behind outdated methods and adopt a smarter, data-driven approach to take your export business global."
         }
