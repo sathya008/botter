@@ -142,7 +142,7 @@ REST_FRAMEWORK = {
 }
 
 CORS_ORIGIN_WHITELIST = [
-    'http://localhost:8080'
+    'http://localhost:8080', 'https://www.thebot.agency', 'https://www.botdigitalsolutions.com'
 ]
 
 CSRF_TRUSTED_ORIGINS = ['http://*', 'https://*']
