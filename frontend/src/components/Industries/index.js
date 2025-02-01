@@ -221,7 +221,7 @@ const Industries = ({
               {industriesWeServe?.map((process, processIdx) => {
                 return (
                   <div
-                    className="col-md-6 col-12"
+                    className="col-md-4 col-12"
                     key={`our-process-${processIdx}`}
                   >
                     <div className="border border-1 rounded-3 p-3 card-hover h-100 p-4 text-start">

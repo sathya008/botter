@@ -171,6 +171,112 @@ const INDUSTRIES_WE_SERVE = [
       "Developing personalized marketing strategies to highlight consultancy expertise, attracting clients seeking specialized advisory services.",
     icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
   },
+  {
+    name: "Automotive Components",
+    description: "Exporting auto parts, batteries, and EV components.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Industrial Machinery",
+    description:
+      "Heavy machinery, CNC machines, and robotics for manufacturing units.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Aerospace & Defense Equipment",
+    description:
+      "Aircraft components, surveillance systems, and defense technology.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Packaging Machinery",
+    description: "Flexible, rigid, and automated packaging solutions.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Mining & Construction Equipment",
+    description: "Crushers, excavators, and material handling systems.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Renewable Energy Solutions",
+    description: "Solar panels, wind turbines, and battery storage solutions.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Oil & Gas Equipment",
+    description: "Pipeline systems, refinery machinery, and drilling tools.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Water Treatment & Filtration",
+    description: "Industrial water purification, desalination systems.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Smart City Solutions",
+    description:
+      "IoT-based urban planning, street lighting, and traffic management systems.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Industrial Automation & IoT",
+    description: "Smart factory automation, sensors, and AI-driven solutions.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Electronic Components",
+    description: "PCB boards, semiconductors, and power supply units.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Medical Devices & Equipment",
+    description: "Diagnostic tools, hospital machinery, and biotech solutions.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Pharma Machinery & Packaging",
+    description:
+      "Tablet press machines, capsule fillers, and injectables packaging.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Specialty Chemicals & Coatings",
+    description: "Paints, adhesives, and polymer-based chemicals.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Laboratory Equipment",
+    description:
+      "Analytical instruments, biotech research tools, and lab automation.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Agri-Tech & Irrigation Solutions",
+    description:
+      "Drip irrigation, greenhouse automation, and precision farming.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Food Processing Machinery",
+    description: "Dairy, bakery, meat processing, and beverage production.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Cold Chain Logistics & Storage",
+    description: "Refrigeration units, temperature-controlled storage.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Technical Textiles",
+    description: "Fire-resistant fabrics, industrial filters, and geotextiles.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Furniture & Interior Solutions",
+    description: "Modular office furniture, industrial shelving.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
 ];
 
 const B2BExporterPage = () => {

@@ -1,48 +1,124 @@
+"use client";
 import CustomButton from "@/components/custom/CustomButton";
+import { useEffect, useState } from "react";
+import SuccessMessage from "./SuccessMsg";
 
 const ContactUsForm = () => {
+  const [loc, setLoc] = useState("");
+  const [loader, setLoader] = useState(false);
+  useEffect(() => {
+    navigator.geolocation.getCurrentPosition(function (position) {
+      setLoc(`${position.coords.latitude},${position.coords.longitude}`);
+    });
+    console.log(process.env.NEXT_PUBLIC_API_BASE_URL);
+  }, []);
+  const saveContactUs = async (e) => {
+    setLoader(true);
+    const formData = new FormData(e.target);
+    fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/lead-generate/`, {
+      method: "POST",
+      body: formData,
+    })
+      .then((response) => response.json())
+      .then((result) => {
+        document.getElementById("contact-us-form").reset();
+        document.getElementById("success-msg-modal-btn").click();
+        setLoader(false);
+      })
+      .catch((error) => {
+        setLoader(false);
+
+        document.getElementById("contact-us-form").reset();
+        alert("Something went wrong, will keep in touch with you !");
+      });
+  };
   return (
     <>
-      <div className="form-floating mb-3">
-        <input
-          type="text"
-          className="form-control"
-          id="firstName"
-          placeholder="First Name"
-        />
-        <label htmlFor="firstName">First Name</label>
-      </div>
-      <div className="form-floating mb-3">
-        <input
-          type="text"
-          className="form-control"
-          id="lastName"
-          placeholder="Last Name"
-        />
-        <label htmlFor="lastName">Last Name</label>
-      </div>
-      <div className="form-floating mb-3">
-        <input
-          type="email"
-          className="form-control"
-          id="workEmail"
-          placeholder="Work Email"
-        />
-        <label htmlFor="floatingInput">Work Email</label>
-      </div>
-      <div className="form-floating mb-3">
-        <textarea
-          className="form-control"
-          placeholder="What tasks would you like to solve?"
-          id="floatingTextarea2"
-        ></textarea>
-        <label htmlFor="floatingTextarea2">
-          What tasks would you like to solve?
-        </label>
-      </div>
-      <div className="mb-3 mt-5">
-        <CustomButton title={`Book Demo`} />
-      </div>
+      {loader && (
+        <div
+          id="spinner-div"
+          className="pt-5 pt-5 d-flex align-items-center justify-content-center"
+        >
+          <div className="d-flex align-items-center">
+            <div
+              className="spinner-border ms-auto"
+              role="status"
+              aria-hidden="true"
+            ></div>
+          </div>
+        </div>
+      )}
+
+      <SuccessMessage />
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          saveContactUs(e);
+        }}
+        id="contact-us-form"
+      >
+        <input type="hidden" value={window.location.href} name="source" />
+        <input type="hidden" value={loc} name="location" />
+
+        <div className="form-floating mb-3">
+          <input
+            type="text"
+            className="form-control"
+            id="firstName"
+            placeholder="First Name"
+            name="first_name"
+            required
+          />
+          <label htmlFor="firstName">First Name</label>
+        </div>
+        <div className="form-floating mb-3">
+          <input
+            type="text"
+            className="form-control"
+            id="lastName"
+            placeholder="Last Name"
+            name="last_name"
+            required
+          />
+          <label htmlFor="lastName">Last Name</label>
+        </div>
+        <div className="form-floating mb-3">
+          <input
+            type="email"
+            className="form-control"
+            id="workEmail"
+            placeholder="Work Email"
+            name="email"
+            required
+          />
+          <label htmlFor="workEmail">Work Email</label>
+        </div>
+        <div className="form-floating mb-3">
+          <input
+            type="number"
+            className="form-control"
+            id="phone"
+            placeholder="Phone"
+            name="phone"
+            required
+          />
+          <label htmlFor="phone">Phone Number</label>
+        </div>
+        <div className="form-floating mb-3">
+          <textarea
+            className="form-control"
+            placeholder="What tasks would you like to solve?"
+            id="floatingTextarea2"
+            name="note"
+          ></textarea>
+          <label htmlFor="floatingTextarea2">
+            What tasks would you like to solve?
+          </label>
+        </div>
+        <div className="mb-3 mt-5">
+          <CustomButton title={`Book Demo`} />
+        </div>
+      </form>
     </>
   );
 };
