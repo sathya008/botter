@@ -3,6 +3,7 @@ import styles from "./styles.module.css";
 import PrCard from "@/components/Pricing/PrPeople/PrCard";
 import CustomImage from "@/components/custom/Image";
 import Clients from "@/components/Clients";
+import BookYourConsultation from "@/components/custom/BookYourConsultation";
 
 const WHY_CHOOSE_US = [
   {
@@ -124,14 +125,14 @@ const AboutUsPage = () => {
           </div>
         </div>
 
-        <div className="d-flex">
-          <div className={`${styles.our_mission_section} p-5`}>
+        <div className="d-flex flex-wrap">
+          <div className={`${styles.our_mission_section} `}>
             <div className="text-center fw-bolder fs-1 pink_text">
               <CustomImage src={"/world.png"} />
             </div>
           </div>
           <div
-            className={`${styles.our_mission_content_section} p-5 lh-sm fs-3 text-white d-flex align-items-center`}
+            className={`${styles.our_mission_content_section} lh-sm fs-3 text-white d-flex align-items-center`}
           >
             <div>
               <div className="fw-bolder fs-1 pink_text">Our Vision</div>
@@ -143,9 +144,9 @@ const AboutUsPage = () => {
             </div>
           </div>
         </div>
-        <div className="d-flex">
+        <div className="d-flex flex-wrap">
           <div
-            className={`${styles.our_mission_content_section} p-5 lh-sm fs-3 text-white d-flex align-items-center`}
+            className={`${styles.our_mission_content_section} lh-sm fs-3 text-white d-flex align-items-center`}
           >
             <div>
               <div className="fw-bolder fs-1 pink_text">Our Mission</div>
@@ -163,7 +164,7 @@ const AboutUsPage = () => {
             </div>
           </div>
         </div>
-        <div className={`${styles.founder_bg} text-white fs-6`}>
+        <div className={`${styles.founder_bg} text-white fs-6 mt-5`}>
           <div className="fw-bolder fs-1">
             Meet the Founder –{" "}
             <span className="text-black"> Evangelin Gladin</span>
@@ -204,7 +205,16 @@ const AboutUsPage = () => {
           </div>
         </div>
       </div>
-      <Clients />
+      <div className="py-5">
+        <Clients />
+      </div>
+
+      <BookYourConsultation
+        name={"Let’s Scale Your Business to the Next Level!"}
+        description={
+          "Ready to expand globally? Let’s build your brand & 10X your growth!"
+        }
+      />
     </div>
   );
 };
