@@ -48,8 +48,11 @@ const Clients = () => {
 
   return (
     <>
+      <div className="pt-5 text-white fw-bolder fs-1 px-4 text-center pb-3">
+        Out Clients
+      </div>
       <div
-        className={`d-flex overflow-auto pt-5 gap-5 hide-scroll`}
+        className={`d-flex overflow-auto  gap-5 hide-scroll`}
         ref={bannerServicesRef}
       >
         <div className={`d-flex ${styles.track}`}>

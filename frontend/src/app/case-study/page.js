@@ -21,6 +21,7 @@ const CaseStudyListPage = () => {
       <TitleBanner
         title={`The Bot Case Studies`}
         bgColor="linear-gradient(90deg, #04041e 5%,rgb(35, 35, 89) 24%, #000000 100%)"
+        showContactUs={false}
       />
       <div className={`container ${style.blog_page_bg} py-5`}>
         <div className={`container`}>

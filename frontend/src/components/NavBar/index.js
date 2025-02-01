@@ -247,14 +247,15 @@ const NavBar = async () => {
               </Link>
             </li>
             <li className="nav-item px-1">
-              <a
-                className="nav-link"
-                href="/about-us"
-                data-bs-toggle="collapse"
-                data-bs-target=".navbar-collapse.show"
-              >
-                About Us
-              </a>
+              <Link href={`/about-us`}>
+                <span
+                  className="nav-link"
+                  data-bs-toggle="collapse"
+                  data-bs-target=".navbar-collapse.show"
+                >
+                  About Us
+                </span>
+              </Link>
             </li>
 
             {/* <li className={`nav-item dropdown dropdown-nav px-1`}>

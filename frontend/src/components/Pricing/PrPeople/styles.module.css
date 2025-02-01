@@ -5,8 +5,8 @@
   background: #232246;
   color: white;
 
-  width: calc(20% - 30px);
-  min-width: calc(20% - 30px);
+  width: calc(25% - 30px);
+  min-width: calc(25% - 30px);
 }
 
 .pricing_people_tile_title {

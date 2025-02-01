@@ -29,9 +29,10 @@ const BlogListPage = () => {
       <TitleBanner
         title={`The Bot Blog`}
         bgColor="linear-gradient(90deg, #04041e 5%,rgb(35, 35, 89) 24%, #000000 100%)"
+        showContactUs={false}
       />
-      <div className={`${style.blog_page_bg} py-5`}>
-        <div className={`container`}>
+      <div className={``}>
+        <div className={`container ${style.blog_page_bg} py-5`}>
           <div className="row g-0 justify-content-start">
             {BLOG_LIST.map((blog, blogIdx) => {
               return (

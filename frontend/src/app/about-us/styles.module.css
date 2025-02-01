@@ -1,0 +1,19 @@
+.how_it_started_cotainer {
+  border: 0.1rem solid white;
+  border-radius: 3rem 0rem;
+}
+
+.our_mission_section {
+  width: 40%;
+}
+
+.our_mission_content_section {
+  width: 60%;
+}
+
+.founder_bg {
+  background-image: linear-gradient(135deg, #87889f 0%, #1e1f47 100%);
+  border-radius: 2rem;
+  padding: 5rem;
+  background-size: 100% 100%;
+}

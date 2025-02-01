@@ -20,7 +20,7 @@
   font-size: 1.745rem;
   line-height: 1.1;
   font-size: 4.5rem !important;
-  width: 75%;
+  width: 100%;
 }
 
 .banner_sub_title {
@@ -29,7 +29,8 @@
   font-style: normal;
   line-height: 1.1;
   font-size: 1.5rem !important;
-  width: 50%;
+  width: 75%;
+  font-weight: 400;
 }
 
 .meet_promo_title {
