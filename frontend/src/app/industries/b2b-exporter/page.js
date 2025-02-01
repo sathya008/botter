@@ -81,20 +81,6 @@ const FAQ_DATA = [
   },
 ];
 
-const WHAT_WE_OFFER = [];
-
-const WHY_CHOOSE_US = [
-  {
-    name: "Reach buyers in 3 global markets within 6 months.",
-  },
-  {
-    name: "Get exclusive, high-quality leads for your business.",
-  },
-  {
-    name: "Enjoy a 100% money-back guarantee if no export enquiries are generated.",
-  },
-];
-
 const OUR_RESULTS = [];
 
 const INDUSTRIES_WE_SERVE = [
@@ -123,6 +109,66 @@ const INDUSTRIES_WE_SERVE = [
         <div>Tailored solutions for pharma production needs.</div>
       </div>
     ),
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Pharmaceutical Industry",
+    description:
+      "Implementing data-driven marketing strategies to enhance brand visibility and drive sales in the competitive pharma market.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Construction Industry",
+    description:
+      "Developing targeted campaigns to showcase construction services and projects, attracting potential clients and investors.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Petrochemical Industry",
+    description:
+      "Crafting specialized marketing approaches to highlight petrochemical products and innovations, connecting with industry stakeholders.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Heavy Industrial Equipment",
+    description:
+      "Creating comprehensive marketing plans to promote heavy machinery, reaching key decision-makers in the industry.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Chemical Industry",
+    description:
+      "Designing strategic marketing initiatives to position chemical products effectively in the market, ensuring compliance and safety emphasis.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Heavy Metal Fabrication",
+    description:
+      "Showcasing fabrication capabilities through targeted marketing efforts, appealing to industries requiring custom metalwork solutions.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Solar Structuring",
+    description:
+      "Promoting solar structuring services and products, emphasizing sustainability and innovation to attract eco-conscious clients.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Tech Companies",
+    description:
+      "Implementing advanced digital marketing strategies to enhance online presence, user engagement, and lead generation for technology firms.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Digital Agencies",
+    description:
+      "Providing tailored marketing solutions to help agencies expand their client base and showcase their unique services effectively.",
+    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+  },
+  {
+    name: "Consultancies",
+    description:
+      "Developing personalized marketing strategies to highlight consultancy expertise, attracting clients seeking specialized advisory services.",
     icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
   },
 ];
