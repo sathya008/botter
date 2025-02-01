@@ -187,57 +187,7 @@ const B2BExporterPage = () => {
         }
         bgColor="linear-gradient(to top, #30cfd0 0%, #330867 100%)"
       />
-      {/* <div className="">
-        <div className="container py-5">
-          <div className="card mb-3">
-            <div className="row g-0">
-              <div className="col-md-4">
-                <CustomImage
-                  src={"/world.png"}
-                  className="img-fluid rounded-start"
-                  alt="..."
-                />
-              </div>
-              <div className="col-md-8 d-flex align-items-center">
-                <div className="card-body">
-                  <h3 className="card-title">
-                    Tired of the Old Ways of Generating Leads?
-                  </h3>
-                  <p className="card-text">
-                    <ul className="">
-                      <li className="py-1">
-                        ❌ Are exhibitions, trade shows, and cold outreach
-                        burning your time and money?
-                      </li>
-                      <li className="py-1">
-                        ❌ Struggling to find reliable global buyers for your
-                        customised machinery?
-                      </li>
-                      <li className="py-1">
-                        ❌ Frustrated with unproductive leads that don’t
-                        translate into sales?{" "}
-                      </li>
-                    </ul>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="card mb-3">
-            <div className="row g-0">
-              <div className="col-md-4">
-                <iframe
-                  width="420"
-                  height="315"
-                  src="https://www.youtube.com/embed/wkaRICh0xnA"
-                  frameborder="0"
-                  allowfullscreen
-                ></iframe>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div> */}
+
       <B2BExporterVideo />
 
       <Industries

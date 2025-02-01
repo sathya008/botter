@@ -15,6 +15,7 @@
 }
 
 .img_wrapper {
+  width: 20%;
 }
 
 .blog_container:hover > .img_wrapper > .blog_img {
@@ -37,4 +38,17 @@
 }
 
 .dot_icon {
+}
+
+.blog_short_desc {
+  width: 80%;
+}
+
+@media (max-width: 768px) {
+  .blog_short_desc {
+    width: 100%;
+  }
+  .img_wrapper {
+    width: 100%;
+  }
 }

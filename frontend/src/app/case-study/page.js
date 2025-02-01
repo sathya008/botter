@@ -12,6 +12,8 @@ const CASE_STUDY_LIST = [
     written_by: "The Bot",
     slug: "turning-challenges-into-opportunities-rajog-groundscrews-international-growth-story",
     img: "/blog/start up blog.jpg",
+    description:
+      "We identified an untapped opportunity in the international market where demand for ground screw products was significantly higher. Instead of targeting Indian customers, we repositioned their business to cater to international clients..",
   },
 ];
 
@@ -28,36 +30,46 @@ const CaseStudyListPage = () => {
           <div className="row g-0 justify-content-start">
             {CASE_STUDY_LIST.map((case_study, caseStudyIdx) => {
               return (
-                <div
-                  className="col-md-3 col-sm-12"
-                  key={`case-study-${caseStudyIdx}`}
-                >
-                  <div className={`${style.blog_container}`}>
+                <div className="" key={`case-study-${caseStudyIdx}`}>
+                  <div className={`${style.blog_container} d-flex flex-wrap`}>
                     <CustomImage
                       src={case_study.img}
                       imgClass={style.blog_img}
                       wrapperClss={style.img_wrapper}
                     />
-                    <div className="px-3">
-                      <div className={`${style.blog_item__info} pb-2`}>
-                        <span className="pe-2">
-                          {case_study.date.toISOString().split("T")[0]}
-                        </span>
-                        <span>
-                          <i
-                            className={`fa fa-circle ${style.dot_icon} pe-2`}
-                            aria-hidden="true"
-                          ></i>
-                          {case_study.time_to_read}
-                        </span>
-                      </div>
-                      <div className={`${style.blog_title}`}>
+                    <div
+                      className={`px-3 d-flex align-items-center ${style.blog_short_desc}`}
+                    >
+                      <div>
+                        <div className={`${style.blog_item__info} pb-2`}>
+                          <span className="pe-2">
+                            {case_study.date.toISOString().split("T")[0]}
+                          </span>
+                          <span>
+                            <i
+                              className={`fa fa-circle ${style.dot_icon} pe-2`}
+                              aria-hidden="true"
+                            ></i>
+                            {case_study.time_to_read}
+                          </span>
+                        </div>
+                        <div className={`${style.blog_title}`}>
+                          <Link href={`/case-study/${case_study.slug}`}>
+                            {case_study.name}
+                          </Link>
+                        </div>
+                        <div
+                          dangerouslySetInnerHTML={{
+                            __html: case_study.description,
+                          }}
+                        ></div>
                         <Link href={`/case-study/${case_study.slug}`}>
-                          {case_study.name}
+                          <span href="#"> Read more</span>
                         </Link>
                       </div>
                     </div>
                   </div>
+                  <div className="border-bottom border-2 py-1"></div>
                 </div>
               );
             })}

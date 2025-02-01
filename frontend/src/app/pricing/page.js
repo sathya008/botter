@@ -208,7 +208,9 @@ const Pricing = () => {
               <div className="fw-bolder fs-3 py-4">
                 Which Plan is Right for You?
               </div>
-              <div className="d-flex justify-content-between flex-wrap">
+              <div
+                className={`d-flex justify-content-between ${styles.flex_wrap}`}
+              >
                 <div className="px-2">
                   ✅ Need a task-based marketing expert? → Choose "Get Started"
                   ($800/month)

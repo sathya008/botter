@@ -117,11 +117,17 @@
   letter-spacing: -0.02em;
 }
 
+.flex_wrap {
+}
+
 @media (max-width: 768px) {
   .pricing_title {
     font-size: 2rem;
   }
   .pricing_sub_title {
     width: 100%;
+  }
+  .flex_wrap {
+    flex-wrap: wrap;
   }
 }

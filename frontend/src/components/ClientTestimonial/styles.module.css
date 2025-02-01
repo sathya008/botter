@@ -17,8 +17,8 @@
 }
 
 .testimonial_content {
-  width: calc(80% - 30px) !important;
-  min-width: calc(80% - 30px) !important;
+  width: calc(95% - 30px) !important;
+  min-width: calc(95% - 30px) !important;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* Internet Explorer 10+ */
   scroll-behavior: smooth;
