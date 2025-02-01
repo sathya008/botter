@@ -12,3 +12,7 @@
   line-height: 1.4;
   letter-spacing: -0.02em;
 }
+
+.pricing_services_description:hover {
+  color: white;
+}

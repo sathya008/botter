@@ -169,39 +169,59 @@ const AboutUsPage = () => {
             Meet the Founder –{" "}
             <span className="text-black"> Evangelin Gladin</span>
           </div>
-          <div className="py-2">
-            <span className="text-black fw-bolder"> Evangelin Gladin</span>, a
-            seasoned international sales & marketing strategist, has spent the
-            last 19 years working with businesses in India, the Gulf, and
-            Africa, helping them expand their brands and scale internationally.
-          </div>
-          <div className="py-2">
-            Through deep experience in export branding, SaaS marketing, and B2B
-            sales strategies, she realized that most businesses struggle with
-            digital transformation, lead generation, and positioning themselves
-            globally.
-          </div>
-          <div className="py-2">
-            This led to the creation of The Bot Agency—a high-impact digital
-            growth partner for businesses ready to scale beyond borders.
-          </div>
-          <div className="py-2">
-            Under her leadership, The Bot Agency has successfully
-            <ul>
-              <li>
-                Helped 50+ businesses grow with digital marketing & branding.
-              </li>
-              <li>Developed marketing frameworks for global expansion.</li>
-              <li>
-                Generated consistent revenue growth for exporters, SaaS
-                founders, and agencies.
-              </li>
-            </ul>
-          </div>
-          <div className="py-2">
-            Today, she and her expert team of strategists, content creators, and
-            digital growth specialists are on a mission to help businesses
-            scale, automate, and dominate their industries.
+          <hr />
+
+          <div className="d-flex flex-wrap">
+            <div className={`${styles.about_us_founder_content_wrapper}`}>
+              <div className="py-2">
+                <span className="text-black fw-bolder"> Evangelin Gladin</span>,
+                a seasoned international sales & marketing strategist, has spent
+                the last 19 years working with businesses in India, the Gulf,
+                and Africa, helping them expand their brands and scale
+                internationally.
+              </div>
+              <div className="py-2">
+                Through deep experience in export branding, SaaS marketing, and
+                B2B sales strategies, she realized that most businesses struggle
+                with digital transformation, lead generation, and positioning
+                themselves globally.
+              </div>
+              <div className="py-2">
+                This led to the creation of The Bot Agency—a high-impact digital
+                growth partner for businesses ready to scale beyond borders.
+              </div>
+              <div className="py-2">
+                Under her leadership, The Bot Agency has successfully
+                <ul>
+                  <li>
+                    Helped 50+ businesses grow with digital marketing &
+                    branding.
+                  </li>
+                  <li>Developed marketing frameworks for global expansion.</li>
+                  <li>
+                    Generated consistent revenue growth for exporters, SaaS
+                    founders, and agencies.
+                  </li>
+                </ul>
+              </div>
+              <div className="py-2">
+                Today, she and her expert team of strategists, content creators,
+                and digital growth specialists are on a mission to help
+                businesses scale, automate, and dominate their industries.
+              </div>
+            </div>
+
+            <hr />
+
+            <div
+              className={`d-flex justify-content-center align-items-center ${styles.about_us_founder_img}`}
+            >
+              <CustomImage
+                src={"/profile/Evangelin-Gladin.jpeg"}
+                wrapperClss={styles.about_us_founder_img_container}
+                alt="Evangelin Gladin"
+              />
+            </div>
           </div>
         </div>
       </div>
