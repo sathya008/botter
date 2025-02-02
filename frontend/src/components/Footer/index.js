@@ -28,9 +28,14 @@ const Footer = () => {
                 className={`${style.footer_a} py-1`}
                 key={`services-footer-${serviceIdx}`}
               >
-                <a className="dropdown-item nav-dropdown-item" href="#">
+                <Link
+                  href={`/services/${
+                    service?.url ? service?.url : service.name
+                  }`}
+                  className="dropdown-item nav-dropdown-item"
+                >
                   {service?.name}
-                </a>
+                </Link>
               </div>
             );
           })}
@@ -45,9 +50,14 @@ const Footer = () => {
                 className={`${style.footer_a} py-1`}
                 key={`services-footer-${industryIdx}`}
               >
-                <a className="dropdown-item nav-dropdown-item" href="#">
-                  {industry.name}
-                </a>
+                <Link
+                  href={`/industries/${
+                    industry?.url ? industry?.url : industry.name
+                  }`}
+                  className="dropdown-item nav-dropdown-item"
+                >
+                  {industry?.name}
+                </Link>
               </div>
             );
           })}
@@ -60,9 +70,12 @@ const Footer = () => {
                 className={`${style.footer_a} py-1`}
                 key={`company-footer-${companyRowIdx}`}
               >
-                <a className="dropdown-item nav-dropdown-item" href="#">
+                <Link
+                  className="dropdown-item nav-dropdown-item"
+                  href={companyRow.link}
+                >
                   {companyRow.name}
-                </a>
+                </Link>
               </div>
             );
           })}
@@ -100,7 +113,7 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      <div className="d-flex justify-content-center">
+      <div className="d-flex justify-content-start py-2">
         <div>© 2024 TheBot. All rights reserved.</div>
         <div className="px-3">
           <Link

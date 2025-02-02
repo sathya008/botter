@@ -645,3 +645,8 @@ hr {
     opacity: 1;
   }
 }
+
+.footer-menu-item {
+  color: white !important;
+  font-size: 0.9rem;
+}
