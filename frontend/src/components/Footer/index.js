@@ -113,7 +113,7 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      <div className="d-flex justify-content-start py-2">
+      <div className="d-flex justify-content-start pt-5">
         <div>© 2024 TheBot. All rights reserved.</div>
         <div className="px-3">
           <Link
