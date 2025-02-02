@@ -41,7 +41,9 @@ const BlogListPage = () => {
             {BLOG_LIST.map((blog, blogIdx) => {
               return (
                 <div className="" key={`blog-${blogIdx}`}>
-                  <div className={`${style.blog_container} d-flex flex-wrap`}>
+                  <div
+                    className={`${style.blog_container} d-flex flex-wrap fadeIn`}
+                  >
                     <CustomImage
                       src={blog.img}
                       imgClass={style.blog_img}

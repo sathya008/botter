@@ -6,7 +6,7 @@ const CommonContainer = ({
 }) => {
   return (
     <div className="container pb-5">
-      <div className={`${styles.common_container_bg} `}>
+      <div className={`${styles.common_container_bg} fadeIn`}>
         <div className="d-flex align-items-center justify-content-center">
           <div className="text-center text-white fs-1 fw-bolder">{title}</div>
         </div>

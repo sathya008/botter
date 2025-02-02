@@ -30,10 +30,10 @@ const Banner = () => {
 
               <div className="carousel-caption d-flex align-items-center">
                 <div className="w-100">
-                  <div className={`${styles.banner_title}`}>
+                  <div className={`${styles.banner_title} fadeIn`}>
                     Explore our MaaS
                   </div>
-                  <div className={`${styles.banner_sub_title} py-3`}>
+                  <div className={`${styles.banner_sub_title} py-3 fadeIn`}>
                     MARKETING FOR UNSTOPPABLE GROWTH
                   </div>
                   <div className="row">
@@ -43,7 +43,9 @@ const Banner = () => {
                       </div>
                     </div>
                     <div className="col-sm-12 col-md-4 pe-3">
-                      <div className={`${styles.banner_sub_content} py-3`}>
+                      <div
+                        className={`${styles.banner_sub_content} py-3 fadeIn`}
+                      >
                         Go to Market Strategy, Branding, Design, Development,
                         Content, Ads and all you need in one package from a
                         leading digital marketing company worldwide.

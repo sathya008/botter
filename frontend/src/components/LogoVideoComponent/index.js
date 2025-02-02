@@ -9,7 +9,7 @@ const LogoVideoComponent = () => {
   return (
     showVideoComponent && (
       <div className={`${style.video_wrapper}`}>
-        <div className="d-flex justify-content-end">
+        <div className="d-flex justify-content-end fadeIn">
           <i
             className="fa fa-times cursor-pointer"
             aria-hidden="true"

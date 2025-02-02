@@ -31,7 +31,9 @@ const CaseStudyListPage = () => {
             {CASE_STUDY_LIST.map((case_study, caseStudyIdx) => {
               return (
                 <div className="" key={`case-study-${caseStudyIdx}`}>
-                  <div className={`${style.blog_container} d-flex flex-wrap`}>
+                  <div
+                    className={`${style.blog_container} d-flex flex-wrap fadeIn`}
+                  >
                     <CustomImage
                       src={case_study.img}
                       imgClass={style.blog_img}

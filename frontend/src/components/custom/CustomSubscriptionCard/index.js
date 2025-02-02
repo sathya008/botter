@@ -7,7 +7,7 @@ const CustomSubscriptionCard = ({
   label = "Department",
 }) => {
   return (
-    <div className="col-lg-3 col-md-4 col-12 py-4">
+    <div className="col-lg-3 col-md-4 col-12 py-4 fadeIn">
       <div
         className={`h-100 p-4 border border-1 rounded-3 ${styles.subscription_wrapper}`}
       >

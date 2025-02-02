@@ -28,13 +28,15 @@ const CommonBanner = ({
           <div className={`carousel-item active`} data-bs-interval="10000">
             <div className="carousel-caption d-flex align-items-center justify-content-center">
               <div className="text-center">
-                <div className={`${styles.banner_title} py-5 m-auto`}>
+                <div className={`${styles.banner_title} py-5 m-auto fadeIn`}>
                   {title}
                 </div>
-                <div className={`m-auto ${styles.banner_sub_title} pb-5`}>
+                <div
+                  className={`m-auto ${styles.banner_sub_title} pb-5 fadeIn`}
+                >
                   {subTitle}
                 </div>
-                <div className={`row g-0 m-auto ${styles.banner_btn}`}>
+                <div className={`row g-0 m-auto ${styles.banner_btn} fadeIn`}>
                   <div className="col-md-6">
                     <BookDemoBtn />
                   </div>

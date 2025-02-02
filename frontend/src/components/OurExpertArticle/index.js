@@ -5,13 +5,13 @@ import style from "./styles.module.css";
 const OurExpertArticle = ({ data = [] }) => {
   return (
     <div className={`container pt-5`}>
-      <h1 className={`${style.article_heading} pink_text pt-2`}>
+      <h1 className={`${style.article_heading} pink_text pt-2 fadeIn`}>
         What We Offer
       </h1>
       <div className="row g-4">
         {data.map((what_we_offer, blogIdx) => {
           return (
-            <div key={`blog-${blogIdx}`} className={`col-sm-6 col-md-3`}>
+            <div key={`blog-${blogIdx}`} className={`col-sm-6 col-md-3 fadeIn`}>
               <div
                 className={`${style.article_bg} h-100 border border-1 rounded-3 d-flex align-items-center`}
               >

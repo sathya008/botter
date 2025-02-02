@@ -193,7 +193,7 @@ const CaseStudyDetails = async ({ params }) => {
         <div className={`${styles.blog_page_bg} p-5`}>
           <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-              <li class="breadcrumb-item">
+              <li class="breadcrumb-item ">
                 <a href="/case-study">Case Study</a>
               </li>
               <li class="breadcrumb-item active" aria-current="page">
@@ -204,13 +204,14 @@ const CaseStudyDetails = async ({ params }) => {
           <div className={styles.blog_page_wrapper}>
             <CustomImage src={BlogDetails[slug].img} />
           </div>
-          <h1 className="py-4 text-uppercase fw-bold text-center">
+          <h1 className="py-4 text-uppercase fw-bold text-center fadeIn">
             {BlogDetails[slug].title}
           </h1>
           <div
             dangerouslySetInnerHTML={{
               __html: BlogDetails[slug].content,
             }}
+            className="fadeIn"
           ></div>
         </div>
       </div>

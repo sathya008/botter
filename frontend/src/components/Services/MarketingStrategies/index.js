@@ -107,13 +107,13 @@ const MarketingStrategies = () => {
         <div className="d-flex g-5 align-items-center">
           <div className="text-white">
             <div className={styles.marketing_strategies_content_title}>
-              <h1 className="fs-3 m-auto pb-2">
+              <h1 className="fs-3 m-auto pb-2 fadeIn">
                 Your team is talented, but without a clear roadmap, it’s hard to
                 achieve your marketing goals. That’s where we come in!
               </h1>
             </div>
             <div
-              className={`${styles.marketing_strategies_content_description} py-3`}
+              className={`${styles.marketing_strategies_content_description} py-3 fadeIn`}
             >
               We provide comprehensive marketing strategies tailored to your
               business needs. Whether it’s a monthly, quarterly, or yearly plan,
@@ -153,7 +153,7 @@ const MarketingStrategies = () => {
 
       <div>
         <div className="py-5">
-          <div className={`${styles.marketing_strategies_title} lh-sm`}>
+          <div className={`${styles.marketing_strategies_title} lh-sm fadeIn`}>
             <div className="text-center fw-bolder fs-1 w-75 m-auto pb-1">
               <span className="pink_text">Who Is This For?</span>
             </div>
@@ -164,7 +164,7 @@ const MarketingStrategies = () => {
               that{" "}
             </div>
           </div>
-          <div className="row g-0 py-2">
+          <div className="row g-0 py-2 fadeIn">
             <div className="col-md-4 col-12">
               <div
                 className={`text-white text-center  fs-4 ${styles.marketing_strategies_sub_title}`}

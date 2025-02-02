@@ -129,7 +129,7 @@ const HomePage = async () => {
               style={{ flexDirection: "column" }}
             >
               <div
-                className={`${style.testimonial_msg}`}
+                className={`${style.testimonial_msg} fadeIn`}
                 style={{ marginBottom: "auto" }}
               >
                 At <span className="fw-bolder">The Bot</span>, we specialize in
@@ -147,7 +147,7 @@ const HomePage = async () => {
       <OurExpertArticle data={WHAT_WE_OFFER} />
       <MarketingSubscriptionCard />
 
-      <div className="container">
+      <div className="container fadeIn">
         <div className="py-5">
           <div className={`lh-sm`}>
             <div className="text-center fw-bolder fs-1 w-75 m-auto pb-1">

@@ -37,7 +37,7 @@ const ClientTestimonial = ({ data = CLIENT_TESTIMONIAL }) => {
           {data.map((client, clientIdx) => {
             return (
               <div
-                className={`${style.testimonial_content} d-flex`}
+                className={`${style.testimonial_content} d-flex fadeIn`}
                 style={{ flexDirection: "column" }}
                 key={`testimonial-${clientIdx}`}
               >

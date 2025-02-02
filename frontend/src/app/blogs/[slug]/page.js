@@ -318,13 +318,14 @@ const BlogDetailsPage = async ({ params }) => {
           <div className={styles.blog_page_wrapper}>
             <CustomImage src={BlogDetails[slug].img} />
           </div>
-          <h1 className="py-4 text-uppercase fw-bold text-center">
+          <h1 className="py-4 text-uppercase fw-bold text-center fadeIn">
             {BlogDetails[slug].title}
           </h1>
           <div
             dangerouslySetInnerHTML={{
               __html: BlogDetails[slug].content,
             }}
+            className="fadeIn"
           ></div>
         </div>
       </div>

@@ -7,7 +7,7 @@ const PrCard = ({
 }) => {
   return (
     <div
-      className={`py-3 text-center ${styles.pricing_people_tile} ${className}`}
+      className={`py-3 text-center ${styles.pricing_people_tile} ${className} fadeIn`}
     >
       <div className={`text-center ${styles.pricing_people_tile_title}`}>
         <i class="fa fa-medium px-2 pink_text" aria-hidden="true"></i>

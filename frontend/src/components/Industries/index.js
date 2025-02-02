@@ -224,15 +224,18 @@ const Industries = ({
                     className="col-md-4 col-12"
                     key={`our-process-${processIdx}`}
                   >
-                    <div className="border border-1 rounded-3 p-3 card-hover h-100 p-4 text-start">
-                      <div className="fw-bolder fs-5 pb-2">
+                    <div className="border border-1 rounded-3 p-3 card-hover h-100 p-4 text-center">
+                      <div className="fw-bolder fs-1 pb-2 m-auto">
                         {process?.icon ? (
                           process.icon
                         ) : (
-                          <i class="fa fa-check pe-3" aria-hidden="true"></i>
+                          <i
+                            class="fs-2 fa fa-check pe-3"
+                            aria-hidden="true"
+                          ></i>
                         )}
-                        {process.name}
                       </div>
+                      <div className="fw-bolder fs-5 pb-2">{process.name}</div>
                       <div className="fw-light fs-6">{process.description}</div>
                     </div>
                   </div>

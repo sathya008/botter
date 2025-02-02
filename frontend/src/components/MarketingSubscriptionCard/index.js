@@ -72,7 +72,7 @@ const DATA = [
 const MarketingSubscriptionCard = () => {
   return (
     <div className={`container ${styles.subscription_container}`}>
-      <div className={`text-center ${styles.subscription_title} m-auto`}>
+      <div className={`text-center ${styles.subscription_title} m-auto fadeIn`}>
         Who We Serve
       </div>
       <div className="text-center text-white pt-4 pb-5">
