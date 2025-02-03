@@ -17,6 +17,18 @@ const CASE_STUDY_LIST = [
   },
 ];
 
+export async function generateMetadata({ params, searchParams }, parent) {
+  const id = params.id;
+  // const product = await fetchPosts();
+  return {
+    title: "Case Study | The Bot Agency",
+    description:
+      "Explore SEO, branding, automation, LinkedIn outreach, paid advertising, and industry-specific trends to scale your business globally.",
+    keywords:
+      "B2B marketing blogs, Export business growth strategies blogs, SaaS lead generation insights, Global branding for B2B company case studies",
+  };
+}
+
 const CaseStudyListPage = () => {
   return (
     <>

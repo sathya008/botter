@@ -9,7 +9,7 @@ export async function generateMetadata({ params, searchParams }, parent) {
   const id = params.id;
   // const product = await fetchPosts();
   return {
-    title: "Data-Driven Export Solutions | The Bot Agenc",
+    title: "Data-Driven Export Solutions | The Bot Agency",
     description:
       "Our data-backed export solutions help manufacturers in petrochemical, construction, and pharmaceutical industries secure exclusive B2B leads in 3 global markets. Guaranteed enquiries or We guarantee results within 6 months.",
     keywords:
