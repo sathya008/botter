@@ -30,6 +30,20 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
           href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css"
         ></link>
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-TCECG1HYD7"
+        ></Script>
+
+        <Script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-TCECG1HYD7');`,
+          }}
+        ></Script>
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <Script
