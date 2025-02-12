@@ -91,7 +91,12 @@ const INDUSTRIES_WE_SERVE = [
         <div>Specialized equipment for refining and chemical processing</div>
       </div>
     ),
-    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+    icon: (
+      <CustomImage
+        src={"/industries-we-serve-icons/Petrochemical.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Construction",
@@ -100,7 +105,12 @@ const INDUSTRIES_WE_SERVE = [
         <div>Advanced machines for infrastructure and building projects.</div>
       </div>
     ),
-    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+    icon: (
+      <CustomImage
+        src={"/industries-we-serve-icons/Construction.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Pharmaceutical Machinery",
@@ -109,7 +119,12 @@ const INDUSTRIES_WE_SERVE = [
         <div>Tailored solutions for pharma production needs.</div>
       </div>
     ),
-    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+    icon: (
+      <CustomImage
+        src={"/industries-we-serve-icons/Packaging-Machinery-white.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Pharmaceutical Industry",
@@ -128,7 +143,12 @@ const INDUSTRIES_WE_SERVE = [
     name: "Construction Industry",
     description:
       "Developing targeted campaigns to showcase construction services and projects, attracting potential clients and investors.",
-    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+    icon: (
+      <CustomImage
+        src={"/industries-we-serve-icons/Construction-Industry.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Petrochemical Industry",
@@ -147,43 +167,78 @@ const INDUSTRIES_WE_SERVE = [
     name: "Heavy Industrial Equipment",
     description:
       "Creating comprehensive marketing plans to promote heavy machinery, reaching key decision-makers in the industry.",
-    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+    icon: (
+      <CustomImage
+        src={"/industries-we-serve-icons/Heavy-Industrial-Equipment.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Chemical Industry",
     description:
       "Designing strategic marketing initiatives to position chemical products effectively in the market, ensuring compliance and safety emphasis.",
-    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+    icon: (
+      <CustomImage
+        src={"/industries-we-serve-icons/Chemical-Industry.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Heavy Metal Fabrication",
     description:
       "Showcasing fabrication capabilities through targeted marketing efforts, appealing to industries requiring custom metalwork solutions.",
-    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+    icon: (
+      <CustomImage
+        src={"/industries-we-serve-icons/Heavy-Metal-Fabrication.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Solar Structuring",
     description:
       "Promoting solar structuring services and products, emphasizing sustainability and innovation to attract eco-conscious clients.",
-    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+    icon: (
+      <CustomImage
+        src={"/industries-we-serve-icons/Solar-Structuring.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Tech Companies",
     description:
       "Implementing advanced digital marketing strategies to enhance online presence, user engagement, and lead generation for technology firms.",
-    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+    icon: (
+      <CustomImage
+        src={"/industries-we-serve-icons/Tech-Companies.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Digital Agencies",
     description:
       "Providing tailored marketing solutions to help agencies expand their client base and showcase their unique services effectively.",
-    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+    icon: (
+      <CustomImage
+        src={"/industries-we-serve-icons/Digital-Agencies.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Consultancies",
     description:
       "Developing personalized marketing strategies to highlight consultancy expertise, attracting clients seeking specialized advisory services.",
-    icon: <i class="fa fa-car pe-3" aria-hidden="true"></i>,
+    icon: (
+      <CustomImage
+        src={"/industries-we-serve-icons/Consultancies.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Automotive Components",
