@@ -172,7 +172,7 @@ const HomePage = async () => {
         <ClientTestimonial data={CLIENT_TESTIMONIAL} />
         <HowItWorks data={HOW_IT_WORKS} />
       </div>
-      <LogoVideoComponent />
+      {/* <LogoVideoComponent /> */}
       <Clients />
     </>
   );

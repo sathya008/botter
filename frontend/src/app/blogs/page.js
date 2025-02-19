@@ -39,7 +39,24 @@ export async function generateMetadata({ params, searchParams }, parent) {
   };
 }
 
-const BlogListPage = () => {
+const BlogListPage = async () => {
+  // const BlogsData = async () => {
+  //   console.log("asldaljsdjklasdj");
+  //   fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/blogs/`, {
+  //     method: "GET",
+  //   })
+  //     .then((response) => response.json())
+  //     .then((result) => {
+  //       console.log(result, "resultresult");
+  //     })
+  //     .catch((error) => {});
+  // };
+
+  // const res = await BlogsData();
+
+  let data = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/blogs/`);
+  let blogsData = await data.json();
+
   return (
     <>
       <TitleBanner
@@ -50,24 +67,40 @@ const BlogListPage = () => {
       <div className={``}>
         <div className={`container  ${style.blog_page_bg} py-5`}>
           <div className="row g-0 justify-content-start flex-wrap">
-            {BLOG_LIST.map((blog, blogIdx) => {
+            {blogsData?.results?.map((blog, blogIdx) => {
               return (
                 <div className="" key={`blog-${blogIdx}`}>
                   <div
                     className={`${style.blog_container} d-flex flex-wrap fadeIn`}
                   >
+                    {/* {blog.image.includes(
+                      process.env.NEXT_PUBLIC_API_BASE_URL
+                    ) ? (
+                      <CustomImage
+                        src={blog.image}
+                        imgClass={style.blog_img}
+                        wrapperClss={style.img_wrapper}
+                      />
+                    ) : (
+                      <CustomImage
+                        src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${blog.image}`}
+                        imgClass={style.blog_img}
+                        wrapperClss={style.img_wrapper}
+                      />
+                    )} */}
                     <CustomImage
-                      src={blog.img}
+                      src={blog.image}
                       imgClass={style.blog_img}
                       wrapperClss={style.img_wrapper}
                     />
+
                     <div
                       className={`px-3 d-flex align-items-center ${style.blog_short_desc}`}
                     >
                       <div>
                         <div className={`${style.blog_item__info} pb-2`}>
                           <span className="pe-2">
-                            {blog.date.toISOString().split("T")[0]}
+                            {new Date(blog?.date).toLocaleString("lookup")}
                           </span>
                           <span>
                             <i
@@ -77,8 +110,13 @@ const BlogListPage = () => {
                             {blog.time_to_read}
                           </span>
                         </div>
-                        <div className={`${style.blog_title}`}>
-                          <Link href={`/blogs/${blog.slug}`}>{blog.name}</Link>
+                        <div className={`${style.blog_title} text-capitalize`}>
+                          <Link
+                            href={`/blogs/${blog.slug}`}
+                            className="text-capitalize"
+                          >
+                            {blog.title}
+                          </Link>
                         </div>
                         <div
                           dangerouslySetInnerHTML={{

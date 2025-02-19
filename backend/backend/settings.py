@@ -12,6 +12,8 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 
 from pathlib import Path
 import os
+from .template import THEME_LAYOUT_DIR, THEME_VARIABLES
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -39,8 +41,10 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework.authtoken',
     'corsheaders',
+    "storages",
     "user",
     "website",
+    "ckeditor"
 ]
 
 MIDDLEWARE = [
@@ -59,7 +63,7 @@ ROOT_URLCONF = 'backend.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [os.path.join(BASE_DIR, "templates")],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -68,7 +72,15 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
             ],
+            "libraries": {
+                "theme": "website.template_tags.theme",
+            },
+            "builtins": [
+                "django.templatetags.static",
+                "website.template_tags.theme",
+            ],
         },
+
     },
 ]
 
@@ -122,7 +134,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
+STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static'), os.path.join(BASE_DIR, "src/assets")]
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
@@ -160,3 +172,43 @@ DEFAULT_FROM_EMAIL = 'harry@thebot.agency'
 EMAIL_PORT = 465
 EMAIL_USE_SSL = True
 EMAIL_USE_TLS = False
+
+# MEDIA_DIR = BASE_DIR / 'media'
+# MEDIA_ROOT = MEDIA_DIR
+# MEDIA_URL = '/media/'
+
+
+DEFAULT_FILE_STORAGE = 'storages.backends.s3.S3Storage'
+
+# AWS_STORAGE_BUCKET_NAME = "the-bot-website"
+# AWS_DEFAULT_ACL = None
+# AWS_ACCESS_KEY_ID = 'c2f731c2e5348b02229cc638bfae840b'
+# AWS_SECRET_ACCESS_KEY = '37cc5b27070d1229c969ed80e8accee2987d2816566fbb602df6bad12eace8a7'
+# AWS_S3_CUSTOM_DOMAIN = f'https://egycraushoegeublvtjf.supabase.co/storage/v1/s3'
+# AWS_S3_OBJECT_PARAMETERS = {'CacheControl': 'max-age=86400'}
+#
+# # s3 public media settings
+# PUBLIC_MEDIA_LOCATION = 'media'
+# MEDIA_URL = f'{AWS_S3_CUSTOM_DOMAIN}/{PUBLIC_MEDIA_LOCATION}/'
+#
+
+STORAGES = {
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    },
+    "default": {
+        "BACKEND": "storage.SupabaseStorage",
+        "OPTIONS": {
+            "access_key": "c2f731c2e5348b02229cc638bfae840b",
+            "secret_key": "37cc5b27070d1229c969ed80e8accee2987d2816566fbb602df6bad12eace8a7",
+            "bucket_name": "the-bot-s3-bucket",
+            "region_name": "ap-southeast-1",
+            "endpoint_url": "https://egycraushoegeublvtjf.supabase.co/storage/v1/s3",
+        },
+    },
+}
+
+CKEDITOR_BASEPATH = "/static/ckeditor/ckeditor/"
+
+
+THEME_VARIABLES = THEME_VARIABLES

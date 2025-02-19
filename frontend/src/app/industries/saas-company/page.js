@@ -1,3 +1,4 @@
+import CustomImage from "@/components/custom/Image";
 import Industries from "@/components/Industries";
 import TitleBanner from "@/components/TitleBanner";
 
@@ -7,13 +8,19 @@ const SERVICES_DATA = [
     children: [
       {
         name: "LinkedIn Page Management",
-        icon: <i className="fa fa-btc" aria-hidden="true"></i>,
+        icon: (
+          <CustomImage
+            src={"/saas-company-icons/LinkedIn-Page-Management.png"}
+            wrapperClss="icon_size_png m-auto"
+          />
+        ),
         description: (
           <ul>
             <li>
               Build a professional and engaging LinkedIn presence to attract
               partners and clients.
             </li>
+
             <li>
               Share insightful content that showcases your expertise in
               logistics.
@@ -24,7 +31,12 @@ const SERVICES_DATA = [
       },
       {
         name: "Performance Marketing",
-        icon: <i className="fa fa-btc" aria-hidden="true"></i>,
+        icon: (
+          <CustomImage
+            src={"/saas-company-icons/Performance-Marketing.png"}
+            wrapperClss="icon_size_png m-auto"
+          />
+        ),
         description: (
           <ul>
             <li>
@@ -42,7 +54,12 @@ const SERVICES_DATA = [
       },
       {
         name: "Market Survey Analysis",
-        icon: <i className="fa fa-btc" aria-hidden="true"></i>,
+        icon: (
+          <CustomImage
+            src={"/saas-company-icons/Market-Survey-Analysis.png"}
+            wrapperClss="icon_size_png m-auto"
+          />
+        ),
         description: (
           <ul>
             <li>
@@ -58,7 +75,12 @@ const SERVICES_DATA = [
       },
       {
         name: "Product Fit Identification",
-        icon: <i className="fa fa-btc" aria-hidden="true"></i>,
+        icon: (
+          <CustomImage
+            src={"/saas-company-icons/Product-Fit-Identification.png"}
+            wrapperClss="icon_size_png m-auto"
+          />
+        ),
         description: (
           <ul>
             <li>
@@ -73,7 +95,12 @@ const SERVICES_DATA = [
       },
       {
         name: "Marketing Consultancy",
-        icon: <i className="fa fa-btc" aria-hidden="true"></i>,
+        icon: (
+          <CustomImage
+            src={"/saas-company-icons/Marketing-Consultancy.png"}
+            wrapperClss="icon_size_png m-auto"
+          />
+        ),
         description: (
           <ul>
             <li>
@@ -89,7 +116,12 @@ const SERVICES_DATA = [
       },
       {
         name: "Social Media Management",
-        icon: <i className="fa fa-btc" aria-hidden="true"></i>,
+        icon: (
+          <CustomImage
+            src={"/saas-company-icons/Social-Media-Management.png"}
+            wrapperClss="icon_size_png m-auto"
+          />
+        ),
         description: (
           <ul>
             <li>

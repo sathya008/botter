@@ -98,34 +98,34 @@ const INDUSTRIES_WE_SERVE = [
       />
     ),
   },
-  {
-    name: "Construction",
-    description: (
-      <div>
-        <div>Advanced machines for infrastructure and building projects.</div>
-      </div>
-    ),
-    icon: (
-      <CustomImage
-        src={"/industries-we-serve-icons/Construction.png"}
-        wrapperClss="icon_size_png m-auto"
-      />
-    ),
-  },
-  {
-    name: "Pharmaceutical Machinery",
-    description: (
-      <div>
-        <div>Tailored solutions for pharma production needs.</div>
-      </div>
-    ),
-    icon: (
-      <CustomImage
-        src={"/industries-we-serve-icons/Packaging-Machinery-white.png"}
-        wrapperClss="icon_size_png m-auto"
-      />
-    ),
-  },
+  // {
+  //   name: "Construction",
+  //   description: (
+  //     <div>
+  //       <div>Advanced machines for infrastructure and building projects.</div>
+  //     </div>
+  //   ),
+  //   icon: (
+  //     <CustomImage
+  //       src={"/industries-we-serve-icons/Construction.png"}
+  //       wrapperClss="icon_size_png m-auto"
+  //     />
+  //   ),
+  // },
+  // {
+  //   name: "Pharmaceutical Machinery",
+  //   description: (
+  //     <div>
+  //       <div>Tailored solutions for pharma production needs.</div>
+  //     </div>
+  //   ),
+  //   icon: (
+  //     <CustomImage
+  //       src={"/industries-we-serve-icons/Packaging-Machinery-white.png"}
+  //       wrapperClss="icon_size_png m-auto"
+  //     />
+  //   ),
+  // },
   {
     name: "Pharmaceutical Industry",
     description:
@@ -150,19 +150,19 @@ const INDUSTRIES_WE_SERVE = [
       />
     ),
   },
-  {
-    name: "Petrochemical Industry",
-    description:
-      "Crafting specialized marketing approaches to highlight petrochemical products and innovations, connecting with industry stakeholders.",
-    icon: (
-      <CustomImage
-        src={
-          "/industries-we-serve-icons/Pharma Machinery & Packaging white.png"
-        }
-        wrapperClss="icon_size_png m-auto"
-      />
-    ),
-  },
+  // {
+  //   name: "Petrochemical Industry",
+  //   description:
+  //     "Crafting specialized marketing approaches to highlight petrochemical products and innovations, connecting with industry stakeholders.",
+  //   icon: (
+  //     <CustomImage
+  //       src={
+  //         "/industries-we-serve-icons/Pharma Machinery & Packaging white.png"
+  //       }
+  //       wrapperClss="icon_size_png m-auto"
+  //     />
+  //   ),
+  // },
   {
     name: "Heavy Industrial Equipment",
     description:

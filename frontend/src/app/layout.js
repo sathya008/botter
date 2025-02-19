@@ -6,6 +6,7 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import ContactUs from "@/components/ContactUs";
 import LaunchingModal from "@/components/LaunchingModal";
+import PhonePopUp from "@/components/PhonePopup";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -65,6 +66,7 @@ export default function RootLayout({ children }) {
         <div className="body-black-bg">
           {children}
           <ContactUs />
+          <PhonePopUp />
           <Footer />
         </div>
         <LaunchingModal />

@@ -3,6 +3,18 @@ import CustomButton from "@/components/custom/CustomButton";
 import { useEffect, useState } from "react";
 import SuccessMessage from "./SuccessMsg";
 
+const INTERESTED_IN_CHOICES = [
+  ["Seo", "Seo"],
+  ["Tech Development", "Tech Development"],
+  ["Web Development", "Web Development"],
+  ["Branding", "Branding"],
+  ["Lead Generation", "Lead Generation"],
+  ["Predictive Marketing Strategies", "Predictive Marketing Strategies"],
+  ["Marketing Strategies", "Marketing Strategies"],
+  ["B2B Manufacturing", "B2B Manufacturing"],
+  ["Other", "Other"],
+];
+
 const ContactUsForm = () => {
   const [loc, setLoc] = useState("");
   const [loader, setLoader] = useState(false);
@@ -114,12 +126,29 @@ const ContactUsForm = () => {
           <textarea
             className="form-control"
             placeholder="What tasks would you like to solve?"
-            id="floatingTextarea2"
+            id="note"
             name="note"
+            required
           ></textarea>
-          <label htmlFor="floatingTextarea2">
-            What tasks would you like to solve?
-          </label>
+          <label htmlFor="note">What tasks would you like to solve?</label>
+        </div>
+        <div className="form-floating mb-3">
+          <select
+            id="interested_in"
+            name="interested_in"
+            required
+            className="form-control"
+          >
+            <option value={""}>Show Your Interest</option>
+            {INTERESTED_IN_CHOICES?.map((choice, index) => {
+              return (
+                <option value={choice[0]} key={`iterested-choice-${index}`}>
+                  {choice[1]}
+                </option>
+              );
+            })}
+          </select>
+          <label htmlFor="interested_in">Interested In</label>
         </div>
         <div className="mb-3 mt-5">
           <CustomButton title={`Book Demo`} />

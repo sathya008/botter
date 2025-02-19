@@ -1,12 +1,21 @@
 import style from "./styles.module.css";
 
-const AnimatedBtn = ({ onClick, title = "Watch Video" }) => {
+const AnimatedBtn = ({
+  onClick,
+  title = "Watch Video",
+  dataBsToggle = "",
+  dataBsTarget = "",
+  id = "",
+}) => {
   return (
     <span
       class={`${style.playbtn}`}
       onClick={() => {
         onClick();
       }}
+      id={id}
+      data-bs-toggle={dataBsToggle}
+      data-bs-target={dataBsTarget}
     >
       <span></span>
       <span></span>

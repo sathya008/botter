@@ -28,13 +28,13 @@
 
 .offer_button_container {
   position: fixed;
-  right: -3%;
-  top: 50%;
+  right: 0;
+  top: 32%;
   transform: rotate(90deg);
 }
 
 @media (max-width: 768px) {
   .offer_button_container {
-    right: -15%;
+    right: -7rem;
   }
 }

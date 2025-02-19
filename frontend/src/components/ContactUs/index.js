@@ -1,4 +1,5 @@
 import CustomButton from "../custom/CustomButton";
+import PhonePopUp from "../PhonePopup";
 import ContactUsForm from "./form";
 import style from "./styles.module.css";
 
@@ -70,6 +71,7 @@ const ContactUs = () => {
           </div>
         </div>
       </div>
+      {/* <PhonePopUp /> */}
     </div>
   );
 };

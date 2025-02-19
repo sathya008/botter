@@ -4,11 +4,25 @@ from django.urls import path
 from . import settings
 from django.conf.urls.static import static
 
-from website.views import generate_lead
+from website.views import (
+    generate_lead, get_blog_list, get_blog_detail, dynamic_email_template, email_list,
+    DashboardView, new_campaign, email_campaign_detail, campaign_lead_details
+)
 
 
 urlpatterns = [
+    path('', DashboardView.as_view(), name='index'),
     path('api/lead-generate/', generate_lead, name='generate_lead'),
+    path('api/blogs/', get_blog_list, name='get_blogs'),
+    path('api/blogs/<slug:slug>', get_blog_detail, name='get_blog_detail'),
+    path('dynamic_email_template', dynamic_email_template, name='dynamic_email_template'),
+    path('email-campaign', email_list, name='email_campaign'),
+    path('new-email-campaign', new_campaign, name='new_email_campaign'),
+    path('email-campaign-details/<int:pk>', email_campaign_detail, name='email_campaign_details'),
+    path('email-campaign/details/<int:pk>', campaign_lead_details, name='campaign_lead_details'),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
-urlpatterns += path('', admin.site.urls),
+
+# urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+urlpatterns += path('admin/', admin.site.urls),

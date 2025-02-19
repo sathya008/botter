@@ -281,24 +281,35 @@ const BlogDetails = {
 import styles from "./styles.module.css";
 import CustomImage from "@/components/custom/Image";
 
-export async function generateMetadata({ params, searchParams }, parent) {
-  const data = BlogDetails[params.slug];
-  return {
-    title: `${data.title} | The Bot Agenc`,
-    description: `${data.title}`,
-    keywords: `${data.title}`,
-  };
-}
+const getBlogDetailData = async (slug) => {
+  let data = await fetch(
+    `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/blogs/${slug}`
+  );
+  let blogsData = await data.json();
+  return blogsData;
+};
 
-export async function generateStaticParams() {
-  return [
-    { slug: "lead-generation-for-small-agencies-a-proven-path-to-success" },
-    { slug: "how-to-build-a-profitable-business-in-the-modern-era" },
-  ];
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  let res = await getBlogDetailData(slug);
+  if (res?.success) {
+    return {
+      title: `${res?.data.title} | The Bot Agenc`,
+      description: `${res?.data.description}`,
+      keywords: `${res?.data?.keywords}`,
+    };
+  } else {
+    return {
+      title: `Not Found | The Bot Agency`,
+      description: `Not Found`,
+      keywords: `The Bot Agency`,
+    };
+  }
 }
 
 const BlogDetailsPage = async ({ params }) => {
   const { slug } = await params;
+  let res = await getBlogDetailData(slug);
 
   return (
     <>
@@ -314,19 +325,24 @@ const BlogDetailsPage = async ({ params }) => {
               </li>
             </ol>
           </nav>
-
-          <div className={styles.blog_page_wrapper}>
-            <CustomImage src={BlogDetails[slug].img} />
-          </div>
-          <h1 className="py-4 text-uppercase fw-bold text-center fadeIn">
-            {BlogDetails[slug].title}
-          </h1>
-          <div
-            dangerouslySetInnerHTML={{
-              __html: BlogDetails[slug].content,
-            }}
-            className="fadeIn"
-          ></div>
+          {res?.success ? (
+            <>
+              <div className={styles.blog_page_wrapper}>
+                <CustomImage src={res.data.image} />
+              </div>
+              <h1 className="py-4 text-uppercase fw-bold text-center fadeIn text-capitalize">
+                {res.data.title}
+              </h1>
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: res.data.content,
+                }}
+                className="fadeIn"
+              ></div>
+            </>
+          ) : (
+            <div className="text-center py-3 fw-bold fs-2">Not Found</div>
+          )}
         </div>
       </div>
     </>
