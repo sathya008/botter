@@ -61,7 +61,7 @@ const PhonePopUp = () => {
                           className="text-white text-decoration-underline"
                           href="tel:+918062522719"
                         >
-                          +91 8062522719
+                          +91 80 62522719
                         </a>
                       </li>
                       <li>
@@ -70,7 +70,7 @@ const PhonePopUp = () => {
                           className="text-white text-decoration-underline"
                           href="tel:+918065100862"
                         >
-                          +91 8065100862
+                          +91 80 65100862
                         </a>
                       </li>
                       <li>
