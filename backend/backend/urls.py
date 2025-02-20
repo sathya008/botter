@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 
 from . import settings
 from django.conf.urls.static import static
@@ -20,6 +20,7 @@ urlpatterns = [
     path('new-email-campaign', new_campaign, name='new_email_campaign'),
     path('email-campaign-details/<int:pk>', email_campaign_detail, name='email_campaign_details'),
     path('email-campaign/details/<int:pk>', campaign_lead_details, name='campaign_lead_details'),
+    path("", include("user.urls")),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
 

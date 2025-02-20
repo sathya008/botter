@@ -12,6 +12,8 @@ from django.http import JsonResponse
 from .serializers import LeadsSerializers, BlogSerializers, BlogDetailSerializers
 from .models import Blogs, EmailCampaign, EmailTemplates, Leads, LeadEmailCampaign
 from .background_jobs import email_background_thread
+from django.contrib.auth.decorators import login_required
+from permission.is_authenticated import IsLoggedInMixin
 
 
 @api_view(['POST'])
@@ -72,6 +74,7 @@ def get_blog_detail(request, slug):
         return JsonResponse(data={"data": {}, "msg": "Blog Not Exists!", "success": False}, status=403)
 
 
+@login_required
 def dynamic_email_template(request):
     from .models import EmailTemplates
     email_obj = EmailTemplates.objects.all().first()
@@ -88,7 +91,7 @@ def dynamic_email_template(request):
     })
 
 
-class DashboardView(TemplateView):
+class DashboardView(IsLoggedInMixin, TemplateView):
     template_name = "dashboard.html"
     status = ""
 
@@ -97,6 +100,7 @@ class DashboardView(TemplateView):
         return context
 
 
+@login_required
 def email_list(request):
     context = {}
     template_layout = TemplateLayout()
@@ -106,6 +110,7 @@ def email_list(request):
     return render(request, 'email-campaign.html', context)
 
 
+@login_required
 def new_campaign(request):
     context = {}
     template_layout = TemplateLayout()
@@ -124,6 +129,7 @@ def new_campaign(request):
     return render(request, 'new-campaign.html', context)
 
 
+@login_required
 def email_campaign_detail(request, pk):
     context = {}
     template_layout = TemplateLayout()
@@ -159,6 +165,7 @@ def email_campaign_detail(request, pk):
     return render(request, 'campaign-detail.html', context)
 
 
+@login_required
 def campaign_lead_details(request, pk):
     context = {}
     template_layout = TemplateLayout()

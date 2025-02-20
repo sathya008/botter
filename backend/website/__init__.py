@@ -1,7 +1,6 @@
 
 # from web_project.bootstrap import TemplateBootstrap
 from website.template_helpers.theme import TemplateHelper
-from django.conf import settings
 
 
 class TemplateLayout:
