@@ -1,0 +1,90 @@
+from website import TemplateLayout
+from permission.is_authenticated import IsLoggedInMixin
+from django.views.generic import ListView, CreateView, UpdateView
+
+from django.core.paginator import Paginator
+from django.core.paginator import EmptyPage
+from django.core.paginator import PageNotAnInteger
+
+
+class CustomListView(IsLoggedInMixin, ListView):
+    model = None
+    paginate_by = 10
+    template_name = None
+    parent_menu = ""
+    menu = ""
+    delete_status = []
+    filter_col = []
+
+    def get_parent_menu(self):
+        return self.parent_menu
+
+    def get_menu(self):
+        return self.menu
+
+    # Predefined function
+    def get_context_data(self, **kwargs):
+        context = TemplateLayout.init(self, super().get_context_data(**kwargs))
+        data = self.get_paginated_data()
+        context['list'] = data
+        context['menu'] = self.get_menu()
+        context['parent_menu'] = self.get_parent_menu()
+        context["DELETE_STATUS"] = self.delete_status
+        return context
+
+    def get_paginated_data(self):
+        queryset = self.model.objects.all().order_by("-created_at")
+        if self.filter_col:
+            query = {}
+            for col in self.filter_col:
+                if self.request.GET.get(col):
+                    query[col] = self.request.GET.get(col)
+            queryset = queryset.filter(**query)
+        paginator = Paginator(queryset, self.paginate_by)
+        page = self.request.GET.get('page')
+        try:
+            data = paginator.page(page)
+        except PageNotAnInteger:
+            data = paginator.page(1)
+        except EmptyPage:
+            data = paginator.page(paginator.num_pages)
+        return data
+
+
+class CustomCreateView(IsLoggedInMixin, CreateView):
+    model = None
+    template_name = None
+    parent_menu = ""
+    menu = ""
+    fields = "__all__"
+
+    def get_context(self, **kwargs):
+        context = TemplateLayout.init(self, super().get_context_data(**kwargs))
+        context['menu'] = self.menu
+        context['parent_menu'] = self.parent_menu
+        return context
+
+    def get_context_data(self, **kwargs):
+        return self.get_context(**kwargs)
+
+
+class CustomUpdateView(IsLoggedInMixin, UpdateView):
+    model = None
+    template_name = None
+    parent_menu = ""
+    menu = ""
+    fields = "__all__"
+
+    def get_parent_menu(self):
+        return self.parent_menu
+
+    def get_menu(self):
+        return self.menu
+
+    # Predefined function
+    def get_context_data(self, **kwargs):
+        context = TemplateLayout.init(self, super().get_context_data(**kwargs))
+        context['menu'] = self.menu
+        context['parent_menu'] = self.parent_menu
+        return context
+

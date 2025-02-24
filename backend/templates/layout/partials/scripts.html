@@ -8,4 +8,16 @@
 <script src="{% static 'vendor/js/menu.js' %}"></script>
 <script src="{% static 'js/main.js' %}"></script>
 <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+<script>
+    const resetUploadFile = (previewFile, dragZoneId, fileInputId) =>{
+        let previewFileEl = document.getElementById(previewFile)
+        previewFileEl.innerHTML = ""
+        previewFileEl.style.display = "none"
 
+        let dragZoneIdEl = document.getElementById(dragZoneId)
+        dragZoneIdEl.style.display = "block"
+
+        let fileInputEl = document.getElementById(fileInputId)
+        fileInputEl.value = null
+    }
+</script>

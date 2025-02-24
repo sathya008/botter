@@ -6,7 +6,8 @@ from django.conf.urls.static import static
 
 from website.views import (
     generate_lead, get_blog_list, get_blog_detail, dynamic_email_template, email_list,
-    DashboardView, new_campaign, email_campaign_detail, campaign_lead_details
+    DashboardView, new_campaign, email_campaign_detail, campaign_lead_details, LeadListView, LeadDetailsView,
+    LeadCreateView
 )
 
 
@@ -20,6 +21,9 @@ urlpatterns = [
     path('new-email-campaign', new_campaign, name='new_email_campaign'),
     path('email-campaign-details/<int:pk>', email_campaign_detail, name='email_campaign_details'),
     path('email-campaign/details/<int:pk>', campaign_lead_details, name='campaign_lead_details'),
+    path('leads/', LeadListView.as_view(), name='leads'),
+    path('leads/new', LeadCreateView.as_view(), name='leads_new'),
+    path('leads/<int:pk>', LeadDetailsView.as_view(), name='leads_details'),
     path("", include("user.urls")),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 

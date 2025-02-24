@@ -1,11 +1,19 @@
+import uuid
 from django.db import models
 from django.db.models.signals import pre_delete
 from django.dispatch import receiver
-from .constants import INTERESTED_IN_CHOICES
+from .constants import INTERESTED_IN_CHOICES, LEAD_STATUS_CHOICES, EMAIL_STATUS_CHOICES
 
 
 def blog_image_upload_path(instance, filename):
     return '{2}/{0}/{1}'.format(instance.slug, filename, instance._meta.db_table)
+
+
+def email_attachment_upload_path(instance, filename):
+    ext = filename.split('.')[-1]
+    return '{}/{}/{}'.format(
+        instance._meta.db_table, instance.email.id, "{}.{}".format(uuid.uuid4().hex, ext)
+    )
 
 
 class Leads(models.Model):
@@ -20,6 +28,7 @@ class Leads(models.Model):
     location = models.TextField(default='')
     email_error = models.TextField(default="")
     interested_in = models.CharField(max_length=100, choices=INTERESTED_IN_CHOICES, default=INTERESTED_IN_CHOICES[0][0])
+    status = models.CharField(max_length=100, choices=LEAD_STATUS_CHOICES, default=LEAD_STATUS_CHOICES[0][0])
 
     class Meta:
         db_table = "lead"
@@ -38,9 +47,10 @@ class Blogs(models.Model):
     slug = models.CharField(max_length=200)
     author = models.ForeignKey("user.User", on_delete=models.CASCADE)
     date = models.DateTimeField()
-    image = models.FileField(upload_to=blog_image_upload_path)
+    image = models.FileField(upload_to=blog_image_upload_path, max_length=500)
     time_to_read = models.CharField(max_length=50, default="20 min")
     keywords = models.TextField(null=True, blank=True)
+    tags = models.TextField(null=True, blank=True)
 
     class Meta:
         db_table = "blog"
@@ -109,3 +119,51 @@ class LeadEmailCampaign(models.Model):
     class Meta:
         db_table = "lead_email_campaign"
         verbose_name_plural = "Lead Email Campaign"
+
+
+class LoadLogs(models.Model):
+    lead = models.ForeignKey(Leads, related_name="lead_logs", on_delete=models.CASCADE)
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    created_by = models.ForeignKey(
+        "user.User", related_name="created_by_%(class)ss", on_delete=models.SET_NULL,
+        null=True, blank=True
+    )
+    updated_by = models.ForeignKey(
+        "user.User", related_name="updated_by_%(class)ss", on_delete=models.SET_NULL, null=True, blank=True
+    )
+
+    class Meta:
+        db_table = "lead_logs"
+        verbose_name_plural = "Lead Logs"
+
+
+class Emails(models.Model):
+    id = models.UUIDField(default=uuid.uuid4, primary_key=True, editable=False)
+    model = models.CharField(max_length=200)
+    model_id = models.PositiveBigIntegerField()
+    body = models.TextField()
+    subject = models.TextField()
+    signature = models.TextField()
+    status = models.CharField(max_length=100, choices=EMAIL_STATUS_CHOICES, default=EMAIL_STATUS_CHOICES[0][0])
+    created_at = models.DateTimeField(auto_now_add=True)
+    created_by = models.ForeignKey(
+        "user.User", related_name="created_by_%(class)ss", on_delete=models.SET_NULL,
+        null=True, blank=True
+    )
+    meta_data = models.JSONField(null=True, blank=True)
+
+    class Meta:
+        db_table = "emails"
+        verbose_name_plural = "Emails"
+
+
+class EmailAttachments(models.Model):
+    id = models.UUIDField(default=uuid.uuid4, primary_key=True, editable=False)
+    file = models.FileField(upload_to=email_attachment_upload_path)
+    email = models.ForeignKey(Emails, related_name="email_attachment", on_delete=models.CASCADE)
+
+    class Meta:
+        db_table = "email_attachment"
+        verbose_name_plural = "Email Attachments"

@@ -1,0 +1,335 @@
+{% extends layout_path %}
+
+{% load static %}
+{% load i18n %}
+
+{% block title %}Lead - Details{% endblock %}
+
+{% block vendor_css %}
+    {{ block.super }}
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote.min.css" rel="stylesheet">
+    <link href="{% static 'dropzone.css' %}" rel="stylesheet">
+{% endblock vendor_css %}
+
+{% block vendor_js %}
+    {{ block.super }}
+{% endblock vendor_js %}
+
+{% block page_js %}
+    {{ block.super }}
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote.min.js"></script>
+    <script type="text/javascript">
+    $(document).ready(function() {
+    $('#summernote').summernote({
+    placeholder: '',
+    tabsize: 2,
+    name:'description',
+    height: 100,
+    toolbar: [
+                  ['style', ['style']],
+                  ['font', ['bold', 'underline', 'clear']],
+                  ['color', ['color']],
+                  ['para', ['ul', 'ol', 'paragraph']],
+                  ['table', ['table']],
+                  ['insert', ['link', 'picture', 'video']],
+                  ['view', ['fullscreen', 'codeview', 'help']]
+                ]
+              });
+        });
+    </script>
+    <script src="{% static 'dropzone.js' %}"></script>
+    <script src="{% static 'forms-file-upload.js' %}"></script>
+
+{% endblock page_js %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-header d-flex flex-column flex-md-row align-items-center justify-content-between">
+            <div class="head-label text-center">
+                <h5 class="card-title mb-0">Lead Details</h5>
+            </div>
+            <div class="d-flex flex-column flex-md-row align-items-center gap-2">
+                <button type="button" class="btn btn-primary waves-effect waves-light" data-bs-toggle="modal" data-bs-target="#addActivity">
+                Add Activity
+                </button>
+                <button type="button" class="btn btn-primary waves-effect waves-light" data-bs-toggle="modal" data-bs-target="#sendEmail">
+                    Send Email
+                </button>
+            </div>
+
+        </div>
+        <div class="card-body">
+            <form method="POST" >
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6 py-2">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email"
+                               placeholder="Please Enter Email"
+                               name="email"
+                               required
+                               value="{{ data.email }}"
+                        >
+                    </div>
+                    <div class="col-md-6 py-2">
+                        <label for="phone" class="form-label">Phone</label>
+                        <input type="text" class="form-control" id="phone"
+                               placeholder="Please Enter Phone with Country code"
+                               name="phone"
+                               required
+                               value="{{ data.phone }}"
+                        >
+                    </div>
+                    <div class="col-md-6 py-2">
+                        <label for="firstName" class="form-label">First Name</label>
+                        <input type="text" class="form-control" id="firstName"
+                               placeholder="Please Enter First Name"
+                               name="first_name"
+                               required
+                               value="{{ data.first_name }}"
+                        >
+                    </div>
+                    <div class="col-md-6 py-2">
+                        <label for="lastName" class="form-label">Last Name</label>
+                        <input type="text" class="form-control" id="lastName"
+                               placeholder="Please Enter Last Name"
+                               name="last_name"
+                               required
+                               value="{{ data.last_name }}"
+                        >
+                    </div>
+                    <div class="col-md-6 py-2">
+                        <label for="note" class="form-label">Note</label>
+                        <textarea class="form-control" id="note"
+                               placeholder="Please Enter Note"
+                               name="note"
+                               required
+                        >{{ data.note }}</textarea>
+                    </div>
+                    <div class="col-md-6 py-2">
+                        <label for="source" class="form-label">Source</label>
+                        <textarea class="form-control" id="source"
+                               placeholder="Please Enter Source"
+                               name="source"
+                               required
+                        >{{ data.source }}</textarea>
+                    </div>
+                    <div class="col-md-6 py-2">
+                        <label for="interestedIn" class="form-label">Interested In</label>
+                        <select name="interested_in" id="interestedIn" class="form-select" required>
+                            <option value="">Select Interest</option>
+                            {% for interest in interested_in %}
+                                {% if interest.1 == data.interested_in %}
+                                    <option value="{{ interest.0 }}" selected>{{ interest.1 }}</option>
+                                {% else %}
+                            	    <option value="{{ interest.0 }}">{{ interest.1 }}</option>
+                                {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6 py-2">
+                        <label for="status" class="form-label">Status</label>
+                        <select name="status" id="status" class="form-select" required>
+                            <option value="">Select Status</option>
+                            {% for st in status %}
+                                {% if st.1 == data.status %}
+                                    <option value="{{ st.0 }}" selected>{{ st.1 }}</option>
+                                {% else %}
+                            	    <option value="{{ st.0 }}">{{ st.1 }}</option>
+                                {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-12 d-flex card-header align-items-center justify-content-end flex-column flex-md-row gap-2">
+                        <a href="{% url 'leads' %}" class="btn btn-outline-primary">
+                            <span class="tf-icons bx bx-window-close bx-18px me-2"></span>Cancel
+                        </a>
+                        <button type="submit" class="btn btn-outline-primary">
+                            <span class="tf-icons bx bx-save bx-18px me-2"></span>Save
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="modal fade" id="addActivity" data-bs-keyboard="false" data-bs-backdrop="static" tabindex="-1" aria-modal="true" role="dialog">
+            <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class='row'>
+                            <div class='col-12 fs-5 fw-bolder py-3'>
+                                Add Follow Up Activity
+                            </div>
+                            <div class="col-md-12 py-2">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message"
+                                       placeholder="Please Enter Message"
+                                       name="message"
+                                       required
+                                       cols="4"
+                                       rows="5"
+                                ></textarea>
+                            </div>
+                            <div class="col-md-12 d-flex align-items-center justify-content-end flex-column flex-md-row gap-2 py-2">
+                                <button type="button" data-bs-dismiss="modal" class="btn btn-outline-primary">
+                                    <span class="tf-icons bx bx-window-close bx-18px me-2"></span>Cancel
+                                </button>
+                                <button type="submit" class="btn btn-outline-primary">
+                                    <span class="tf-icons bx bx-save bx-18px me-2"></span>Save
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="sendEmail" data-bs-keyboard="false" data-bs-backdrop="static" tabindex="-1" aria-modal="true" role="dialog">
+            <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class='row'>
+                                <div class='col-12 fs-5 fw-bolder py-3'>
+                                    Send Email
+                                </div>
+                                <div class="col-md-12 py-2">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <input type="text" class="form-control" id="subject"
+                                           placeholder="Please Enter Subject"
+                                           name="subject"
+                                           required
+                                    >
+                                </div>
+                                <div class="col-md-12 py-2">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea id="summernote" name="message"></textarea>
+                                </div>
+                                <div class="col-md-12 py-2">
+                                    <label for="signature" class="form-label">Signature</label>
+                                    <textarea class="form-control" id="signature"
+                                           placeholder="Please Enter Signature"
+                                           name="signature"
+                                           required
+                                           cols="4"
+                                           rows="5"
+                                    ></textarea>
+                                </div>
+                                <div class="col-md-12">
+                                     <fieldset class="upload_dropZone text-center mb-3 p-4">
+                                        <div id='upload-content'>
+                                            <legend class="visually-hidden">Image uploader</legend>
+                                            <p class="small my-2">Drag &amp; Drop attachments inside dashed
+                                                region<br><i>or</i>
+                                            </p>
+                                            <input id="upload_image_logo"
+                                                   class="position-absolute" type="file"
+                                                   name='document'
+                                                   multiple
+                                                   required
+                                                   style='opacity: 0'
+                                            />
+                                            <label class="btn btn-upload mb-3" for="upload_image_logo">Choose file(s)</label>
+                                            <div class="upload_gallery d-flex flex-wrap justify-content-center gap-3 mb-0"></div>
+                                        </div>
+                                    </fieldset>
+                                    <div id='upload-description' class='py-5' style='display: none'>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 d-flex align-items-center justify-content-end flex-column flex-md-row gap-2 py-2">
+                                    <button type="button" data-bs-dismiss="modal" class="btn btn-outline-primary">
+                                        <span class="tf-icons bx bx-window-close bx-18px me-2"></span>Cancel
+                                    </button>
+                                    <button type="submit" class="btn btn-outline-primary">
+                                        <span class="tf-icons bx bx-send bx-18px me-2"></span>Save
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <ul class="timeline mb-0">
+          <li class="timeline-item timeline-item-transparent">
+            <span class="timeline-point timeline-point-primary"></span>
+            <div class="timeline-event">
+              <div class="timeline-header mb-3">
+                <h6 class="mb-0">12 Invoices have been paid</h6>
+                <small class="text-muted">12 min ago</small>
+              </div>
+              <p class="mb-2">
+                Invoices have been paid to the company
+              </p>
+              <div class="d-flex align-items-center mb-2">
+                <div class="badge bg-lighter rounded d-flex align-items-center">
+                  <img src="/sneat-html-django-admin-template/demo-1/static/img/icons/misc/pdf.png" alt="img" width="15" class="me-2">
+                  <span class="h6 mb-0 text-body">invoices.pdf</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="timeline-item timeline-item-transparent">
+            <span class="timeline-point timeline-point-success"></span>
+            <div class="timeline-event">
+              <div class="timeline-header mb-3">
+                <h6 class="mb-0">Client Meeting</h6>
+                <small class="text-muted">45 min ago</small>
+              </div>
+              <p class="mb-2">
+                Project meeting with john @10:15am
+              </p>
+              <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">
+                <div class="d-flex flex-wrap align-items-center mb-50">
+                  <div class="avatar avatar-sm me-2">
+                    <img src="/sneat-html-django-admin-template/demo-1/static/img/avatars/1.png" alt="Avatar" class="rounded-circle">
+                  </div>
+                  <div>
+                    <p class="mb-0 small fw-medium">Lester McCarthy (Client)</p>
+                    <small>CEO of  ThemeSelection</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="timeline-item timeline-item-transparent">
+            <span class="timeline-point timeline-point-info"></span>
+            <div class="timeline-event">
+              <div class="timeline-header mb-3">
+                <h6 class="mb-0">Create a new project for client</h6>
+                <small class="text-muted">2 Day Ago</small>
+              </div>
+              <p class="mb-2">
+                6 team members in a project
+              </p>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap border-top-0 p-0">
+                  <div class="d-flex flex-wrap align-items-center">
+                    <ul class="list-unstyled users-list d-flex align-items-center avatar-group m-0 me-2">
+                      <li data-bs-toggle="tooltip" data-popup="tooltip-custom" data-bs-placement="top" class="avatar pull-up" aria-label="Vinnie Mostowy" data-bs-original-title="Vinnie Mostowy">
+                        <img class="rounded-circle" src="/sneat-html-django-admin-template/demo-1/static/img/avatars/5.png" alt="Avatar">
+                      </li>
+                      <li data-bs-toggle="tooltip" data-popup="tooltip-custom" data-bs-placement="top" class="avatar pull-up" aria-label="Allen Rieske" data-bs-original-title="Allen Rieske">
+                        <img class="rounded-circle" src="/sneat-html-django-admin-template/demo-1/static/img/avatars/12.png" alt="Avatar">
+                      </li>
+                      <li data-bs-toggle="tooltip" data-popup="tooltip-custom" data-bs-placement="top" class="avatar pull-up" aria-label="Julee Rossignol" data-bs-original-title="Julee Rossignol">
+                        <img class="rounded-circle" src="/sneat-html-django-admin-template/demo-1/static/img/avatars/6.png" alt="Avatar">
+                      </li>
+                      <li class="avatar">
+                        <span class="avatar-initial rounded-circle pull-up" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-original-title="3 more">+3</span>
+                      </li>
+                    </ul>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+    </div>
+
+
+{% endblock %}
+
+
+

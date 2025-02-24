@@ -9,3 +9,21 @@ INTERESTED_IN_CHOICES = [
     ["B2B Manufacturing", "B2B Manufacturing"],
     ["Other", "Other"]
 ]
+
+
+LEAD_STATUS_CHOICES = [
+    ["Draft", "Draft"],
+    ["Converted To Customer", "Converted To Customer"],
+    ["On Hold", "On Hold"],
+    ["Follow Up", "Follow Up"],
+    ["Other", "Other"],
+]
+
+
+EMAIL_STATUS_CHOICES = [
+    ["In Progress", "In Progress"],
+    ["Email Sent", "Email Sent"],
+    ["Email Failed", "Email Failed"],
+    ["Email Received", "Email Received"],
+    ["Other", "Other"],
+]

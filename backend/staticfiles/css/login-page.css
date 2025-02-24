@@ -1,7 +1,7 @@
 .login_bg {
     background-size: cover;
     justify-content: space-around;
-    background-image: url(/static/dashboard-login-bg.jpg);
+    background-image: url(/static/img/backgrounds/dashboard-login-bg.jpg);
     background-repeat: no-repeat;
     background-position: center;
 }

@@ -14,6 +14,7 @@ from .models import Blogs, EmailCampaign, EmailTemplates, Leads, LeadEmailCampai
 from .background_jobs import email_background_thread
 from django.contrib.auth.decorators import login_required
 from permission.is_authenticated import IsLoggedInMixin
+from .constants import LEAD_STATUS_CHOICES, EMAIL_STATUS_CHOICES, INTERESTED_IN_CHOICES
 
 
 @api_view(['POST'])
@@ -107,6 +108,7 @@ def email_list(request):
     context = template_layout.init(context)
     email_campaign_qs = EmailCampaign.objects.all()
     context["data"] = email_campaign_qs
+    context["menu"] = "email_campaign"
     return render(request, 'email-campaign.html', context)
 
 
@@ -115,6 +117,7 @@ def new_campaign(request):
     context = {}
     template_layout = TemplateLayout()
     context = template_layout.init(context)
+    context["menu"] = "email_campaign"
 
     if request.method == "POST":
         email_campaign = EmailCampaign.objects.create(
@@ -134,6 +137,7 @@ def email_campaign_detail(request, pk):
     context = {}
     template_layout = TemplateLayout()
     context = template_layout.init(context)
+    context["menu"] = "email_campaign"
 
     email_campaign_obj = EmailCampaign.objects.get(id=pk)
     context["leads"] = []
@@ -170,8 +174,75 @@ def campaign_lead_details(request, pk):
     context = {}
     template_layout = TemplateLayout()
     context = template_layout.init(context)
+    context["menu"] = "email_campaign"
 
     email_campaign_obj = EmailCampaign.objects.get(id=pk)
     context["detail"] = email_campaign_obj
     context["data"] = LeadEmailCampaign.objects.filter(email_campaign=email_campaign_obj)
     return render(request, 'campaign-lead-details.html', context)
+
+
+from utils.base_view import CustomListView, CustomUpdateView, CustomCreateView
+
+
+class LeadListView(CustomListView):
+    model = Leads
+    menu = "leads"
+    template_name = "lead/list.html"
+    fields = "__all__"
+
+
+class LeadCreateView(CustomCreateView):
+    model = Leads
+    menu = "leads"
+    template_name = "lead/create.html"
+    fields = "__all__"
+    object = None
+
+    def get_context_data(self, **kwargs):
+        context = self.get_context(**kwargs)
+        context["status"] = LEAD_STATUS_CHOICES
+        context["interested_in"] = INTERESTED_IN_CHOICES
+        return context
+
+    def post(self, request, *args, **kwargs):
+        serializer = LeadsSerializers(data=request.POST)
+        context = self.get_context_data(**kwargs)
+        if serializer.is_valid():
+            instance = serializer.save()
+            instance.save()
+            return redirect('leads_details', pk=instance.id)
+        else:
+            context["errors"] = serializer.errors
+
+        return render(request, self.template_name, context)
+
+
+class LeadDetailsView(CustomUpdateView):
+    model = Leads
+    menu = "leads"
+    template_name = "lead/details.html"
+    fields = "__all__"
+    object = None
+
+    def get(self, request, *args, **kwargs):
+        context = self.get_context_data(**kwargs)
+        instance = Leads.objects.get(id=kwargs.get("pk"))
+        context["data"] = instance
+        context["status"] = LEAD_STATUS_CHOICES
+        context["interested_in"] = INTERESTED_IN_CHOICES
+        return render(request, self.template_name, context)
+
+    def post(self, request, *args, **kwargs):
+        try:
+            instance = Leads.objects.get(id=kwargs.get("pk"))
+            serializer = LeadsSerializers(data=request.POST, instance=instance)
+            context = self.get_context_data(**kwargs)
+            if serializer.is_valid():
+                instance = serializer.save()
+                return redirect('leads_details', pk=instance.id)
+            else:
+                context["errors"] = serializer.errors
+            return redirect('leads_details', pk=instance.id)
+        except Exception as e:
+            return redirect('leads')

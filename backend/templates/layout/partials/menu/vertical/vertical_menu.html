@@ -19,12 +19,16 @@
   <div class="menu-inner-shadow"></div>
 
   <ul class="menu-inner py-1">
-
-
-    <li class="menu-item active">
-      <a href="{% url 'email_campaign' %}" class="menu-link active ">
+    <li class="menu-item {% if menu == 'email_campaign' %} active {% endif %}">
+      <a href="{% url 'email_campaign' %}" class="menu-link">
         <i class="menu-icon tf-icon bx bx-mail-send"></i>
         <div class="text-truncate" data-i18n="Email Campaign">Email Campaign</div>
+      </a>
+    </li>
+    <li class="menu-item {% if menu == 'leads' %} active {% endif %}">
+      <a href="{% url 'leads' %}" class="menu-link ">
+        <i class="menu-icon tf-icon bx bx-left-arrow"></i>
+        <div class="text-truncate" data-i18n="Leads">Leads</div>
       </a>
     </li>
       <li class="menu-item">
