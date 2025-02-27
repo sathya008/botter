@@ -32,6 +32,8 @@
                     <th>Full Name</th>
                     <th>Email</th>
                     <th>Phone</th>
+                    <th>Date</th>
+                    <th>Interested In</th>
                     <th>Status</th>
                     <th>Actions</th>
                 </tr>
@@ -42,6 +44,8 @@
                         <td class="text-wrap"><span>{{ datum.full_name }}</span></td>
                         <td>{{ datum.email }}</td>
                         <td>{{ datum.phone }}</td>
+                        <td>{% timestamp_format datum.created_at %}</td>
+                        <td>{{ datum.interested_in }}</td>
                         <td><span class="badge bg-label-primary me-1">{{ datum.status }}</span></td>
                         <td>
                             <div class="dropdown">

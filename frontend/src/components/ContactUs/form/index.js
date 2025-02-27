@@ -44,7 +44,6 @@ const ContactUsForm = () => {
       })
       .catch((error) => {
         setLoader(false);
-
         document.getElementById("contact-us-form").reset();
         alert("Something went wrong, will keep in touch with you !");
       });

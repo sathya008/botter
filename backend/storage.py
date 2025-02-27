@@ -1,4 +1,9 @@
 from django.conf import settings
+
+from tempfile import SpooledTemporaryFile
+from io import BytesIO
+from shutil import copyfileobj
+
 from django.core.files.storage import Storage
 from supabase import create_client
 
@@ -11,8 +16,12 @@ class SupabaseStorage(Storage):
         self.storage_client = self.supabase.storage.from_(self.bucket_name)
 
     def _open(self, name, mode="rb"):
-        # Implement the method to open a file from Supabase
-        pass
+        self._file = SpooledTemporaryFile()
+        response = self.supabase.storage.from_(self.bucket_name).download(name)
+        with BytesIO(response) as file_content:
+            copyfileobj(file_content, self._file)
+        self._file.seek(0)
+        return self._file
 
     def _save(self, name, content):
         # Implement the method to save a file to Supabase

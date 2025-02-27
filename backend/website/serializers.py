@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Leads, Blogs
+from .models import Leads, Blogs, LoadLogs, Emails
 
 
 class LeadsSerializers(serializers.ModelSerializer):
@@ -18,3 +18,15 @@ class BlogDetailSerializers(serializers.ModelSerializer):
     class Meta:
         model = Blogs
         fields = ("title", "slug", "image", "description", "content", "date", "time_to_read", "keywords")
+
+
+class LoadLogsSerializers(serializers.ModelSerializer):
+    class Meta:
+        model = LoadLogs
+        fields = "__all__"
+
+
+class EmailSerializers(serializers.ModelSerializer):
+    class Meta:
+        model = Emails
+        fields = "__all__"

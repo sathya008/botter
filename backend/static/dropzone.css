@@ -367,7 +367,7 @@
 .upload_dropZone {
   color: #0f3c4b;
   outline: 2px dashed #59297C;
-  outline-offset: -12px;
+  outline-offset: -5px;
   transition:
     outline-offset 0.2s ease-out,
     outline-color 0.3s ease-in-out,

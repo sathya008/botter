@@ -15,12 +15,29 @@ class CustomListView(IsLoggedInMixin, ListView):
     menu = ""
     delete_status = []
     filter_col = []
+    pk_filter = {}
 
     def get_parent_menu(self):
         return self.parent_menu
 
     def get_menu(self):
         return self.menu
+
+    def get_queryset(self):
+        queryset = self.model.objects.all().order_by("-created_at")
+        if self.pk_filter:
+            for key, value in self.pk_filter.items():
+                queryset = queryset.filter(
+                    **{"{}".format(key): self.request.resolver_match.kwargs.get("{}".format(value))}
+                )
+        if self.filter_col:
+            query = {}
+            for col in self.filter_col:
+                if self.request.GET.get(col):
+                    query[col] = self.request.GET.get(col)
+            queryset = queryset.filter(**query)
+        return queryset
+
 
     # Predefined function
     def get_context_data(self, **kwargs):
@@ -33,14 +50,8 @@ class CustomListView(IsLoggedInMixin, ListView):
         return context
 
     def get_paginated_data(self):
-        queryset = self.model.objects.all().order_by("-created_at")
-        if self.filter_col:
-            query = {}
-            for col in self.filter_col:
-                if self.request.GET.get(col):
-                    query[col] = self.request.GET.get(col)
-            queryset = queryset.filter(**query)
-        paginator = Paginator(queryset, self.paginate_by)
+
+        paginator = Paginator(self.get_queryset(), self.paginate_by)
         page = self.request.GET.get('page')
         try:
             data = paginator.page(page)

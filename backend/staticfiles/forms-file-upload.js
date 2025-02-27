@@ -96,7 +96,7 @@ console.clear();
       reader.onloadend = function() {
         selectedFiles += `<span class="mx-2">${file.name}</span>`;
         count += 1
-        if(count !== totalFiles - 1){
+        if(count === totalFiles){
           selectedFiles += `<span onclick="javascript:(function() { resetUploadFile('upload-description', 'upload-content', 'upload_image_logo'); })()" id='clear-selected-file' type='button' class='fw-lighter fs-6 tf-icons bx bx-window-close bx-18px me-2 mx-2'></span>`
           uploadDescription.innerHTML = selectedFiles
           uploadDescription.style.display = 'block';

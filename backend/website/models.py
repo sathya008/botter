@@ -123,6 +123,7 @@ class LeadEmailCampaign(models.Model):
 
 class LoadLogs(models.Model):
     lead = models.ForeignKey(Leads, related_name="lead_logs", on_delete=models.CASCADE)
+    activity_type = models.CharField(max_length=500, null=True, blank=True)
     message = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -141,6 +142,9 @@ class LoadLogs(models.Model):
 
 class Emails(models.Model):
     id = models.UUIDField(default=uuid.uuid4, primary_key=True, editable=False)
+    email = models.EmailField(null=True, blank=True)
+    cc = models.CharField(null=True, blank=True)
+    bcc = models.CharField(null=True, blank=True)
     model = models.CharField(max_length=200)
     model_id = models.PositiveBigIntegerField()
     body = models.TextField()
@@ -163,6 +167,7 @@ class EmailAttachments(models.Model):
     id = models.UUIDField(default=uuid.uuid4, primary_key=True, editable=False)
     file = models.FileField(upload_to=email_attachment_upload_path)
     email = models.ForeignKey(Emails, related_name="email_attachment", on_delete=models.CASCADE)
+    content_type = models.CharField(max_length=100, null=True, blank=True)
 
     class Meta:
         db_table = "email_attachment"

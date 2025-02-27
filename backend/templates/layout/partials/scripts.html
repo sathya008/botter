@@ -20,4 +20,12 @@
         let fileInputEl = document.getElementById(fileInputId)
         fileInputEl.value = null
     }
+    const startLoad = () =>{
+        let loaderEl = document.getElementById("loading")
+        if(loaderEl.style.display === 'none'){
+            loaderEl.style.display = 'block'
+        }else{
+            loaderEl.style.display = 'none'
+        }
+    }
 </script>

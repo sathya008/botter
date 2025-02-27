@@ -212,3 +212,4 @@ CKEDITOR_BASEPATH = "/static/ckeditor/ckeditor/"
 
 
 THEME_VARIABLES = THEME_VARIABLES
+

@@ -48,3 +48,6 @@ class EmailCampaignAdmin(admin.ModelAdmin):
 class LeadEmailCampaignAdmin(admin.ModelAdmin):
     list_display = ("lead__email", "email_campaign__name")
 
+
+admin.site.register(Emails)
+admin.site.register(LoadLogs)

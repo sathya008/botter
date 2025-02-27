@@ -1,52 +1,68 @@
+from django.apps import apps
 from django.shortcuts import render, redirect
 from django.core.mail import EmailMessage
 from django.template.loader import render_to_string
 from django.views.generic import TemplateView
 from website import TemplateLayout
 
-
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.pagination import PageNumberPagination
 from django.http import JsonResponse
 
-from .serializers import LeadsSerializers, BlogSerializers, BlogDetailSerializers
-from .models import Blogs, EmailCampaign, EmailTemplates, Leads, LeadEmailCampaign
+from .serializers import (
+    LeadsSerializers, BlogSerializers, BlogDetailSerializers, LoadLogsSerializers, EmailSerializers
+)
+from utils.base_view import CustomListView, CustomUpdateView, CustomCreateView
+from .models import Blogs, EmailCampaign, EmailTemplates, Leads, LeadEmailCampaign, LoadLogs, Emails, EmailAttachments
 from .background_jobs import email_background_thread
 from django.contrib.auth.decorators import login_required
 from permission.is_authenticated import IsLoggedInMixin
 from .constants import LEAD_STATUS_CHOICES, EMAIL_STATUS_CHOICES, INTERESTED_IN_CHOICES
+from .email_utils import send_email
 
 
 @api_view(['POST'])
 @permission_classes([])
 def generate_lead(request):
-    serializer = LeadsSerializers(data=request.data)
-    if serializer.is_valid():
-        instance = serializer.save()
-        try:
-            msg_html = render_to_string(
-                'email.html', {"name": "{} {}".format(
-                    request.data.get("first_name"), request.data.get("last_name")
-                )}
-            )
-            subject = "Global Growth with Data-Driven Strategies 🚀"
-            message = EmailMessage(subject, msg_html, "harry@thebot.agency", [request.data.get("email")])
-            message.content_subtype = 'html'  # this is required because there is no plain text email version
-            message.send()
+    lead = Leads.objects.filter(email=request.data.get("email")).first()
+    if not lead:
+        serializer = LeadsSerializers(data=request.data)
+        if serializer.is_valid():
+            instance = serializer.save()
+            try:
+                msg_html = render_to_string(
+                    'email.html', {"name": "{} {}".format(
+                        request.data.get("first_name"), request.data.get("last_name")
+                    )}
+                )
+                subject = "Global Growth with Data-Driven Strategies 🚀"
+                message = EmailMessage(subject, msg_html, "harry@thebot.agency", [request.data.get("email")])
+                message.content_subtype = 'html'  # this is required because there is no plain text email version
+                message.send()
 
-        except Exception as e:
-            instance.email_error = str(e)
-            instance.save()
+            except Exception as e:
+                instance.email_error = str(e)
+                instance.save()
+
+            return JsonResponse(
+                data={"msg": "Lead Successfully created", "data": {}, "success": True}, status=200
+            )
 
         return JsonResponse(
-            data={"msg": "Lead Successfully created", "data": {}, "success": True}, status=200
+            data={
+                "msg": "Something went wrong", "data": serializer.errors, "success": False
+            }, status=400
         )
-
-    return JsonResponse(
-        data={
-            "msg": "Something went wrong", "data": serializer.errors, "success": False
-        }, status=400
-    )
+    else:
+        LoadLogs.objects.create(
+            message="Customer Creating Lead from website - {}".format(request.data.get("source")),
+            lead=lead
+        )
+        return JsonResponse(
+            data={
+                "msg": "You are in our list, shortly will connect with you!", "data": [], "success": False
+            }, status=400
+        )
 
 
 def email_template(request):
@@ -182,8 +198,6 @@ def campaign_lead_details(request, pk):
     return render(request, 'campaign-lead-details.html', context)
 
 
-from utils.base_view import CustomListView, CustomUpdateView, CustomCreateView
-
 
 class LeadListView(CustomListView):
     model = Leads
@@ -231,6 +245,7 @@ class LeadDetailsView(CustomUpdateView):
         context["data"] = instance
         context["status"] = LEAD_STATUS_CHOICES
         context["interested_in"] = INTERESTED_IN_CHOICES
+        context["activities"] = LoadLogs.objects.filter(lead=instance).order_by("-id")[:5]
         return render(request, self.template_name, context)
 
     def post(self, request, *args, **kwargs):
@@ -246,3 +261,118 @@ class LeadDetailsView(CustomUpdateView):
             return redirect('leads_details', pk=instance.id)
         except Exception as e:
             return redirect('leads')
+
+
+class LeadActivityView(CustomCreateView):
+    model = LoadLogs
+    menu = "leads"
+    template_name = "lead/details.html"
+    fields = "__all__"
+    object = None
+
+    def post(self, request, *args, **kwargs):
+        serializer = LoadLogsSerializers(data=request.POST)
+        context = self.get_context_data(**kwargs)
+        if serializer.is_valid():
+            instance = serializer.save()
+            instance.save()
+        else:
+            context["errors"] = serializer.errors
+
+        return redirect('leads_activity_list', pk=request.POST.get("lead"))
+
+
+class LeadActivityListView(CustomListView):
+    model = LoadLogs
+    menu = "leads"
+    template_name = "lead/activity.html"
+    fields = "__all__"
+    filter_col = ["lead"]
+    object_list = []
+    paginate_by = 5
+    pk_filter = {"lead": "pk"}
+
+    # def get(self, request, *args, **kwargs):
+    #     context = self.get_context_data(**kwargs)
+    #     context["data"] = Leads.objects.get(id=kwargs.get("pk"))
+    #     return render(request, self.template_name, context)
+
+
+class SendEmailView(IsLoggedInMixin, TemplateView):
+    template_name = "email/send_email.html"
+
+    def get_context_data(self, **kwargs):
+        context = TemplateLayout.init(self, super().get_context_data(**kwargs))
+        context["menu"] = "email"
+        return context
+
+
+class EmailListView(CustomListView):
+    model = Emails
+    menu = "email"
+    template_name = "email/list.html"
+    fields = "__all__"
+
+
+class SendEmailFormView(CustomCreateView):
+    template_name = "email/send_email.html"
+    menu = "email"
+    model = Emails
+    fields = "__all__"
+    object = None
+
+    def get_context_data(self, **kwargs):
+        context = self.get_context(**kwargs)
+        model = self.request.resolver_match.kwargs.get("model")
+        pk = self.request.resolver_match.kwargs.get("pk")
+        if model != 'new':
+            model_class = apps.get_model("website", model)
+            try:
+                model_obj = model_class.objects.get(id=pk)
+                context["model"] = model
+                context["model_id"] = model_obj.id
+                context["email"] = model_obj.email
+            except Exception as e:
+                context["error"] = "Invalid Content Given"
+        else:
+            context["model"] = model
+            context["model_id"] = 0
+
+        return context
+
+    def post(self, request, *args, **kwargs):
+        serializer = EmailSerializers(data=request.POST)
+        context = self.get_context_data(**kwargs)
+        if serializer.is_valid():
+            instance = serializer.save()
+
+            for file in request.FILES.getlist("file"):
+                try:
+                    content_type = file.content_type
+                    EmailAttachments.objects.create(file=file, email=instance, content_type=content_type)
+                except Exception as e:
+                    print("ERROR While Attaching resources - {}".format(str(e)))
+            send_email(instance.id)
+            return redirect('email_list')
+        else:
+            context["errors"] = serializer.errors
+
+        return render(request, self.template_name, context)
+
+
+class EmailDetailsView(CustomUpdateView):
+    model = Emails
+    menu = "email"
+    template_name = "email/detail.html"
+    fields = "__all__"
+    object = None
+
+    def get(self, request, *args, **kwargs):
+        context = self.get_context_data(**kwargs)
+        instance = Emails.objects.get(id=kwargs.get("pk"))
+        context["data"] = instance
+        attachments = instance.email_attachment.all()
+        context["attachments"] = attachments
+        if request.GET.get("attachment"):
+            context["fileUrl"] = instance.email_attachment.get(id=request.GET.get("attachment")).file.url
+        return render(request, self.template_name, context)
