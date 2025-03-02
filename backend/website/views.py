@@ -1,3 +1,4 @@
+import re
 from django.apps import apps
 from django.shortcuts import render, redirect
 from django.core.mail import EmailMessage
@@ -10,9 +11,10 @@ from rest_framework.pagination import PageNumberPagination
 from django.http import JsonResponse
 
 from .serializers import (
-    LeadsSerializers, BlogSerializers, BlogDetailSerializers, LoadLogsSerializers, EmailSerializers
+    LeadsSerializers, BlogSerializers, BlogDetailSerializers, LoadLogsSerializers, EmailSerializers,
+    BlogsSerializers
 )
-from utils.base_view import CustomListView, CustomUpdateView, CustomCreateView
+from utils.base_view import CustomListView, CustomUpdateView, CustomCreateView, CustomDeleteView
 from .models import Blogs, EmailCampaign, EmailTemplates, Leads, LeadEmailCampaign, LoadLogs, Emails, EmailAttachments
 from .background_jobs import email_background_thread
 from django.contrib.auth.decorators import login_required
@@ -198,12 +200,14 @@ def campaign_lead_details(request, pk):
     return render(request, 'campaign-lead-details.html', context)
 
 
-
 class LeadListView(CustomListView):
     model = Leads
     menu = "leads"
     template_name = "lead/list.html"
     fields = "__all__"
+    search = ["first_name", "last_name", "email", "phone", "status", "interested_in"]
+    filter_col = ("created_at__gte", "created_at__lte", "interested_in")
+    static_values = {"interested_in": INTERESTED_IN_CHOICES}
 
 
 class LeadCreateView(CustomCreateView):
@@ -376,3 +380,95 @@ class EmailDetailsView(CustomUpdateView):
         if request.GET.get("attachment"):
             context["fileUrl"] = instance.email_attachment.get(id=request.GET.get("attachment")).file.url
         return render(request, self.template_name, context)
+
+
+class BlogsListView(CustomListView):
+    order_by = ("-date", )
+    model = Blogs
+    menu = "blog"
+    template_name = "blogs/list.html"
+    fields = "__all__"
+    search = ["title", "description"]
+
+
+class BlogsCreateView(CustomCreateView):
+    model = Blogs
+    menu = "blog"
+    template_name = "blogs/create.html"
+    fields = "__all__"
+    object = None
+
+    def post(self, request, *args, **kwargs):
+        serializer = BlogsSerializers(data=request.POST)
+        context = self.get_context_data(**kwargs)
+        if serializer.is_valid():
+            instance = serializer.save()
+            instance.slug = re.sub(r'\W+', '-', instance.title).strip('-').lower()
+            instance.image.save(request.FILES.get("image").name, request.FILES.get("image"))
+            instance.save()
+            return redirect('blog_detail', pk=instance.id)
+        else:
+            context["errors"] = serializer.errors
+        print(serializer.errors, "serializer.errors")
+        return render(request, self.template_name, context)
+
+
+class BlogsDetailsView(CustomUpdateView):
+    model = Blogs
+    menu = "blog"
+    template_name = "blogs/detail.html"
+    fields = "__all__"
+    object = None
+
+    def get(self, request, *args, **kwargs):
+        context = self.get_context_data(**kwargs)
+        instance = Blogs.objects.get(id=kwargs.get("pk"))
+        context["data"] = instance
+        return render(request, self.template_name, context)
+
+    def post(self, request, *args, **kwargs):
+        try:
+            instance = Blogs.objects.get(id=kwargs.get("pk"))
+
+            if not request.FILES.get("image"):
+                request.POST._mutable = True
+                del request.POST["image"]
+                request.POST._mutable = False
+
+            serializer = BlogsSerializers(data=request.POST, instance=instance)
+            context = self.get_context_data(**kwargs)
+            if serializer.is_valid():
+                instance = serializer.save()
+                instance.slug = re.sub(r'\W+', '-', instance.title).strip('-').lower()
+                if request.FILES.get("image"):
+                    instance.image.save(request.FILES.get("image").name, request.FILES.get("image"))
+                return redirect('blog_detail', pk=instance.id)
+            else:
+                context["errors"] = serializer.errors
+            return redirect('blog_detail', pk=instance.id)
+        except Exception as e:
+            return redirect('blog_list')
+
+
+class BlogsDeleteView(CustomDeleteView):
+    model = Blogs
+    menu = "blog"
+    template_name = "blogs/delete.html"
+    fields = "__all__"
+    object = None
+
+    def get(self, request, *args, **kwargs):
+        context = self.get_context_data(**kwargs)
+        instance = Blogs.objects.get(id=kwargs.get("pk"))
+        context["data"] = instance
+        return render(request, self.template_name, context)
+
+    def post(self, request, *args, **kwargs):
+        try:
+
+            instance = Blogs.objects.get(id=kwargs.get("pk"))
+            instance.delete()
+
+            return redirect('blog_list')
+        except Exception as e:
+            return redirect('blog_list')

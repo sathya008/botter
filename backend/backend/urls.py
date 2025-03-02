@@ -8,7 +8,7 @@ from website.views import (
     generate_lead, get_blog_list, get_blog_detail, dynamic_email_template, email_list,
     DashboardView, new_campaign, email_campaign_detail, campaign_lead_details, LeadListView, LeadDetailsView,
     LeadCreateView, LeadActivityView, LeadActivityListView, SendEmailView, EmailListView, SendEmailFormView,
-    EmailDetailsView
+    EmailDetailsView, BlogsListView, BlogsCreateView, BlogsDetailsView, BlogsDeleteView
 )
 
 
@@ -30,6 +30,10 @@ urlpatterns = [
     path('email/send/<str:model>/<str:pk>', SendEmailFormView.as_view(), name='send_email'),
     path('email/<uuid:pk>', EmailDetailsView.as_view(), name='email_detail'),
     path('email/', EmailListView.as_view(), name='email_list'),
+    path('blog/', BlogsListView.as_view(), name='blog_list'),
+    path('blog/new', BlogsCreateView.as_view(), name='blog_create'),
+    path('blog/<int:pk>', BlogsDetailsView.as_view(), name='blog_detail'),
+    path('blog/delete/<int:pk>', BlogsDeleteView.as_view(), name='blog_delete'),
     path("", include("user.urls")),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 

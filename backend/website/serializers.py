@@ -30,3 +30,9 @@ class EmailSerializers(serializers.ModelSerializer):
     class Meta:
         model = Emails
         fields = "__all__"
+
+
+class BlogsSerializers(serializers.ModelSerializer):
+    class Meta:
+        model = Blogs
+        fields = "__all__"

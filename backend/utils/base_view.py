@@ -1,6 +1,6 @@
 from website import TemplateLayout
 from permission.is_authenticated import IsLoggedInMixin
-from django.views.generic import ListView, CreateView, UpdateView
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 
 from django.core.paginator import Paginator
 from django.core.paginator import EmptyPage
@@ -16,6 +16,9 @@ class CustomListView(IsLoggedInMixin, ListView):
     delete_status = []
     filter_col = []
     pk_filter = {}
+    search = []
+    static_values = {}
+    order_by = ("-created_at", )
 
     def get_parent_menu(self):
         return self.parent_menu
@@ -24,7 +27,7 @@ class CustomListView(IsLoggedInMixin, ListView):
         return self.menu
 
     def get_queryset(self):
-        queryset = self.model.objects.all().order_by("-created_at")
+        queryset = self.model.objects.all().order_by(*self.order_by)
         if self.pk_filter:
             for key, value in self.pk_filter.items():
                 queryset = queryset.filter(
@@ -36,8 +39,17 @@ class CustomListView(IsLoggedInMixin, ListView):
                 if self.request.GET.get(col):
                     query[col] = self.request.GET.get(col)
             queryset = queryset.filter(**query)
-        return queryset
 
+        search_value = self.request.GET.get("search")
+        from django.db.models import Q
+        if self.search and search_value:
+            query = Q()
+            for col in self.search:
+                if search_value:
+                    query |= Q(**{"{}__icontains".format(col): search_value})
+            queryset = queryset.filter(query)
+
+        return queryset
 
     # Predefined function
     def get_context_data(self, **kwargs):
@@ -47,6 +59,7 @@ class CustomListView(IsLoggedInMixin, ListView):
         context['menu'] = self.get_menu()
         context['parent_menu'] = self.get_parent_menu()
         context["DELETE_STATUS"] = self.delete_status
+        context["static_values"] = self.static_values
         return context
 
     def get_paginated_data(self):
@@ -99,3 +112,22 @@ class CustomUpdateView(IsLoggedInMixin, UpdateView):
         context['parent_menu'] = self.parent_menu
         return context
 
+
+class CustomDeleteView(IsLoggedInMixin, DeleteView):
+    model = None
+    template_name = None
+    parent_menu = ""
+    menu = ""
+    fields = "__all__"
+
+    def get_parent_menu(self):
+        return self.parent_menu
+
+    def get_menu(self):
+        return self.menu
+
+    def get_context_data(self, **kwargs):
+        context = TemplateLayout.init(self, super().get_context_data(**kwargs))
+        context['menu'] = self.menu
+        context['parent_menu'] = self.parent_menu
+        return context
