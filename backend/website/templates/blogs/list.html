@@ -20,9 +20,9 @@
 {% block content %}
     <div class="card">
         <div class="d-flex card-header align-items-center justify-content-between flex-column flex-md-row">
-            <div>Blog List</div>
+            <div>Blog & Case Study List</div>
             <a href="{% url 'blog_create' %}" class="btn btn-outline-primary">
-                <span class="tf-icons bx bx-plus bx-18px me-2"></span>New Blog
+                <span class="tf-icons bx bx-plus bx-18px me-2"></span>New Blog & Case Study
             </a>
         </div>
         <div class="table-responsive text-nowrap">
@@ -31,6 +31,7 @@
                     <tr>
                         <th>Title</th>
                         <th>Date</th>
+                        <th>Type</th>
                         <th>Status</th>
                         <th>Actions</th>
                     </tr>
@@ -41,6 +42,7 @@
                             <tr>
                                 <td>{{ datum.title }}</td>
                                 <td>{{ datum.date }}</td>
+                                <td>{{ datum.type }}</td>
                                 <td><span class="badge bg-label-primary me-1">{{ datum.status }}</span></td>
                                 <td>
                                     <div class="dropdown">

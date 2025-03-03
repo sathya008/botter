@@ -43,6 +43,7 @@ class Blogs(models.Model):
     title = models.TextField()
     description = models.TextField()
     content = models.TextField()
+    type = models.CharField(max_length=200, choices=(("Blog", "Blog"), ("CaseStudy", "CaseStudy")), default="Blog")
     status = models.BooleanField(default=False)
     slug = models.CharField(max_length=200, null=True, blank=True)
     author = models.ForeignKey("user.User", on_delete=models.CASCADE)

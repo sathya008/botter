@@ -46,11 +46,11 @@
     <div class="card">
         <div class="card-header d-flex flex-column flex-md-row align-items-center justify-content-between">
             <div class="head-label text-center">
-                <h5 class="card-title mb-0">Create Blog</h5>
+                <h5 class="card-title mb-0">Edit {{ data.type }}</h5>
             </div>
         </div>
         <div class="card-body">
-            <form method="post" enctype="multipart/form-data">
+            <form onsubmit="startLoad()" method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 <input type="hidden" value="{{ request.user.id }}" name="author">
                 <div class='row'>

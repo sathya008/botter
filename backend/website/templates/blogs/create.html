@@ -46,25 +46,33 @@
     <div class="card">
         <div class="card-header d-flex flex-column flex-md-row align-items-center justify-content-between">
             <div class="head-label text-center">
-                <h5 class="card-title mb-0">Create Blog</h5>
+                <h5 class="card-title mb-0">Create Blog Or Case Study</h5>
             </div>
         </div>
         <div class="card-body">
-            <form method="post" enctype="multipart/form-data">
+            <form onsubmit="startLoad()" method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 <input type="hidden" value="{{ request.user.id }}" name="author">
                 <div class='row'>
                     <div class="col-md-12 py-2 d-flex align-items-center justify-content-between">
                         <div class="form-check mt-4">
-                            <input class="form-check-input" type="checkbox" name="status" value="" id="status">
+                            <input class="form-check-input" type="checkbox" name="status" value="" id="status" required>
                             <label class="form-check-label" for="status">
                               Active / Inactive
                             </label>
                         </div>
+                        <div class="">
+                          <label for="defaultSelect" class="form-label">Select Blog Or Case Study</label>
+                          <select name="type" id="defaultSelect" class="form-select" required>
+                            <option value="">Select</option>
+                            <option value="Blog">Blog</option>
+                            <option value="CaseStudy">Case Study</option>
+                          </select>
+                        </div>
                         <div>
                             <label for="date-flatpickr-date" class="form-label">Date</label>
                             <input name="date" type="datetime-local" class="form-control" placeholder="YYYY-MM-DD"
-                               id="date-flatpickr-date">
+                               id="date-flatpickr-date" required>
                         </div>
                     </div>
                     <div class="col-md-12 py-2">
@@ -123,7 +131,7 @@
                             <span class="tf-icons bx bx-window-close bx-18px me-2"></span>Cancel
                         </button>
                         <button type="submit" class="btn btn-outline-primary">
-                            <span class="tf-icons bx bx-send bx-18px me-2"></span>Save
+                            <span class="tf-icons bx bx-save bx-18px me-2"></span>Save
                         </button>
                     </div>
                 </div>
