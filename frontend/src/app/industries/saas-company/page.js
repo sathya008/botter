@@ -285,7 +285,6 @@ const SaasCompanyPage = () => {
         }
         serviceData={SERVICES_DATA}
         ourProcess={OUR_PROCESS}
-        // industriesWeServe={INDUSTRIES_WE_SERVE}
       />
     </>
   );

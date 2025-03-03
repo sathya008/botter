@@ -48,45 +48,7 @@ const CommonBanner = ({
                     ></i>
                   </div>
                 </div>
-                {/* <div
-                  className={`m-auto d-flex align-items-center ${styles.banner_btn}`}
-                >
-                  <div className="w-50">
-                    <BookDemoBtn />
-                  </div>
-                  <div className={`w-50 ${styles.meet_promo_title}`}>
-                    Meet Bot Promo
-                    <i
-                      class="fa fa-chevron-circle-right px-4"
-                      aria-hidden="true"
-                    ></i>
-                  </div>
-                </div> */}
               </div>
-
-              {/* <div className="w-100">
-                <div className={`${styles.banner_title}`}>
-                  All your marketing needs in one single monthly subscription
-                </div>
-                <div className={`${styles.banner_sub_title} py-3`}>
-                  MARKETING FOR UNSTOPPABLE GROWTH
-                </div>
-                <div className="row">
-                  <div className="col-md-6 d-none d-lg-block pe-3">
-                    <div className="d-flex align-items-center h-100">
-                      <CustomImage src={"/lineArrow.svg"} />
-                    </div>
-                  </div>
-                  <div className="col-sm-12 col-md-6 pe-3">
-                    <div className={`${styles.banner_sub_content} py-3`}>
-                      Go to Market Strategy, Branding, Design, Development,
-                      Content, Ads and all you need in one package from a
-                      leading digital marketing company worldwide.
-                    </div>
-                    <BookDemoBtn />
-                  </div>
-                </div>
-              </div> */}
             </div>
           </div>
         </div>

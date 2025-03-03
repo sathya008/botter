@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import ContactUs from "@/components/ContactUs";
 import LaunchingModal from "@/components/LaunchingModal";
 import PhonePopUp from "@/components/PhonePopup";
+import OfferPopUp from "@/components/OfferPopup";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -76,7 +77,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             src="https://www.googletagmanager.com/ns.html?id=GTM-MPLKW36T"
             height="0"
             width="0"
-            style="display:none;visibility:hidden"
+            style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
 
@@ -101,6 +102,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <ContactUs />
           <PhonePopUp />
           <Footer />
+          <OfferPopUp />
         </div>
         <LaunchingModal />
         <Script src="https://code.jquery.com/jquery-2.1.3.min.js"></Script>

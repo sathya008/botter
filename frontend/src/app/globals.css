@@ -718,3 +718,48 @@ hr {
     opacity: 0;
   }
 }
+
+.fixed {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  z-index: 999;
+}
+.button {
+  display: block;
+  border: 0;
+  line-height: 3;
+  margin-bottom: 0.3em;
+  outline: none;
+  text-decoration: none;
+  color: #fff;
+  width: 10vw;
+  font-size: 16px;
+  border-radius: 20px 0 0 20px;
+}
+.buttonDiv {
+  padding: 0 21px;
+  border-radius: 30px 0 0 30px;
+}
+.buttonDiv:hover {
+  background: white;
+  transition: margin 500ms;
+  margin-left: -20px;
+}
+
+.bg-b-blue {
+  background: linear-gradient(
+    88deg,
+    #ffa37b -11.16%,
+    #fa6bbe 46.95%,
+    #732bf7 94.89%
+  );
+}
+.bg-b-blue:hover {
+  background: linear-gradient(
+    88deg,
+    #ffa37b -11.16%,
+    #fa6bbe 46.95%,
+    #732bf7 94.89%
+  );
+}

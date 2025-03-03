@@ -18,20 +18,19 @@ const OfferPopUp = () => {
   return (
     <>
       {/* <!-- Button trigger modal --> */}
-      <div className={styles.offer_button_container}>
-        <button
-          type="button"
-          className={`feedback ${styles.offer_btn}`}
+      <div class="fixed">
+        <a
+          href=""
+          class="button "
           data-bs-toggle="modal"
           data-bs-target="#staticBackdrop"
-          id="offer-modal-btn"
-          // onClick={() => handleShow()}
         >
-          Get Offers
-        </button>
+          <div class="buttonDiv bg-b-blue">Get Offers</div>
+        </a>
       </div>
 
       {/* <!-- Modal --> */}
+
       <div
         className={`modal fade zoom `}
         id="staticBackdrop"
@@ -59,11 +58,11 @@ const OfferPopUp = () => {
             </div>
             <div className="modal-body">
               <div
-                className="p-3 border border-1 rounded-1"
-                style={{ background: "white", color: "black" }}
+                className="px-3 pb-3"
+                // style={{ background: "white", color: "black" }}
               >
                 <div className="container">
-                  <div className="form py-4">
+                  <div className="form py-2">
                     <ol>
                       <li>Invest just ₹3 Lakhs to expand globally.</li>
                       <li>We guarantee results every single time</li>

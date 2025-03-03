@@ -472,3 +472,23 @@ class BlogsDeleteView(CustomDeleteView):
             return redirect('blog_list')
         except Exception as e:
             return redirect('blog_list')
+
+import csv
+from django.http import HttpResponse
+
+
+@login_required
+def export_lead_csv(request):
+    response = HttpResponse(content_type='text/csv')
+    response['Content-Disposition'] = 'attachment; filename="leads.csv"'
+
+    writer = csv.writer(response)
+    writer.writerow(["Email", "Phone", "Date", "Source", "First Name", "Last Name", "Status", "Note"])
+
+    leads_data = Leads.objects.all().values_list(
+        "email", "phone", "created_at", "source", "first_name", "last_name", "status", "note"
+    )
+    for user in leads_data:
+        writer.writerow(user)
+
+    return response

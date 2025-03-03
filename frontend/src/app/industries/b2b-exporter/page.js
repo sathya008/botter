@@ -1,8 +1,8 @@
 import B2BExporterVideo from "@/components/B2b-Exporter-Video";
 import CustomImage from "@/components/custom/Image";
 import Industries from "@/components/Industries";
-import OfferPopUp from "@/components/OfferPopup";
-import Branding from "@/components/Services/Branding";
+// import OfferPopUp from "@/components/OfferPopup";
+// import Branding from "@/components/Services/Branding";
 import TitleBanner from "@/components/TitleBanner";
 
 export async function generateMetadata({ params, searchParams }, parent) {
@@ -496,7 +496,6 @@ const B2BExporterPage = () => {
         industriesWeServe={INDUSTRIES_WE_SERVE}
         exporterGuarantee={true}
       />
-      <OfferPopUp />
     </>
   );
 };
