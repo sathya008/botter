@@ -76,7 +76,7 @@ def email_template(request):
 def get_blog_list(request):
     paginator = PageNumberPagination()
     paginator.page_size = 10
-    person_objects = Blogs.objects.filter(status=True, type=request.GET("type", "Blog")).order_by("-date")
+    person_objects = Blogs.objects.filter(status=True, type=request.GET.get("type", "Blog")).order_by("-date")
     result_page = paginator.paginate_queryset(person_objects, request)
     serializer = BlogSerializers(result_page, many=True)
     return paginator.get_paginated_response(serializer.data)
