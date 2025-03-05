@@ -29,6 +29,7 @@ const HowItWorks = ({ data = [], col = "col-md-3 col-12" }) => {
               className={col}
               name={row.name}
               description={row.content}
+              icon={row?.icon ? row?.icon : null}
             />
           );
         })}

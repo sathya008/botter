@@ -8,6 +8,7 @@ import WhatWeOffer from "@/components/Services/WhatWeOffer";
 import PrCard from "@/components/Pricing/PrPeople/PrCard";
 import ClientTestimonial from "@/components/ClientTestimonial";
 import HowItWorks from "@/components/Services/HowItWorks";
+import CustomImage from "@/components/custom/Image";
 
 // const fetchPosts = async () => {
 //   const res = await fetch("https://restcountries.com/v3.1/all");
@@ -71,18 +72,42 @@ const WHY_CHOOSE_US = [
   {
     name: "Proven Track Record",
     content: "Over 50+ brands scaled with our expertise.",
+    icon: (
+      <CustomImage
+        src={"/home/why-choose-us/Proven-Track-Record.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Guaranteed Results",
     content: "200% ROAS achieved for our clients.",
+    icon: (
+      <CustomImage
+        src={"/home/why-choose-us/Guaranteed-Results.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Data-Driven Approach",
     content: "Predictive strategies that work from Day 1.",
+    icon: (
+      <CustomImage
+        src={"/home/why-choose-us/Data-Driven-Approach.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Customized Solutions",
     content: "Tailored strategies that align with your unique goals.",
+    icon: (
+      <CustomImage
+        src={"/home/why-choose-us/Customized-Solutions.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
 ];
 
@@ -104,15 +129,33 @@ const HOW_IT_WORKS = [
     name: "Market Analysis",
     content:
       "We start by understanding your industry, competitors, and audience.",
+    icon: (
+      <CustomImage
+        src={"/home/how-it-works/Market-Analysis.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Predictive Strategy",
     content:
       "Using data-driven insights, we create a fool-proof plan tailored to your needs.",
+    icon: (
+      <CustomImage
+        src={"/home/how-it-works/Predictive-Strategy.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Execution",
     content: "Our team ensures flawless execution and measurable results",
+    icon: (
+      <CustomImage
+        src={"/home/how-it-works/Execution.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
 ];
 
@@ -164,6 +207,7 @@ const HomePage = async () => {
                   className={"bot-col-4"}
                   name={row.name}
                   description={row.content}
+                  icon={row?.icon}
                 />
               );
             })}

@@ -10,21 +10,49 @@ const WHY_CHOOSE_US = [
     name: "Industry-Specific Growth Strategies",
     content:
       "Whether you’re a B2B exporter, SaaS founder, or agency owner, we create tailored marketing strategies that attract the right global clients.",
+    icon: (
+      <CustomImage
+        src={"/about-us/why-choose-us/Industry-Specific Growth Strategies.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Proven Results in International Markets",
     content:
       "We have successfully worked with companies in India, the Gulf, and Africa, driving real business growth through digital branding, lead generation, and strategic marketing campaigns.",
+    icon: (
+      <CustomImage
+        src={
+          "/about-us/why-choose-us/Proven Results in International Markets.png"
+        }
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Lead Generation That Converts",
     content:
       "Our multi-channel marketing framework attracts, engages, and converts B2B buyers, SaaS users, and high-value clients, ensuring sustainable long-term business growth",
+    icon: (
+      <CustomImage
+        src={"/about-us/why-choose-us/Lead-Generation-That-Converts.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Beyond Marketing – A Business Growth Partner",
     content:
       "Unlike traditional marketing agencies, we don’t just focus on ads and content. We work hands-on to position your business, optimize conversions, and drive revenue growth.",
+    icon: (
+      <CustomImage
+        src={
+          "/about-us/why-choose-us/Beyond-Marketing-A-Business-Growth-Partner.png"
+        }
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
 ];
 
@@ -119,6 +147,7 @@ const AboutUsPage = () => {
                   className={"bot-col-3"}
                   name={row.name}
                   description={row.content}
+                  icon={row.icon}
                 />
               );
             })}
@@ -128,7 +157,7 @@ const AboutUsPage = () => {
         <div className="d-flex flex-wrap">
           <div className={`${styles.our_mission_section} `}>
             <div className="text-center fw-bolder fs-1 pink_text">
-              <CustomImage src={"/world.png"} />
+              <CustomImage src={"/about-us/Our-vision.png"} />
             </div>
           </div>
           <div
@@ -160,7 +189,7 @@ const AboutUsPage = () => {
           </div>
           <div className={`${styles.our_mission_section} p-5`}>
             <div className="text-center fw-bolder fs-1 pink_text">
-              <CustomImage src={"/world.png"} />
+              <CustomImage src={"/about-us/Our-mission.png"} />
             </div>
           </div>
         </div>

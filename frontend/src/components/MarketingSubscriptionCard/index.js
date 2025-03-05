@@ -1,4 +1,5 @@
 import CustomSubscriptionCard from "../custom/CustomSubscriptionCard";
+import CustomImage from "../custom/Image";
 import styles from "./styles.module.css";
 
 const BitCoin = () => {
@@ -36,34 +37,64 @@ const Dollar = () => {
 const DATA = [
   {
     name: "B2B Business Owners",
-    icon: BitCoin(),
+    icon: (
+      <CustomImage
+        src={"/home/who-we-are/B2B-Business-Owners.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
     description: "Streamline your operations and acquire high-quality leads.",
   },
   {
     name: "Large Businesses",
-    icon: B2B(),
+    icon: (
+      <CustomImage
+        src={"/home/who-we-are/Large-Businesses.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
     description:
       "Achieve unmatched growth with predictive analysis and branding.",
   },
   {
     name: "Logistics Businesses",
-    icon: Dollar(),
+    icon: (
+      <CustomImage
+        src={"/home/who-we-are/Logistic Businesses.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
     description:
       "Optimize processes with tech development and marketing strategies.",
   },
   {
     name: "B2C Businesses",
-    icon: SaaS(),
+    icon: (
+      <CustomImage
+        src={"/home/who-we-are/B2C-Businesses.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
     description: "Boost sales with performance marketing and lead generation.",
   },
   {
     name: "SaaS Companies",
-    icon: Game(),
+    icon: (
+      <CustomImage
+        src={"/home/who-we-are/SaaS-Companies.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
     description: "Identify product-market fit and build a loyal customer base.",
   },
   {
     name: "Startups",
-    icon: Game(),
+    icon: (
+      <CustomImage
+        src={"/home/who-we-are/Startups.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
     description:
       "Establish your brand and craft a winning strategy without breaking the bank",
   },
