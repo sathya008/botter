@@ -297,6 +297,7 @@ export async function generateMetadata({ params }) {
       title: `${res?.data.title} | The Bot Agenc`,
       description: `${res?.data.description}`,
       keywords: `${res?.data?.keywords}`,
+      tags: `${res?.data?.tags}`,
     };
   } else {
     return {
