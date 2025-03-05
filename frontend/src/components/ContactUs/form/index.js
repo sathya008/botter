@@ -2,6 +2,9 @@
 import CustomButton from "@/components/custom/CustomButton";
 import { useEffect, useState } from "react";
 import SuccessMessage from "./SuccessMsg";
+import "react-phone-number-input/style.css";
+
+import PhoneInputWithCountrySelect from "react-phone-number-input";
 
 const INTERESTED_IN_CHOICES = [
   ["Seo", "Seo"],
@@ -19,6 +22,7 @@ const ContactUsForm = () => {
   const [loc, setLoc] = useState("");
   const [loader, setLoader] = useState(false);
   const [host, setHost] = useState("");
+  const [phoneValue, setPhoneValue] = useState("");
 
   useEffect(() => {
     navigator.geolocation.getCurrentPosition(function (position) {
@@ -99,6 +103,7 @@ const ContactUsForm = () => {
           />
           <label htmlFor="lastName">Last Name</label>
         </div>
+
         <div className="form-floating mb-3">
           <input
             type="email"
@@ -111,15 +116,22 @@ const ContactUsForm = () => {
           <label htmlFor="workEmail">Work Email</label>
         </div>
         <div className="form-floating mb-3">
-          <input
-            type="number"
-            className="form-control"
-            id="phone"
-            placeholder="Phone"
-            name="phone"
-            required
+          <input type="hidden" value={phoneValue} name="phone" required />
+          <PhoneInputWithCountrySelect
+            // value={value}
+            // onChange={setValue}
+            onChange={(e) => setPhoneValue(e)}
+            defaultCountry="IN"
+            className="form-floating"
+            numberInputProps={{
+              className: "form-control",
+              required: true,
+              name: "phone",
+              placeholder: "Phone",
+            }}
+            limitMaxLength={15}
+            labels={"Phone Number"}
           />
-          <label htmlFor="phone">Phone Number</label>
         </div>
         <div className="form-floating mb-3">
           <textarea

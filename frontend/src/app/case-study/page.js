@@ -29,7 +29,12 @@ export async function generateMetadata({ params, searchParams }, parent) {
   };
 }
 
-const CaseStudyListPage = () => {
+const CaseStudyListPage = async () => {
+  let data = await fetch(
+    `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/blogs/?type=CaseStudy`
+  );
+  let blogsData = await data.json();
+
   return (
     <>
       <TitleBanner
@@ -40,14 +45,14 @@ const CaseStudyListPage = () => {
       <div className={`container ${style.blog_page_bg} py-5`}>
         <div className={`container`}>
           <div className="row g-0 justify-content-start">
-            {CASE_STUDY_LIST.map((case_study, caseStudyIdx) => {
+            {blogsData?.results?.map((case_study, caseStudyIdx) => {
               return (
                 <div className="" key={`case-study-${caseStudyIdx}`}>
                   <div
                     className={`${style.blog_container} d-flex flex-wrap fadeIn`}
                   >
                     <CustomImage
-                      src={case_study.img}
+                      src={case_study.image}
                       imgClass={style.blog_img}
                       wrapperClss={style.img_wrapper}
                     />
@@ -57,7 +62,9 @@ const CaseStudyListPage = () => {
                       <div>
                         <div className={`${style.blog_item__info} pb-2`}>
                           <span className="pe-2">
-                            {case_study.date.toISOString().split("T")[0]}
+                            {new Date(case_study?.date).toLocaleString(
+                              "lookup"
+                            )}
                           </span>
                           <span>
                             <i
