@@ -22,7 +22,7 @@ class Leads(models.Model):
     email = models.EmailField("Leads Email")
     phone = models.CharField("Leads Phone Number", max_length=20)
     first_name = models.CharField(max_length=50)
-    last_name = models.CharField(max_length=50)
+    last_name = models.CharField(max_length=50, null=True, blank=True)
     note = models.TextField(null=True, blank=True)
     source = models.TextField(default='')
     location = models.TextField(default='')
