@@ -31,15 +31,15 @@
   -webkit-mask-image: -webkit-linear-gradient(
     0deg,
     transparent,
-    #121212 50%,
-    #121212 50%,
+    #121212 10%,
+    #121212 90%,
     transparent
   );
   mask-image: -webkit-linear-gradient(
     0deg,
     transparent,
-    #121212 50%,
-    #121212 50%,
+    #121212 10%,
+    #121212 90%,
     transparent
   );
 }

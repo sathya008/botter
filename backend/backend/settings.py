@@ -44,7 +44,9 @@ INSTALLED_APPS = [
     "storages",
     "user",
     "website",
-    "ckeditor"
+    "ckeditor",
+    "erp",
+    "company"
 ]
 
 MIDDLEWARE = [

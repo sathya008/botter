@@ -3,6 +3,7 @@
 import styles from "./styles.module.css";
 import BookDemoBtn from "../BookDemoBtn";
 import { useEffect } from "react";
+import Link from "next/link";
 
 const TitleBanner = ({
   title,
@@ -42,13 +43,18 @@ const TitleBanner = ({
                     <div className="col-md-6 col-sm-12">
                       <BookDemoBtn />
                     </div>
-                    <div className="col-md-6 col-sm-12 d-flex align-items-center justify-content-center py-3">
-                      Meet Bot Promo
-                      <i
-                        className="fa fa-chevron-circle-right px-4"
-                        aria-hidden="true"
-                      ></i>
-                    </div>
+                    <Link
+                      href={"/about-us"}
+                      className="col-md-6 d-flex align-items-center justify-content-center py-3 text-white"
+                    >
+                      <div>
+                        Meet Bot Promo
+                        <i
+                          className="fa fa-chevron-circle-right px-4"
+                          aria-hidden="true"
+                        ></i>
+                      </div>
+                    </Link>
                   </div>
                 )}
               </div>

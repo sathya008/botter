@@ -10,7 +10,7 @@
   width: auto;
   margin-bottom: 0;
   margin-right: 0;
-  position: absolute;
+  position: absolute !important;
   z-index: 1;
   right: 0;
   top: 0;
