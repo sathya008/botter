@@ -52,3 +52,4 @@ class LeadEmailCampaignAdmin(admin.ModelAdmin):
 admin.site.register(Emails)
 admin.site.register(LoadLogs)
 admin.site.register(EmailList)
+admin.site.register(UnSubscribeEmailList)

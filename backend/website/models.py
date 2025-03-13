@@ -221,3 +221,12 @@ class EmailList(models.Model):
 
     def __str__(self):
         return "{}".format(self.email)
+
+
+class UnSubscribeEmailList(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    email = models.EmailField("Leads Email", unique=True)
+
+    def __str__(self):
+        return "{}".format(self.email)

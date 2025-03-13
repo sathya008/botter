@@ -1,9 +1,15 @@
 import logging
 import threading
+import uuid
+
+import base64
+
 import pandas as pd
 
 from django.template import Context, Template
-from .models import EmailTemplates, EmailCampaignMailList, Leads, EmailCampaign, BulkLeads, EmailList
+from .models import (
+    EmailTemplates, EmailCampaignMailList, Leads, EmailCampaign, BulkLeads, EmailList, UnSubscribeEmailList
+)
 from django.core.mail import EmailMessage
 from django.template.loader import render_to_string
 
@@ -18,6 +24,9 @@ def get_formatted_email(body, name):
 
 def send_campaign_email(*args, **kwargs):
     try:
+        un_subscribe_emails = list(
+            UnSubscribeEmailList.objects.all().values_list("email", flat=True)
+        )
         email_campaign_obj = EmailCampaign.objects.get(id=args[0])
         lead_ids = kwargs.get("lead_ids")
         email_template_obj = email_campaign_obj.email_template
@@ -31,30 +40,36 @@ def send_campaign_email(*args, **kwargs):
                     )
                 else:
                     email_list = EmailList.objects.get(id=lead_id)
+
                 lead_campaign = {
                     "email_list_id": email_list.id,
                     "email_campaign": email_campaign_obj,
-                    "status": "Draft"
+                    "status": "Draft",
                 }
-                try:
-                    full_name = "{} {}".format(email_list.first_name, email_list.last_name)
 
-                    msg_html = render_to_string(
-                        'dynamic_email.html', {
-                            "body": get_formatted_email(email_template_obj.body, full_name),
-                            "signature": email_template_obj.signature
-                        }
-                    )
-                    subject = email_template_obj.subject
-                    message = EmailMessage(subject, msg_html, "harry@thebot.agency", [email_list.email])
-                    message.content_subtype = 'html'
-                    message.send()
+                if email_list.email not in un_subscribe_emails:
+                    try:
+                        email_unsubscribe_link = base64.b64encode(bytes(email_list.email, "utf-8")).decode('utf-8')
+                        full_name = "{} {}".format(email_list.first_name, email_list.last_name)
+                        msg_html = render_to_string(
+                            'dynamic_email.html', {
+                                "body": get_formatted_email(email_template_obj.body, full_name),
+                                "signature": email_template_obj.signature,
+                                "link": email_unsubscribe_link
+                            }
+                        )
+                        subject = email_template_obj.subject
+                        message = EmailMessage(subject, msg_html, "harry@thebot.agency", [email_list.email])
+                        message.content_subtype = 'html'
+                        message.send()
 
-                    lead_campaign["status"] = "Email Sent"
+                        lead_campaign["status"] = "Email Sent"
 
-                except Exception as e:
-                    logger.error("ERROR while sending email {}".format(str(e)))
-                    lead_campaign["status"] = "Email Failed"
+                    except Exception as e:
+                        logger.error("ERROR while sending email {}".format(str(e)))
+                        lead_campaign["status"] = "Email Failed"
+                else:
+                    lead_campaign["status"] = "In UnSubscribed"
 
                 EmailCampaignMailList.objects.create(**lead_campaign)
 

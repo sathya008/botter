@@ -1,13 +1,17 @@
 import re
+import base64
+
 from django.apps import apps
 from django.shortcuts import render, redirect
 from django.core.mail import EmailMessage
 from django.template.loader import render_to_string
 from django.views.generic import TemplateView
 from website import TemplateLayout
+from website.template_helpers.theme import TemplateHelper
 
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.pagination import PageNumberPagination
+
 from django.http import JsonResponse
 
 from .serializers import (
@@ -17,13 +21,15 @@ from .serializers import (
 from utils.base_view import CustomListView, CustomUpdateView, CustomCreateView, CustomDeleteView
 from .models import (
     Blogs, EmailCampaign, EmailTemplates, Leads, EmailCampaignMailList, LoadLogs, Emails, EmailAttachments, BulkLeads,
-    EmailList
+    EmailList, UnSubscribeEmailList
 )
 from .background_jobs import email_background_thread, upload_leads_background_thread
 from django.contrib.auth.decorators import login_required
 from permission.is_authenticated import IsLoggedInMixin
 from .constants import LEAD_STATUS_CHOICES, EMAIL_STATUS_CHOICES, INTERESTED_IN_CHOICES
 from .email_utils import send_email
+from utils.paginated_data import get_paginated_data
+from utils.search import get_search_query
 
 
 @api_view(['POST'])
@@ -74,6 +80,43 @@ def email_template(request):
     return render(request, 'email.html', {"name":"aljsldkjalskdjad", "domain":"adjlaskdjadks"})
 
 
+def un_subscribe_view(request):
+    context = blank_layout()
+    if request.method == "GET":
+        unsubscribe_email = request.GET.get("link")
+        email = base64.b64decode(bytes(unsubscribe_email, "utf-8")).decode("utf-8")
+        context["email"] = email
+        return render(request, 'email/unsubscribe.html', context)
+    else:
+        if not UnSubscribeEmailList.objects.filter(email=request.POST.get("email")).exists():
+            UnSubscribeEmailList.objects.create(email=request.POST.get("email"))
+            context["msg"] = "You have been successfully unsubscribe !"
+        else:
+            context["msg"] = "You are already in unsubscribe list !"
+        return render(
+            request, 'email/unsubscribe-success.html', context
+        )
+
+
+def email_un_subscribe_success(request):
+    context = blank_layout()
+    return render(
+        request, 'email/unsubscribe-success.html', context
+    )
+
+
+def blank_layout():
+    context = {}
+    template_layout = TemplateLayout()
+    context = template_layout.init(context)
+    context.update(
+        {
+            "layout_path": TemplateHelper.set_layout("layout_blank.html", context),
+        }
+    )
+    return context
+
+
 @api_view(['GET',])
 @permission_classes([])
 def get_blog_list(request):
@@ -105,11 +148,11 @@ def dynamic_email_template(request):
     from django.template import Context, Template
     t = Template(body)
 
-    c = Context({'full_name': 'The Bot'})
+    c = Context({'full_name': 'The Bot', "link": "link"})
     html = t.render(c)
 
     return render(request, 'dynamic_email.html', {
-        "body": html, "signature": email_obj.signature
+        "body": html, "signature": email_obj.signature, "link": "link"
     })
 
 
@@ -127,9 +170,11 @@ def email_list(request):
     context = {}
     template_layout = TemplateLayout()
     context = template_layout.init(context)
-    email_campaign_qs = EmailCampaign.objects.all().order_by("-id")
-    context["data"] = email_campaign_qs
+    queryset = EmailCampaign.objects.filter(get_search_query(request, ["name"])).order_by("-id")
+
     context["menu"] = "email_campaign"
+    get_paginated_data(context, queryset, request)
+
     return render(request, 'email-campaign.html', context)
 
 
@@ -208,7 +253,9 @@ def campaign_lead_details(request, pk):
 
     email_campaign_obj = EmailCampaign.objects.get(id=pk)
     context["detail"] = email_campaign_obj
-    context["data"] = EmailCampaignMailList.objects.filter(email_campaign=email_campaign_obj)
+    queryset = EmailCampaignMailList.objects.filter(email_campaign=email_campaign_obj)
+
+    get_paginated_data(context, queryset, request)
     return render(request, 'campaign-lead-details.html', context)
 
 

@@ -9,7 +9,7 @@ from website.views import (
     DashboardView, new_campaign, email_campaign_detail, campaign_lead_details, LeadListView, LeadDetailsView,
     LeadCreateView, LeadActivityView, LeadActivityListView, SendEmailView, EmailListView, SendEmailFormView,
     EmailDetailsView, BlogsListView, BlogsCreateView, BlogsDetailsView, BlogsDeleteView, export_lead_csv,
-    LeadBulkUploadView, LeadDeleteView, EmailContactListView
+    LeadBulkUploadView, LeadDeleteView, EmailContactListView, un_subscribe_view, email_un_subscribe_success
 )
 from user.views import register_new_client, register_user_to_client
 
@@ -17,6 +17,8 @@ from user.views import register_new_client, register_user_to_client
 urlpatterns = [
     path('', DashboardView.as_view(), name='index'),
     path('api/lead-generate/', generate_lead, name='generate_lead'),
+    path('email/unsubscribe/', un_subscribe_view, name='unsubscribe'),
+    path('email/email_un_subscribe_success/', email_un_subscribe_success, name='email_un_subscribe_success'),
     path('api/register-new-client/', register_new_client, name='register_new_client'),
     path('api/register-user-to-client/', register_user_to_client, name='register_user_to_client'),
     path('export/lead/', export_lead_csv, name='export_lead'),

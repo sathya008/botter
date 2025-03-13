@@ -36,7 +36,6 @@
                 <tr>
                     <th>Campaign Name</th>
                     <th>Total Emails</th>
-                    <th>Failed Emails</th>
                     <th>Status</th>
                     <th>Actions</th>
                 </tr>
@@ -46,7 +45,6 @@
                     <tr>
                         <td><span>{{ datum.name }}</span></td>
                         <td>{{ datum.email_campaign_fk.all.count }}</td>
-                        <td>{{ datum.email_campaign_fk.count }}</td>
                         <td><span class="badge bg-label-primary me-1">{{ datum.status }}</span></td>
                         <td>
                             <div class="dropdown">
@@ -54,20 +52,18 @@
                                         data-bs-toggle="dropdown">
                                     <i class="bx bx-dots-vertical-rounded"></i></button>
                                 <div class="dropdown-menu">
-                                    <a class="dropdown-item" href="{% url 'email_campaign_details' pk=datum.id %}"><i
-                                            class="bx bx-edit-alt me-1"></i>
-                                        Detail</a>
-                                    {#                                    <a class="dropdown-item" href="javascript:void(0);"><i class="bx bx-trash me-1"></i>#}
-                                    {#                                        Delete</a>#}
+                                    <a class="dropdown-item" href="{% url 'email_campaign_details' pk=datum.id %}">
+                                        <i class="bx bx-edit-alt me-1"></i>
+                                        Detail
+                                    </a>
                                 </div>
                             </div>
                         </td>
                     </tr>
                 {% endfor %}
-
-
                 </tbody>
             </table>
+        {% include "layout/partials/pagination.html" %}
         </div>
     </div>
 {% endblock %}
