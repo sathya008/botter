@@ -1,8 +1,13 @@
+import uuid
+
+from rest_framework.decorators import api_view, permission_classes
 from django.views.generic import TemplateView, FormView
+from django.http import JsonResponse
+
 from website.template_helpers.theme import TemplateHelper
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import redirect
-from user.models import User
+from user.models import User, Clients
 from django.contrib import messages
 
 
@@ -43,3 +48,47 @@ class AuthView(TemplateView):
 def logout_view(request):
     logout(request)
     return redirect('auth-login')
+
+
+@api_view(['POST'])
+def register_new_client(request):
+    try:
+        client = Clients.objects.create(
+            name=request.data.get("name"), client_id=uuid.uuid4(), secret=uuid.uuid4().hex
+        )
+        return JsonResponse(
+            data={
+                "msg": "Client Successfully created",
+                "data": {
+                    "client": client.client_id
+                },
+                "success": True
+            }, status=200
+        )
+    except Exception as e:
+        return JsonResponse(
+            data={"msg": str(e), "data": {}, "success": False}, status=400
+        )
+
+
+@api_view(['POST'])
+def register_user_to_client(request):
+    try:
+        user = User.objects.get(email=request.data.get("email"))
+        client = Clients.objects.get(client_id=request.data.get("client_id"))
+        if not client.user.filter(user=user).exists():
+            client.user.add(user)
+            return JsonResponse(
+                data={
+                    "msg": "Client Successfully created",
+                    "data": {
+                        "client": client.client_id
+                    },
+                    "success": True
+                }, status=200
+            )
+        raise Exception("User Already Exist")
+    except Exception as e:
+        return JsonResponse(
+            data={"msg": str(e), "data": {}, "success": False}, status=400
+        )

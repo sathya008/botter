@@ -71,6 +71,7 @@ class User(PermissionsMixin, AbstractBaseUser):
         ),
     )
     is_admin = models.BooleanField(default=False)
+    is_staff = models.BooleanField(default=False)
     notes = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     created_by = models.ForeignKey('User', null=True, blank=True, on_delete=models.SET_NULL)
@@ -110,12 +111,21 @@ class User(PermissionsMixin, AbstractBaseUser):
         super().set_password(raw_password)
 
     @property
-    def is_staff(self):
-        # Is the user a member of staff?
-        # Simplest possible answer: All admins are staff
+    def is_superuser(self):
         return self.is_admin
 
     @property
-    def is_superuser(self):
-        return self.is_admin
+    def clients(self):
+        return list(Clients.objects.filter(user=self).values_list("client_id"))
+
+
+class Clients(models.Model):
+    name = models.CharField(max_length=250, unique=True)
+    client_id = models.UUIDField()
+    secret = models.CharField(max_length=250)
+    user = models.ManyToManyField(User)
+
+    class Meta:
+        db_table = "clients"
+        verbose_name_plural = "Clients"
 

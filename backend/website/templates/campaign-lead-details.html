@@ -37,8 +37,8 @@
                 <tbody class="table-border-bottom-0">
                     {% for datum in data %}
                         <tr>
-                            <td><i class="bx bxl-messenger bx-md text-danger me-4"></i> <span>{{ datum.lead.full_name }}</span></td>
-                            <td><span class="badge bg-label-primary me-1">{{ datum.lead.email }}</span></td>
+                            <td><i class="bx bxl-messenger bx-md text-danger me-4"></i> <span>{{ datum.email_list.full_name }}</span></td>
+                            <td><span class="badge bg-label-primary me-1">{{ datum.email_list.email }}</span></td>
                             <td><span class="badge bg-label-primary me-1">{{ datum.status }}</span></td>
                         </tr>
                     {% endfor %}

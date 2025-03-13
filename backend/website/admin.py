@@ -44,10 +44,11 @@ class EmailCampaignAdmin(admin.ModelAdmin):
     list_display = ("name", "created_at")
 
 
-@admin.register(LeadEmailCampaign)
+@admin.register(EmailCampaignMailList)
 class LeadEmailCampaignAdmin(admin.ModelAdmin):
-    list_display = ("lead__email", "email_campaign__name")
+    list_display = ("email_list__email", "email_campaign__name")
 
 
 admin.site.register(Emails)
 admin.site.register(LoadLogs)
+admin.site.register(EmailList)

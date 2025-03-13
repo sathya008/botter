@@ -12,11 +12,14 @@ from django.http import JsonResponse
 
 from .serializers import (
     LeadsSerializers, BlogSerializers, BlogDetailSerializers, LoadLogsSerializers, EmailSerializers,
-    BlogsSerializers
+    BlogsSerializers, BulkLeadsSerializers
 )
 from utils.base_view import CustomListView, CustomUpdateView, CustomCreateView, CustomDeleteView
-from .models import Blogs, EmailCampaign, EmailTemplates, Leads, LeadEmailCampaign, LoadLogs, Emails, EmailAttachments
-from .background_jobs import email_background_thread
+from .models import (
+    Blogs, EmailCampaign, EmailTemplates, Leads, EmailCampaignMailList, LoadLogs, Emails, EmailAttachments, BulkLeads,
+    EmailList
+)
+from .background_jobs import email_background_thread, upload_leads_background_thread
 from django.contrib.auth.decorators import login_required
 from permission.is_authenticated import IsLoggedInMixin
 from .constants import LEAD_STATUS_CHOICES, EMAIL_STATUS_CHOICES, INTERESTED_IN_CHOICES
@@ -124,7 +127,7 @@ def email_list(request):
     context = {}
     template_layout = TemplateLayout()
     context = template_layout.init(context)
-    email_campaign_qs = EmailCampaign.objects.all()
+    email_campaign_qs = EmailCampaign.objects.all().order_by("-id")
     context["data"] = email_campaign_qs
     context["menu"] = "email_campaign"
     return render(request, 'email-campaign.html', context)
@@ -166,10 +169,17 @@ def email_campaign_detail(request, pk):
             query["created_at__date__gte"] = request.GET.get("start_date")
         if request.GET.get("end_date"):
             query["created_at__date__lte"] = request.GET.get("end_date")
-        if request.GET.get("interested_in"):
-            query["interested_in__icontains"] = request.GET.get("interested_in")
-        if query:
-            context["leads"] = Leads.objects.filter(**query)
+
+        if request.GET.get("contacts") == "true":
+            context["leads"] = EmailList.objects.filter(**query)
+            context["email_type"] = "contacts"
+        else:
+            if request.GET.get("interested_in"):
+                query["interested_in__icontains"] = request.GET.get("interested_in")
+            if query:
+                context["leads"] = Leads.objects.filter(**query)
+                context["email_type"] = "leads"
+
     if request.method == "POST":
         lead_ids = []
         for lead_id in request.POST.getlist("selected_lead"):
@@ -178,7 +188,9 @@ def email_campaign_detail(request, pk):
         if lead_ids:
             email_campaign_obj.status = "Email Sending"
             email_campaign_obj.save()
-            email_background_thread(email_campaign_obj.id, lead_ids=lead_ids)
+            email_background_thread(
+                email_campaign_obj.id, lead_ids=lead_ids, email_type=request.POST.get("email_type")
+            )
         else:
             email_campaign_obj.status = "No Lead Selected"
             email_campaign_obj.save()
@@ -196,7 +208,7 @@ def campaign_lead_details(request, pk):
 
     email_campaign_obj = EmailCampaign.objects.get(id=pk)
     context["detail"] = email_campaign_obj
-    context["data"] = LeadEmailCampaign.objects.filter(email_campaign=email_campaign_obj)
+    context["data"] = EmailCampaignMailList.objects.filter(email_campaign=email_campaign_obj)
     return render(request, 'campaign-lead-details.html', context)
 
 
@@ -492,3 +504,54 @@ def export_lead_csv(request):
         writer.writerow(user)
 
     return response
+
+
+class LeadBulkUploadView(CustomCreateView):
+    model = BulkLeads
+    menu = "leads"
+    template_name = "lead/upload-lead.html"
+    fields = "__all__"
+    object = None
+
+    def post(self, request, *args, **kwargs):
+        upload_type = "leads" if request.POST.get("upload_type") == "lead" else "email_contact_list"
+        data = {'file': request.FILES.get("file"), 'created_by': request.user.id}
+        serializer = BulkLeadsSerializers(data=data)
+        context = self.get_context_data(**kwargs)
+        if serializer.is_valid():
+            instance = serializer.save()
+            upload_leads_background_thread(instance.id, upload_type=upload_type)
+            return redirect(upload_type)
+        else:
+            context["errors"] = serializer.errors
+
+        return render(request, self.template_name, context)
+
+
+class LeadDeleteView(CustomDeleteView):
+    model = Leads
+    menu = "leads"
+    template_name = "lead/delete.html"
+    fields = "__all__"
+    object = None
+
+    def get(self, request, *args, **kwargs):
+        context = self.get_context_data(**kwargs)
+        instance = Leads.objects.get(id=kwargs.get("pk"))
+        context["data"] = instance
+        return render(request, self.template_name, context)
+
+    def post(self, request, *args, **kwargs):
+        try:
+            instance = Leads.objects.get(id=kwargs.get("pk"))
+            instance.delete()
+            return redirect('leads')
+        except Exception as e:
+            return redirect('leads')
+
+
+class EmailContactListView(CustomListView):
+    model = EmailList
+    menu = "email_campaign"
+    template_name = "email_campaign/contacts.html"
+    fields = "__all__"

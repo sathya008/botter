@@ -35,9 +35,15 @@
     <div class="card" id="campaign-detail">
         <div class="card-header d-flex justify-content-between align-items-center">
             <div class="fs-4 fw-bold">Campaign Detail</div>
-            <a href="{% url 'campaign_lead_details' pk=data.id %}" class="btn rounded-pill btn-primary">
-                <span class="tf-icons bx bx-right-arrow bx-18px me-2"></span>Get Campaign Sent Emails
-            </a>
+            <div class="d-flex align-items-center gap-3">
+                <a href="{% url 'campaign_lead_details' pk=data.id %}" class="btn rounded-pill btn-primary">
+                    <span class="tf-icons bx bx-right-arrow bx-18px me-2"></span>Get Campaign Sent Emails
+                </a>
+                <a href="{% url 'email_contact_list' %}" class="btn btn-outline-primary">
+                    <span class="tf-icons bx bxs-contact bx-18px me-2"></span>Campaign Contacts
+                </a>
+            </div>
+
         </div>
         <div class="card-body">
             <div class="row">
@@ -64,7 +70,7 @@
             <div class="row">
                 <div class="col-md-12 py-2">
                     <span class="fs-4 fw-bold">
-                        Lead Details
+                        Contact Details
                     </span>
                 </div>
                 <div class="col-md-12 col-12 mb-6">
@@ -89,9 +95,12 @@
                                 <input name="interested_in" id="interestedIn" class="form-control" type="text"
                                        value="{{ request.GET.interested_in }}">
                             </div>
-                            <div class="col-md-3 d-flex justify-content-end align-items-end">
-                                <button type="submit" class="btn btn-outline-primary">
+                            <div class="col-md-3 d-flex justify-content-end align-items-end gap-2">
+                                <button name="leads" value="true" type="submit" class="btn btn-outline-primary">
                                     <span class="tf-icons bx bx-search bx-18px me-2"></span>Get Leads
+                                </button>
+                                <button name="contacts" value="true" type="submit" class="btn btn-outline-primary">
+                                    <span class="tf-icons bx bx-search bx-18px me-2"></span>Get Contacts
                                 </button>
                             </div>
                         </div>
@@ -101,6 +110,7 @@
                     {% if leads %}
                         <form method="post">
                             {% csrf_token %}
+                        <input type="hidden" name="email_type" value="{{ email_type }}">
                             <table class="table">
                                 <tbody>
                                     <tr>

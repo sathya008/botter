@@ -23,7 +23,10 @@
             <div>Lead List</div>
             <div class="d-flex align-items-center justify-content-between gap-3">
                 <a href="{% url 'export_lead' %}" class="btn btn-outline-primary">
-                    <span class="tf-icons bx bx-export bx-18px me-2"></span>Export Lead
+                    <span class="tf-icons bx bx-download bx-18px me-2"></span>Export Lead
+                </a>
+                <a href="{% url 'upload_lead' %}" class="btn btn-outline-primary">
+                    <span class="tf-icons bx bx-upload bx-18px me-2"></span>Upload Lead
                 </a>
                 <a href="{% url 'leads_new' %}" class="btn btn-outline-primary">
                     <span class="tf-icons bx bx-plus bx-18px me-2"></span>New Lead
@@ -93,8 +96,14 @@
                                         <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
                                             <i class="bx bx-dots-vertical-rounded"></i></button>
                                         <div class="dropdown-menu">
-                                            <a class="dropdown-item" href="{% url 'leads_details' pk=datum.id %}"><i class="bx bx-edit-alt me-1"></i>
-                                                Detail</a>
+                                            <a class="dropdown-item" href="{% url 'leads_details' pk=datum.id %}">
+                                                <i class="bx bx-edit-alt me-1"></i>
+                                                Detail
+                                            </a>
+                                            <a class="dropdown-item" href="{% url 'lead_delete' pk=datum.id %}">
+                                                <i class="bx bx-trash-alt me-1"></i>
+                                                Detail
+                                            </a>
                                         </div>
                                     </div>
                                 </td>

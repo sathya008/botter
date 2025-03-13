@@ -1,10 +1,22 @@
 from rest_framework import serializers
-from .models import Leads, Blogs, LoadLogs, Emails
+from .models import Leads, Blogs, LoadLogs, Emails, BulkLeads, EmailList
 
 
 class LeadsSerializers(serializers.ModelSerializer):
     class Meta:
         model = Leads
+        fields = "__all__"
+
+
+class BulkLeadsSerializers(serializers.ModelSerializer):
+    class Meta:
+        model = BulkLeads
+        fields = "__all__"
+
+
+class EmailListSerializers(serializers.ModelSerializer):
+    class Meta:
+        model = EmailList
         fields = "__all__"
 
 

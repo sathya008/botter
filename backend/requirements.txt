@@ -26,13 +26,16 @@ hyperframe==6.1.0
 idna==3.10
 jmespath==1.0.1
 multidict==6.1.0
+numpy==2.2.3
 packaging==24.2
+pandas==2.2.3
 postgrest==0.19.3
 propcache==0.2.1
 psycopg2-binary==2.9.10
 pydantic==2.10.6
 pydantic_core==2.27.2
 python-dateutil==2.9.0.post0
+pytz==2025.1
 realtime==2.3.0
 s3transfer==0.11.2
 six==1.17.0
@@ -43,6 +46,7 @@ StrEnum==0.4.15
 supabase==2.13.0
 supafunc==0.9.3
 typing_extensions==4.12.2
+tzdata==2025.1
 urllib3==2.3.0
 websockets==14.2
 whitenoise==6.7.0

@@ -37,6 +37,7 @@ class Items(CompanyBaseModel):
     description = models.TextField(null=True, blank=True)
     image = models.FileField(upload_to=items_file_upload_to, null=True, blank=True)
     tax_template = models.ForeignKey(TaxTemplate, related_name="item_tax_template", on_delete=models.CASCADE)
+    is_igst_item = models.BooleanField(default=False)
     price_in_rs = models.FloatField(default=0.0)
     price_in_dollar = models.FloatField(default=0.0)
 
@@ -53,6 +54,8 @@ class Address(CompanyBaseModel):
     address_type = models.CharField(
         max_length=100, choices=(("Shipping Address", "Shipping Address"), ("Billing Address", "Billing Address"))
     )
+    state = models.CharField(max_length=100)
+    country = models.CharField(max_length=100)
 
     class Meta:
         db_table = "address"

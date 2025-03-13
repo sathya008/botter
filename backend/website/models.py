@@ -16,17 +16,24 @@ def email_attachment_upload_path(instance, filename):
     )
 
 
+def leads_upload_path(instance, filename):
+    ext = filename.split('.')[-1]
+    return '{}/{}/{}'.format(
+        instance._meta.db_table, instance.id, "{}.{}".format(uuid.uuid4().hex, ext)
+    )
+
+
 class Leads(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     email = models.EmailField("Leads Email")
-    phone = models.CharField("Leads Phone Number", max_length=20)
+    phone = models.CharField("Leads Phone Number", max_length=20, null=True, blank=True)
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50, null=True, blank=True)
     note = models.TextField(null=True, blank=True)
-    source = models.TextField(default='')
-    location = models.TextField(default='')
-    email_error = models.TextField(default="")
+    source = models.TextField(default='', null=True, blank=True)
+    location = models.TextField(default='', null=True, blank=True)
+    email_error = models.TextField(default="", null=True, blank=True)
     interested_in = models.CharField(max_length=100, choices=INTERESTED_IN_CHOICES, default=INTERESTED_IN_CHOICES[0][0])
     status = models.CharField(max_length=100, choices=LEAD_STATUS_CHOICES, default=LEAD_STATUS_CHOICES[0][0])
 
@@ -108,8 +115,8 @@ class EmailCampaign(models.Model):
         verbose_name_plural = "Email Campaign"
 
 
-class LeadEmailCampaign(models.Model):
-    lead = models.ForeignKey(Leads, on_delete=models.CASCADE, related_name="lead_email_campaign")
+class EmailCampaignMailList(models.Model):
+    email_list = models.ForeignKey("EmailList", on_delete=models.CASCADE, related_name="campaign_mail_list")
     email_campaign = models.ForeignKey(
         EmailCampaign, on_delete=models.CASCADE, related_name="email_campaign_fk", null=True, blank=True
     )
@@ -118,8 +125,8 @@ class LeadEmailCampaign(models.Model):
     meta_data = models.JSONField(null=True, blank=True)
 
     class Meta:
-        db_table = "lead_email_campaign"
-        verbose_name_plural = "Lead Email Campaign"
+        db_table = "email_campaign_list"
+        verbose_name_plural = "Email Campaign Mail List"
 
 
 class LoadLogs(models.Model):
@@ -173,3 +180,44 @@ class EmailAttachments(models.Model):
     class Meta:
         db_table = "email_attachment"
         verbose_name_plural = "Email Attachments"
+
+
+class BulkLeads(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    file = models.FileField(upload_to=leads_upload_path)
+    status = models.BooleanField(default=True)
+    created_by = models.ForeignKey(
+        "user.User", related_name="bulk_lead_created_by", on_delete=models.SET_NULL,
+        null=True, blank=True
+    )
+    log = models.JSONField(default=None, null=True, blank=True)
+    company = models.ForeignKey(
+        "company.Company", related_name="bulk_leads_company", on_delete=models.CASCADE, null=True, blank=True
+    )
+
+    class Meta:
+        db_table = "bulk_leads"
+        verbose_name_plural = "Bulk Leads"
+
+
+class EmailList(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    email = models.EmailField("Leads Email")
+    first_name = models.CharField(max_length=50)
+    last_name = models.CharField(max_length=50, null=True, blank=True)
+    email_error = models.TextField(default="", null=True, blank=True)
+    custom_fields = models.JSONField(null=True, blank=True, default=None)
+    status = models.CharField(max_length=100, choices=EMAIL_STATUS_CHOICES, default=EMAIL_STATUS_CHOICES[0][0])
+
+    class Meta:
+        db_table = "email_list"
+        verbose_name_plural = "Email List"
+
+    @property
+    def full_name(self):
+        return "{} {}".format(self.first_name, self.last_name)
+
+    def __str__(self):
+        return "{}".format(self.email)

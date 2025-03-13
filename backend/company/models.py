@@ -20,6 +20,8 @@ class Company(BaseModel):
     email = models.EmailField()
     website = models.URLField(null=True, blank=True)
     gst_no = models.CharField(max_length=15)
+    state = models.CharField(max_length=100)
+    country = models.CharField(max_length=100)
 
     class Meta:
         db_table = "company"
