@@ -79,7 +79,7 @@ def email_background_thread(*args, **kwargs):
 def upload_leads(*args, **kwargs):
     try:
         bulk_leads_obj = BulkLeads.objects.get(id=args[0])
-        dataset_df = pd.read_csv(bulk_leads_obj.file)
+        dataset_df = pd.read_csv(bulk_leads_obj.file).fillna("")
         dataset_df.columns = dataset_df.columns.str.lower()
         if kwargs.get("upload_type") == "leads":
             for index, row in dataset_df.iterrows():
