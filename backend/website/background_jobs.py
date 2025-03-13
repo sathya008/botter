@@ -85,7 +85,7 @@ def upload_leads(*args, **kwargs):
             for index, row in dataset_df.iterrows():
                 Leads.objects.create(
                     email=row.get("email"), first_name=row.get("first_name"), last_name=row.get("last_name"),
-                    phone=row.get("phone"), note=row.get("note"), source=row.get("source")
+                    phone=row.get("phone"), note=row.get("note", ""), source=row.get("source", "")
                 )
         else:
             for index, row in dataset_df.iterrows():

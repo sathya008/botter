@@ -25,7 +25,7 @@
                 <a href="{% url 'export_lead' %}" class="btn btn-outline-primary">
                     <span class="tf-icons bx bx-download bx-18px me-2"></span>Export Lead
                 </a>
-                <a href="{% url 'upload_lead' %}" class="btn btn-outline-primary">
+                <a href="{% url 'upload_lead' %}?upload_type=lead" class="btn btn-outline-primary">
                     <span class="tf-icons bx bx-upload bx-18px me-2"></span>Upload Lead
                 </a>
                 <a href="{% url 'leads_new' %}" class="btn btn-outline-primary">
@@ -102,7 +102,7 @@
                                             </a>
                                             <a class="dropdown-item" href="{% url 'lead_delete' pk=datum.id %}">
                                                 <i class="bx bx-trash-alt me-1"></i>
-                                                Detail
+                                                Delete
                                             </a>
                                         </div>
                                     </div>
