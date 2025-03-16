@@ -20,7 +20,7 @@
 {% block content %}
     <div class="card">
         <div class="d-flex card-header align-items-center justify-content-between flex-column flex-md-row">
-            <div class="fs-4 fw-bolder">{{ detail.name}} - Campaign</div>
+            <div class="fs-4 fw-bolder">{{ detail.name }} - Campaign</div>
             <div>
                 {{ detail.created_at }}
             </div>
@@ -35,13 +35,22 @@
                 </tr>
                 </thead>
                 <tbody class="table-border-bottom-0">
-                    {% for datum in data %}
-                        <tr>
-                            <td><span>{{ datum.email_list.full_name }}</span></td>
-                            <td><span class="badge bg-label-primary me-1">{{ datum.email_list.email }}</span></td>
-                            <td><span class="badge bg-label-primary me-1">{{ datum.status }}</span></td>
-                        </tr>
-                    {% endfor %}
+                {% for datum in data %}
+                    <tr>
+                        <td>
+                            <span>
+                                {% if datum.first_name %}
+                                    {{ datum.full_name }}
+                                {% else %}
+                                    {{ datum.email_list.full_name }}
+                                {% endif %}
+                            </span>
+                        </td>
+                        <td><span class="badge bg-label-primary me-1">{% if datum.email %}{{ datum.email }} {% else %}
+                            {{ datum.email_list.email }} {% endif %}</span></td>
+                        <td><span class="badge bg-label-primary me-1">{{ datum.status }}</span></td>
+                    </tr>
+                {% endfor %}
                 </tbody>
             </table>
             {% include "layout/partials/pagination.html" %}

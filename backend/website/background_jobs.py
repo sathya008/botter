@@ -8,10 +8,13 @@ import pandas as pd
 
 from django.template import Context, Template
 from .models import (
-    EmailTemplates, EmailCampaignMailList, Leads, EmailCampaign, BulkLeads, EmailList, UnSubscribeEmailList
+    EmailCampaignMailList, Leads, EmailCampaign, BulkLeads, EmailList, UnSubscribeEmailList, EmailCampaignFiles
 )
 from django.core.mail import EmailMessage
 from django.template.loader import render_to_string
+from .email_utils import get_mail_connection
+from django.core.mail import send_mass_mail
+
 
 logger = logging.getLogger(__name__)
 
@@ -30,6 +33,28 @@ def send_campaign_email(*args, **kwargs):
         email_campaign_obj = EmailCampaign.objects.get(id=args[0])
         lead_ids = kwargs.get("lead_ids")
         email_template_obj = email_campaign_obj.email_template
+
+        if kwargs.get("email_campaign_file"):
+            email_campaign_files = EmailCampaignFiles.objects.get(id=kwargs.get("email_campaign_file"))
+            dataset_df = pd.read_csv(email_campaign_files.file, dtype=str).fillna("")
+            dataset_df.columns = dataset_df.columns.str.lower()
+            for index, row in dataset_df.iterrows():
+                try:
+                    lead_campaign = {
+                        "email_list_id": None,
+                        "email_campaign": email_campaign_obj,
+                        "status": "Draft",
+                        "email": row.get("email"),
+                        "first_name": row.get("first_name"),
+                        "last_name": row.get("last_name"),
+                    }
+
+                    format_campaign_email(email_template_obj, lead_campaign, un_subscribe_emails)
+
+                    EmailCampaignMailList.objects.create(**lead_campaign)
+                except Exception as e:
+                    logger.error("ERROR while creating file campaign {}".format(str(e)))
+
         for lead_id in lead_ids:
             try:
                 if kwargs.get("email_type") == "leads":
@@ -45,31 +70,12 @@ def send_campaign_email(*args, **kwargs):
                     "email_list_id": email_list.id,
                     "email_campaign": email_campaign_obj,
                     "status": "Draft",
+                    "email": email_list.email,
+                    "first_name": email_list.first_name,
+                    "last_name": email_list.last_name,
                 }
 
-                if email_list.email not in un_subscribe_emails:
-                    try:
-                        email_unsubscribe_link = base64.b64encode(bytes(email_list.email, "utf-8")).decode('utf-8')
-                        full_name = "{} {}".format(email_list.first_name, email_list.last_name)
-                        msg_html = render_to_string(
-                            'dynamic_email.html', {
-                                "body": get_formatted_email(email_template_obj.body, full_name),
-                                "signature": email_template_obj.signature,
-                                "link": email_unsubscribe_link
-                            }
-                        )
-                        subject = email_template_obj.subject
-                        message = EmailMessage(subject, msg_html, "harry@thebot.agency", [email_list.email])
-                        message.content_subtype = 'html'
-                        message.send()
-
-                        lead_campaign["status"] = "Email Sent"
-
-                    except Exception as e:
-                        logger.error("ERROR while sending email {}".format(str(e)))
-                        lead_campaign["status"] = "Email Failed"
-                else:
-                    lead_campaign["status"] = "In UnSubscribed"
+                format_campaign_email(email_template_obj, lead_campaign, un_subscribe_emails)
 
                 EmailCampaignMailList.objects.create(**lead_campaign)
 
@@ -83,12 +89,33 @@ def send_campaign_email(*args, **kwargs):
         logger.error("ERROR send_campaign_email - {}".format(str(e)))
 
 
-def email_background_thread(*args, **kwargs):
-    # do some stuff
-    download_thread = threading.Thread(
-        target=send_campaign_email, name="end-email", args=args, kwargs=kwargs
-    )
-    download_thread.start()
+def format_campaign_email(email_template_obj, lead_campaign, un_subscribe_emails):
+    email = lead_campaign.get("email")
+    first_name = lead_campaign.get("first_name")
+    last_name = lead_campaign.get("last_name")
+    if email not in un_subscribe_emails:
+        try:
+            email_unsubscribe_link = base64.b64encode(bytes(email, "utf-8")).decode('utf-8')
+            full_name = "{} {}".format(first_name, last_name if last_name else "")
+            msg_html = render_to_string(
+                'dynamic_email.html', {
+                    "body": get_formatted_email(email_template_obj.body, full_name),
+                    "signature": email_template_obj.signature,
+                    "link": email_unsubscribe_link
+                }
+            )
+            subject = email_template_obj.subject.replace("{{ full_name }}", full_name)
+            message = EmailMessage(subject, msg_html, "harry@thebot.agency", [email])
+            message.content_subtype = 'html'
+            response = message.send()
+
+            lead_campaign["status"] = "Email Sent"
+
+        except Exception as e:
+            logger.error("ERROR while sending email {}".format(str(e)))
+            lead_campaign["status"] = "Email Failed"
+    else:
+        lead_campaign["status"] = "In UnSubscribed"
 
 
 def upload_leads(*args, **kwargs):
@@ -114,8 +141,23 @@ def upload_leads(*args, **kwargs):
         logger.error("ERROR upload_leads - {}".format(str(e)))
 
 
-def upload_leads_background_thread(*args, **kwargs):
-    upload_thread = threading.Thread(
-        target=upload_leads, name="upload-leads", args=args, kwargs=kwargs
-    )
-    upload_thread.start()
+def send_test_email(config, recipient):
+    try:
+        connection = get_mail_connection(config)
+        mass_mail_data = tuple([("Test Email", "Test Email Body", config.sender, [recipient])])
+        result = send_mass_mail(mass_mail_data, connection=connection)
+        error = {"success": "Test Email Sent Successfully"}
+        config.meta_data = error
+        config.save()
+        return result
+    except Exception as e:
+        error = {"error": str(e)}
+        config.meta_data = error
+        config.save()
+
+
+def test_email_connection(config):
+    connection = get_mail_connection(config)
+    # mass_mail_data = tuple([("Subject here", "Here is the message", config.sender, ["sanketvyapari@gmail.com"])])
+    # send_mass_mail(mass_mail_data, connection=connection)
+    return connection.open()

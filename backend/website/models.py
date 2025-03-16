@@ -109,6 +109,7 @@ class EmailCampaign(models.Model):
     updated_by = models.ForeignKey(
         "user.User", related_name="updated_by_%(class)ss", on_delete=models.SET_NULL, null=True, blank=True
     )
+    email_account = models.ForeignKey("website.EmailAccounts", on_delete=models.SET_NULL, null=True, blank=True)
 
     class Meta:
         db_table = "email_campaign"
@@ -116,7 +117,12 @@ class EmailCampaign(models.Model):
 
 
 class EmailCampaignMailList(models.Model):
-    email_list = models.ForeignKey("EmailList", on_delete=models.CASCADE, related_name="campaign_mail_list")
+    email = models.EmailField("Leads Email", null=True, blank=True)
+    first_name = models.CharField(max_length=50, null=True, blank=True)
+    last_name = models.CharField(max_length=50, null=True, blank=True)
+    email_list = models.ForeignKey(
+        "EmailList", on_delete=models.CASCADE, related_name="campaign_mail_list", null=True, blank=True
+    )
     email_campaign = models.ForeignKey(
         EmailCampaign, on_delete=models.CASCADE, related_name="email_campaign_fk", null=True, blank=True
     )
@@ -127,6 +133,10 @@ class EmailCampaignMailList(models.Model):
     class Meta:
         db_table = "email_campaign_list"
         verbose_name_plural = "Email Campaign Mail List"
+
+    @property
+    def full_name(self):
+        return "{} {}".format(self.first_name, self.last_name if self.last_name else "")
 
 
 class LoadLogs(models.Model):
@@ -165,6 +175,7 @@ class Emails(models.Model):
         null=True, blank=True
     )
     meta_data = models.JSONField(null=True, blank=True)
+    email_account = models.ForeignKey("website.EmailAccounts", on_delete=models.SET_NULL, null=True, blank=True)
 
     class Meta:
         db_table = "emails"
@@ -230,3 +241,39 @@ class UnSubscribeEmailList(models.Model):
 
     def __str__(self):
         return "{}".format(self.email)
+
+
+class EmailCampaignFiles(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    created_by = models.ForeignKey(
+        "user.User", related_name="campaign_file_created_by", on_delete=models.SET_NULL,
+        null=True, blank=True
+    )
+    file = models.FileField(upload_to=leads_upload_path)
+    campaign = models.ForeignKey(EmailCampaign, related_name="campaign_file", on_delete=models.CASCADE)
+
+
+class EmailAccounts(models.Model):
+    host = models.CharField(max_length=250)
+    port = models.IntegerField(default=443)
+    username = models.CharField(max_length=250)
+    sender = models.EmailField(null=True, blank=True)
+    password = models.CharField(max_length=250)
+    name = models.CharField(max_length=250)
+    client = models.ForeignKey("user.Clients", on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    created_by = models.ForeignKey(
+        "user.User", related_name="email_accounts_created_by", on_delete=models.SET_NULL,
+        null=True, blank=True
+    )
+    status = models.BooleanField(default=False)
+    meta_data = models.JSONField(null=True, blank=True)
+
+    def __str__(self):
+        return "{}".format(self.username)
+
+    class Meta:
+        db_table = "email_account"
+        verbose_name_plural = "Email Accounts"

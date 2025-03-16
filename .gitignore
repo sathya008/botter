@@ -44,5 +44,8 @@ next-env.d.ts
 /frontend/.next
 /backend/.idea
 /backend/venv
-
+/backend/terraform
+/backend/.terraform
+/backend/logs
+/nginx
 *.pyc

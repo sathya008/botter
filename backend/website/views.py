@@ -1,7 +1,9 @@
 import re
 import base64
+import csv
 
 from django.apps import apps
+from django.db.models import Q
 from django.shortcuts import render, redirect
 from django.core.mail import EmailMessage
 from django.template.loader import render_to_string
@@ -9,6 +11,7 @@ from django.views.generic import TemplateView
 from website import TemplateLayout
 from website.template_helpers.theme import TemplateHelper
 
+from django.http import HttpResponse
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.pagination import PageNumberPagination
 
@@ -16,20 +19,21 @@ from django.http import JsonResponse
 
 from .serializers import (
     LeadsSerializers, BlogSerializers, BlogDetailSerializers, LoadLogsSerializers, EmailSerializers,
-    BlogsSerializers, BulkLeadsSerializers
+    BlogsSerializers, BulkLeadsSerializers, EmailAccountsSerializers
 )
 from utils.base_view import CustomListView, CustomUpdateView, CustomCreateView, CustomDeleteView
 from .models import (
     Blogs, EmailCampaign, EmailTemplates, Leads, EmailCampaignMailList, LoadLogs, Emails, EmailAttachments, BulkLeads,
-    EmailList, UnSubscribeEmailList
+    EmailList, UnSubscribeEmailList, EmailCampaignFiles, EmailAccounts
 )
-from .background_jobs import email_background_thread, upload_leads_background_thread
 from django.contrib.auth.decorators import login_required
 from permission.is_authenticated import IsLoggedInMixin
 from .constants import LEAD_STATUS_CHOICES, EMAIL_STATUS_CHOICES, INTERESTED_IN_CHOICES
 from .email_utils import send_email
 from utils.paginated_data import get_paginated_data
 from utils.search import get_search_query
+from .tasks import process_email_campaign, process_upload_leads
+from .background_jobs import test_email_connection, send_test_email
 
 
 @api_view(['POST'])
@@ -189,18 +193,20 @@ def new_campaign(request):
         email_campaign = EmailCampaign.objects.create(
             name=request.POST.get("name"),
             email_template_id=request.POST.get("email_template"),
-            created_by=request.user
+            created_by=request.user,
+            email_account_id=request.POST.get("email_account")
         )
         return redirect("email_campaign_details", pk=email_campaign.id)
 
     context["templates"] = EmailTemplates.objects.all()
+    context["email_accounts"] = EmailAccounts.objects.filter(client__in=request.user.clients)
 
     return render(request, 'new-campaign.html', context)
 
 
 @login_required
 def email_campaign_detail(request, pk):
-    context = {}
+    context = {"send_by_file": request.GET.get("send_by_file", False)}
     template_layout = TemplateLayout()
     context = template_layout.init(context)
     context["menu"] = "email_campaign"
@@ -226,19 +232,34 @@ def email_campaign_detail(request, pk):
                 context["email_type"] = "leads"
 
     if request.method == "POST":
-        lead_ids = []
-        for lead_id in request.POST.getlist("selected_lead"):
-            if request.POST.get("select_lead_id_{}".format(lead_id)):
-                lead_ids.append(lead_id)
-        if lead_ids:
+        if request.POST.get("send_by_file") == "true":
+            lead_ids = []
+            email_campaign_file = EmailCampaignFiles.objects.create(
+                file=request.FILES.get("file"), campaign=email_campaign_obj, created_by=request.user
+            )
+
             email_campaign_obj.status = "Email Sending"
             email_campaign_obj.save()
-            email_background_thread(
-                email_campaign_obj.id, lead_ids=lead_ids, email_type=request.POST.get("email_type")
+
+            process_email_campaign.delay(
+                email_campaign_obj.id, lead_ids=lead_ids, email_type=request.POST.get("email_type"),
+                email_campaign_file=email_campaign_file.id
             )
+
         else:
-            email_campaign_obj.status = "No Lead Selected"
-            email_campaign_obj.save()
+            lead_ids = []
+            for lead_id in request.POST.getlist("selected_lead"):
+                if request.POST.get("select_lead_id_{}".format(lead_id)):
+                    lead_ids.append(lead_id)
+            if lead_ids:
+                email_campaign_obj.status = "Email Sending"
+                email_campaign_obj.save()
+                process_email_campaign.delay(
+                    email_campaign_obj.id, lead_ids=lead_ids, email_type=request.POST.get("email_type")
+                )
+            else:
+                email_campaign_obj.status = "No Lead Selected"
+                email_campaign_obj.save()
 
     context["data"] = email_campaign_obj
     return render(request, 'campaign-detail.html', context)
@@ -253,7 +274,16 @@ def campaign_lead_details(request, pk):
 
     email_campaign_obj = EmailCampaign.objects.get(id=pk)
     context["detail"] = email_campaign_obj
-    queryset = EmailCampaignMailList.objects.filter(email_campaign=email_campaign_obj)
+    query = Q()
+    if request.GET.get("search", ""):
+        query = Q(
+            Q(email__icontains=request.GET.get("search", ""))
+            | Q(first_name__icontains=request.GET.get("search", ""))
+            | Q(last_name__icontains=request.GET.get("search", ""))
+        )
+    queryset = EmailCampaignMailList.objects.filter(
+        Q(email_campaign=email_campaign_obj), query
+    )
 
     get_paginated_data(context, queryset, request)
     return render(request, 'campaign-lead-details.html', context)
@@ -361,15 +391,6 @@ class LeadActivityListView(CustomListView):
     #     return render(request, self.template_name, context)
 
 
-class SendEmailView(IsLoggedInMixin, TemplateView):
-    template_name = "email/send_email.html"
-
-    def get_context_data(self, **kwargs):
-        context = TemplateLayout.init(self, super().get_context_data(**kwargs))
-        context["menu"] = "email"
-        return context
-
-
 class EmailListView(CustomListView):
     model = Emails
     menu = "email"
@@ -400,7 +421,7 @@ class SendEmailFormView(CustomCreateView):
         else:
             context["model"] = model
             context["model_id"] = 0
-
+        context["email_accounts"] = EmailAccounts.objects.filter(client__in=self.request.user.clients)
         return context
 
     def post(self, request, *args, **kwargs):
@@ -532,9 +553,6 @@ class BlogsDeleteView(CustomDeleteView):
         except Exception as e:
             return redirect('blog_list')
 
-import csv
-from django.http import HttpResponse
-
 
 @login_required
 def export_lead_csv(request):
@@ -567,7 +585,7 @@ class LeadBulkUploadView(CustomCreateView):
         context = self.get_context_data(**kwargs)
         if serializer.is_valid():
             instance = serializer.save()
-            upload_leads_background_thread(instance.id, upload_type=upload_type)
+            process_upload_leads.delay(instance.id, upload_type=upload_type)
             return redirect(upload_type)
         else:
             context["errors"] = serializer.errors
@@ -602,3 +620,139 @@ class EmailContactListView(CustomListView):
     menu = "email_campaign"
     template_name = "email_campaign/contacts.html"
     fields = "__all__"
+
+
+class EmailCampaignContactDeleteView(CustomDeleteView):
+    model = EmailList
+    menu = "email_campaign"
+    template_name = "email_campaign/contact_delete.html"
+    fields = "__all__"
+    object = None
+
+    def get(self, request, *args, **kwargs):
+        context = self.get_context_data(**kwargs)
+        if request.GET.get("id"):
+            instance = self.model.objects.get(id=request.GET.get("id"))
+            context["data"] = instance
+        return render(request, self.template_name, context)
+
+    def post(self, request, *args, **kwargs):
+        try:
+            if request.POST.get("id"):
+                instance = self.model.objects.get(id=request.POST.get("id"))
+                instance.delete()
+            else:
+                self.model.objects.all().delete()
+            return redirect('email_contact_list')
+        except Exception as e:
+            return redirect('email_contact_list')
+
+
+class EmailAccountsContactListView(CustomListView):
+    model = EmailAccounts
+    menu = "email_accounts"
+    template_name = "settings/email_accounts/list.html"
+    fields = "__all__"
+    parent_menu = "settings"
+
+
+class EmailAccountsCreateView(CustomCreateView):
+    model = EmailAccounts
+    menu = "email_accounts"
+    template_name = "settings/email_accounts/create.html"
+    fields = "__all__"
+    parent_menu = "settings"
+    object = None
+
+    def post(self, request, *args, **kwargs):
+        serializer = EmailAccountsSerializers(data=request.POST)
+        context = self.get_context_data(**kwargs)
+        if serializer.is_valid():
+            instance = serializer.save()
+            instance.save()
+            return redirect('email_account_details', pk=instance.id)
+        else:
+            context["errors"] = serializer.errors
+        return render(request, self.template_name, context)
+
+
+class EmailAccountsDetailsView(CustomUpdateView):
+    model = EmailAccounts
+    menu = "email_accounts"
+    template_name = "settings/email_accounts/detail.html"
+    fields = "__all__"
+    parent_menu = "settings"
+    object = None
+
+    def post(self, request, *args, **kwargs):
+        try:
+            instance = EmailAccounts.objects.get(id=kwargs.get("pk"))
+            serializer = EmailAccountsSerializers(data=request.POST, instance=instance)
+            context = self.get_context_data(**kwargs)
+            if serializer.is_valid():
+                instance = serializer.save()
+                return redirect('email_account_details', pk=instance.id)
+            else:
+                context["errors"] = serializer.errors
+            return redirect('email_account_details', pk=instance.id)
+        except Exception as e:
+            return redirect('email_contact_list')
+
+    def get(self, request, *args, **kwargs):
+        context = self.get_context_data(**kwargs)
+        instance = self.model.objects.get(id=kwargs.get("pk"))
+        context["data"] = instance
+
+        if request.GET.get("test_connection") == "true":
+            context["test_connection"] = True
+            try:
+                response = test_email_connection(config=instance)
+                context["is_success"] = response
+                instance.status = response
+                instance.save()
+                return redirect("email_account_details", pk=instance.id)
+            except Exception as e:
+                instance.status = False
+                instance.save()
+                return redirect("email_account_details", pk=instance.id)
+        return render(request, self.template_name, context)
+
+
+class DeleteView(CustomDeleteView):
+    menu = "email_accounts"
+    template_name = "delete.html"
+    fields = "__all__"
+    parent_menu = "settings"
+    object = None
+
+    def get(self, request, *args, **kwargs):
+        from django.apps import apps
+        model = apps.get_model(kwargs.get("app_name"), kwargs.get("model_name"))
+        context = self.get_context_data(**kwargs)
+        if request.GET.get("id"):
+            instance = model.objects.get(id=request.GET.get("id"))
+            context["data"] = instance
+        context["app_name"] = kwargs.get("app_name")
+        context["model_name"] = kwargs.get("model_name")
+        context["redirect"] = request.GET.get("redirect")
+        return render(request, self.template_name, context)
+
+    def post(self, request, *args, **kwargs):
+        try:
+            model = apps.get_model(kwargs.get("app_name"), kwargs.get("model_name"))
+            if request.POST.get("id"):
+                instance = model.objects.get(id=request.POST.get("id"))
+                instance.delete()
+            return redirect(request.POST.get("redirect"))
+        except Exception as e:
+            return redirect(request.POST.get("redirect"))
+
+
+@login_required
+def send_test_email_view(request):
+    if request.method == "POST":
+        recipient = request.POST.get("recipient")
+        email_account = request.POST.get("email_account")
+        email_account_obj = EmailAccounts.objects.get(id=email_account)
+        result = send_test_email(email_account_obj, recipient)
+        return redirect("email_account_details", pk=email_account)

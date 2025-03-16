@@ -3,7 +3,7 @@
 {% load static %}
 {% load i18n %}
 
-{% block title %}Email - Analytics{% endblock %}
+{% block title %}Email Campaign - New{% endblock %}
 
 {% block vendor_css %}
     {{ block.super }}
@@ -41,6 +41,15 @@
                             <option value="">Select Template</option>
                             {% for template in templates %}
                             	<option value="{{ template.id }}">{{ template.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6 py-3">
+                        <label for="emailAccounts" class="form-label">Select Email Account</label>
+                        <select name="email_account" id="emailAccounts" class="form-select" required>
+                            <option value="">Select Email Account</option>
+                            {% for email_account in email_accounts %}
+                            	<option value="{{ email_account.id }}">{{ email_account.name }}</option>
                             {% endfor %}
                         </select>
                     </div>

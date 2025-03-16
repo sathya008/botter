@@ -116,7 +116,7 @@ class User(PermissionsMixin, AbstractBaseUser):
 
     @property
     def clients(self):
-        return list(Clients.objects.filter(user=self).values_list("client_id"))
+        return Clients.objects.filter(user=self)
 
 
 class Clients(models.Model):

@@ -50,12 +50,21 @@
             </div>
         </div>
         <div class="card-body">
-            <form method="post" action="{% url 'send_email' model=model pk=model_id %}" enctype="multipart/form-data">
+            <form method="post" onsubmit="startLoad()" action="{% url 'send_email' model=model pk=model_id %}" enctype="multipart/form-data">
                 {% csrf_token %}
                 <input type="hidden" value="{{ request.user.id }}" name="created_by">
                 <input type="hidden" value="{{ model_id }}" name="model_id">
                 <input type="hidden" value="{{ model }}" name="model">
                 <div class='row'>
+                    <div class="col-md-12 py-3">
+                        <label for="emailAccounts" class="form-label">Select Email Account</label>
+                        <select name="email_account" id="emailAccounts" class="form-select" required>
+                            <option value="">Select Email Account</option>
+                            {% for email_account in email_accounts %}
+                            	<option value="{{ email_account.id }}">{{ email_account.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
                     <div class="col-md-12 py-2">
                         <label for="email" class="form-label">Email</label>
                         {% if email %}

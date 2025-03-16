@@ -5,16 +5,27 @@ from django.template import Context, Template
 from .models import Emails
 from django.core.mail import EmailMessage
 from django.template.loader import render_to_string
+from django.core.mail import get_connection, send_mass_mail, send_mail
 
 logger = logging.getLogger(__name__)
 
 
+def get_mail_connection(config):
+    connection = get_connection(
+        host=config.host, port=config.port, username=config.username,
+        password=config.password, use_tls=False, use_ssl=True
+    )
+    return connection
+
+
 def send_email(*args, **kwargs):
+    email_obj = Emails.objects.get(id=args[0])
     try:
-        email_obj = Emails.objects.get(id=args[0])
+        config = email_obj.email_account
+        connection = get_mail_connection(config)
         message = EmailMessage(
-            email_obj.subject, email_obj.body, "harry@thebot.agency", [email_obj.email],
-            cc=email_obj.cc.split(","), bcc=email_obj.bcc.split(",")
+            email_obj.subject, email_obj.body, config.sender, [email_obj.email],
+            cc=email_obj.cc.split(","), bcc=email_obj.bcc.split(","), connection=connection
         )
         for attach in email_obj.email_attachment.all():
             try:
@@ -29,4 +40,6 @@ def send_email(*args, **kwargs):
         email_obj.save()
 
     except Exception as e:
-        logger.error("ERROR send_campaign_email - {}".format(str(e)))
+        email_obj.status = "Email Failed"
+        email_obj.save()
+        logger.error("ERROR send_email - {}".format(str(e)))

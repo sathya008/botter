@@ -7,9 +7,11 @@ from django.conf.urls.static import static
 from website.views import (
     generate_lead, get_blog_list, get_blog_detail, dynamic_email_template, email_list,
     DashboardView, new_campaign, email_campaign_detail, campaign_lead_details, LeadListView, LeadDetailsView,
-    LeadCreateView, LeadActivityView, LeadActivityListView, SendEmailView, EmailListView, SendEmailFormView,
+    LeadCreateView, LeadActivityView, LeadActivityListView, EmailListView, SendEmailFormView,
     EmailDetailsView, BlogsListView, BlogsCreateView, BlogsDetailsView, BlogsDeleteView, export_lead_csv,
-    LeadBulkUploadView, LeadDeleteView, EmailContactListView, un_subscribe_view, email_un_subscribe_success
+    LeadBulkUploadView, LeadDeleteView, EmailContactListView, un_subscribe_view, email_un_subscribe_success,
+    EmailCampaignContactDeleteView, EmailAccountsContactListView, EmailAccountsDetailsView, EmailAccountsCreateView,
+    DeleteView, send_test_email_view
 )
 from user.views import register_new_client, register_user_to_client
 
@@ -44,6 +46,13 @@ urlpatterns = [
     path('blog-case-study/<int:pk>', BlogsDetailsView.as_view(), name='blog_detail'),
     path('blog-case-study/delete/<int:pk>', BlogsDeleteView.as_view(), name='blog_delete'),
     path('lead/upload-lead', LeadBulkUploadView.as_view(), name='upload_lead'),
+    path('camapign/contacts/delete', EmailCampaignContactDeleteView.as_view(), name='delete_email_campaign_contact'),
+    path('settings/email/accounts', EmailAccountsContactListView.as_view(), name='email_account_list'),
+    path('settings/email/accounts/<int:pk>', EmailAccountsDetailsView.as_view(), name='email_account_details'),
+    path('settings/email/accounts/create', EmailAccountsCreateView.as_view(), name='email_account_create'),
+    path('create/<str:app_name>/<str:model_name>', DeleteView.as_view(), name='delete'),
+    path('send_test_email_view', send_test_email_view, name='send_test_email'),
+    # path('email/smtp/connection', test_email_connection, name='test_smtp_connection'),
     path("", include("user.urls")),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
