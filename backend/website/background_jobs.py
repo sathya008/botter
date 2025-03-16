@@ -13,7 +13,7 @@ from .models import (
 from django.core.mail import EmailMessage
 from django.template.loader import render_to_string
 from .email_utils import get_mail_connection
-from django.core.mail import send_mass_mail
+from django.core.mail import send_mass_mail, send_mail
 
 
 logger = logging.getLogger(__name__)
@@ -33,6 +33,8 @@ def send_campaign_email(*args, **kwargs):
         email_campaign_obj = EmailCampaign.objects.get(id=args[0])
         lead_ids = kwargs.get("lead_ids")
         email_template_obj = email_campaign_obj.email_template
+        email_account_obj = email_campaign_obj.email_account
+        email_connection = get_mail_connection(email_account_obj)
 
         if kwargs.get("email_campaign_file"):
             email_campaign_files = EmailCampaignFiles.objects.get(id=kwargs.get("email_campaign_file"))
@@ -49,7 +51,10 @@ def send_campaign_email(*args, **kwargs):
                         "last_name": row.get("last_name"),
                     }
 
-                    format_campaign_email(email_template_obj, lead_campaign, un_subscribe_emails)
+                    format_campaign_email(
+                        email_template_obj, lead_campaign, un_subscribe_emails, email_account_obj.sender,
+                        email_connection
+                    )
 
                     EmailCampaignMailList.objects.create(**lead_campaign)
                 except Exception as e:
@@ -75,7 +80,9 @@ def send_campaign_email(*args, **kwargs):
                     "last_name": email_list.last_name,
                 }
 
-                format_campaign_email(email_template_obj, lead_campaign, un_subscribe_emails)
+                format_campaign_email(
+                    email_template_obj, lead_campaign, un_subscribe_emails, email_account_obj.sender, email_connection
+                )
 
                 EmailCampaignMailList.objects.create(**lead_campaign)
 
@@ -89,7 +96,7 @@ def send_campaign_email(*args, **kwargs):
         logger.error("ERROR send_campaign_email - {}".format(str(e)))
 
 
-def format_campaign_email(email_template_obj, lead_campaign, un_subscribe_emails):
+def format_campaign_email(email_template_obj, lead_campaign, un_subscribe_emails, sender, connection):
     email = lead_campaign.get("email")
     first_name = lead_campaign.get("first_name")
     last_name = lead_campaign.get("last_name")
@@ -105,9 +112,11 @@ def format_campaign_email(email_template_obj, lead_campaign, un_subscribe_emails
                 }
             )
             subject = email_template_obj.subject.replace("{{ full_name }}", full_name)
-            message = EmailMessage(subject, msg_html, "harry@thebot.agency", [email])
-            message.content_subtype = 'html'
-            response = message.send()
+
+            result = send_mail(
+                subject, "", sender, [email], connection=connection, html_message=msg_html
+            )
+            logger.info("Mail sent to {} - for campaign {}".format(email, lead_campaign.get("email_campaign")))
 
             lead_campaign["status"] = "Email Sent"
 
