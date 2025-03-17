@@ -265,6 +265,7 @@ class EmailAccounts(models.Model):
     host = models.CharField(max_length=250)
     port = models.IntegerField(default=443)
     username = models.CharField(max_length=250)
+    sender_name = models.CharField(null=True, blank=True)
     sender = models.EmailField(null=True, blank=True)
     password = models.CharField(max_length=250)
     name = models.CharField(max_length=250)

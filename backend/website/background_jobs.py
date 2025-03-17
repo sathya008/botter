@@ -35,7 +35,7 @@ def send_campaign_email(*args, **kwargs):
         email_template_obj = email_campaign_obj.email_template
         email_account_obj = email_campaign_obj.email_account
         email_connection = get_mail_connection(email_account_obj)
-
+        email_sender = "{} <{}>".format(email_account_obj.sender_name, email_account_obj.sender)
         if kwargs.get("email_campaign_file"):
             email_campaign_files = EmailCampaignFiles.objects.get(id=kwargs.get("email_campaign_file"))
             dataset_df = pd.read_csv(email_campaign_files.file, dtype=str).fillna("")
@@ -52,7 +52,7 @@ def send_campaign_email(*args, **kwargs):
                     }
 
                     format_campaign_email(
-                        email_template_obj, lead_campaign, un_subscribe_emails, email_account_obj.sender,
+                        email_template_obj, lead_campaign, un_subscribe_emails, email_sender,
                         email_connection
                     )
 
@@ -81,7 +81,7 @@ def send_campaign_email(*args, **kwargs):
                 }
 
                 format_campaign_email(
-                    email_template_obj, lead_campaign, un_subscribe_emails, email_account_obj.sender, email_connection
+                    email_template_obj, lead_campaign, un_subscribe_emails, email_sender, email_connection
                 )
 
                 EmailCampaignMailList.objects.create(**lead_campaign)
