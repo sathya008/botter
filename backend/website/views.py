@@ -146,7 +146,7 @@ def get_blog_detail(request, slug):
 @login_required
 def dynamic_email_template(request):
     from .models import EmailTemplates
-    email_obj = EmailTemplates.objects.all().first()
+    email_obj = EmailTemplates.objects.filter(id=36).first()
     body = email_obj.body
 
     from django.template import Context, Template
@@ -155,8 +155,8 @@ def dynamic_email_template(request):
     c = Context({'full_name': 'The Bot', "link": "link"})
     html = t.render(c)
 
-    return render(request, 'dynamic_email.html', {
-        "body": html, "signature": email_obj.signature, "link": "link"
+    return render(request, 'email_campaign/dynamic_empty_layout.html', {
+        "body": html, "signature": email_obj.signature, "link": "link", "logo": email_obj.logo.url
     })
 
 

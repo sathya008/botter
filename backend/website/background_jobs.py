@@ -105,10 +105,11 @@ def format_campaign_email(email_template_obj, lead_campaign, un_subscribe_emails
             email_unsubscribe_link = base64.b64encode(bytes(email, "utf-8")).decode('utf-8')
             full_name = "{} {}".format(first_name, last_name if last_name else "")
             msg_html = render_to_string(
-                'dynamic_email.html', {
+                'email_campaign/dynamic_empty_layout.html', {
                     "body": get_formatted_email(email_template_obj.body, full_name),
                     "signature": email_template_obj.signature,
-                    "link": email_unsubscribe_link
+                    "link": email_unsubscribe_link,
+                    "logo": email_template_obj.logo.url if email_template_obj.logo else None
                 }
             )
             subject = email_template_obj.subject.replace("{{ full_name }}", full_name)

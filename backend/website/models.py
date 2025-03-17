@@ -22,6 +22,12 @@ def leads_upload_path(instance, filename):
         instance._meta.db_table, instance.id, "{}.{}".format(uuid.uuid4().hex, ext)
     )
 
+def upload_email_template_logo(instance, filename):
+    ext = filename.split('.')[-1]
+    return '{}/{}/{}'.format(
+        instance._meta.db_table, instance.id, "{}.{}".format(uuid.uuid4().hex, ext)
+    )
+
 
 class Leads(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
@@ -88,6 +94,7 @@ class EmailTemplates(models.Model):
     updated_by = models.ForeignKey(
         "user.User", related_name="email_updated_by", on_delete=models.SET_NULL, null=True, blank=True
     )
+    logo = models.FileField(upload_to=upload_email_template_logo, null=True, blank=True)
 
     class Meta:
         db_table = "email_templates"
