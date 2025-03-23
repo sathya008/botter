@@ -5,13 +5,13 @@ from . import settings
 from django.conf.urls.static import static
 
 from website.views import (
-    generate_lead, get_blog_list, get_blog_detail, dynamic_email_template, email_list,
+    generate_lead, get_blog_list, get_blog_detail, dynamic_email_template, email_campaign_list,
     DashboardView, new_campaign, email_campaign_detail, campaign_lead_details, LeadListView, LeadDetailsView,
     LeadCreateView, LeadActivityView, LeadActivityListView, EmailListView, SendEmailFormView,
     EmailDetailsView, BlogsListView, BlogsCreateView, BlogsDetailsView, BlogsDeleteView, export_lead_csv,
     LeadBulkUploadView, LeadDeleteView, EmailContactListView, un_subscribe_view, email_un_subscribe_success,
     EmailCampaignContactDeleteView, EmailAccountsContactListView, EmailAccountsDetailsView, EmailAccountsCreateView,
-    DeleteView, send_test_email_view
+    DeleteView, send_test_email_view, export_campaign_mail_delivery_csv
 )
 from user.views import register_new_client, register_user_to_client
 
@@ -24,14 +24,15 @@ urlpatterns = [
     path('api/register-new-client/', register_new_client, name='register_new_client'),
     path('api/register-user-to-client/', register_user_to_client, name='register_user_to_client'),
     path('export/lead/', export_lead_csv, name='export_lead'),
+    path('export/campaign_mail_delivery/', export_campaign_mail_delivery_csv, name='export_campaign_mail_delivery'),
     path('api/blogs/', get_blog_list, name='get_blogs'),
     path('api/blogs/<slug:slug>', get_blog_detail, name='get_blog_detail'),
     path('dynamic_email_template', dynamic_email_template, name='dynamic_email_template'),
-    path('email-campaign', email_list, name='email_campaign'),
-    path('new-email-campaign', new_campaign, name='new_email_campaign'),
+    path('campaign/list', email_campaign_list, name='email_campaign'),
+    path('campaign/new', new_campaign, name='new_email_campaign'),
     path('camapign/contacts', EmailContactListView.as_view(), name='email_contact_list'),
-    path('email-campaign-details/<int:pk>', email_campaign_detail, name='email_campaign_details'),
-    path('email-campaign/details/<int:pk>', campaign_lead_details, name='campaign_lead_details'),
+    path('campaign/details/<int:pk>', email_campaign_detail, name='email_campaign_details'),
+    path('campaign/mail/list/<int:pk>', campaign_lead_details, name='campaign_lead_details'),
     path('leads/', LeadListView.as_view(), name='leads'),
     path('leads/new', LeadCreateView.as_view(), name='leads_new'),
     path('leads/<int:pk>', LeadDetailsView.as_view(), name='leads_details'),

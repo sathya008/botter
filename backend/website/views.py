@@ -170,12 +170,12 @@ class DashboardView(IsLoggedInMixin, TemplateView):
 
 
 @login_required
-def email_list(request):
+def email_campaign_list(request):
     context = {}
     template_layout = TemplateLayout()
     context = template_layout.init(context)
-    queryset = EmailCampaign.objects.filter(get_search_query(request, ["name"])).order_by("-id")
-
+    queryset = EmailCampaign.objects.filter(
+        get_search_query(request, ["name"]), client__in=request.session.get("client")).order_by("-id")
     context["menu"] = "email_campaign"
     get_paginated_data(context, queryset, request)
 
@@ -194,12 +194,13 @@ def new_campaign(request):
             name=request.POST.get("name"),
             email_template_id=request.POST.get("email_template"),
             created_by=request.user,
-            email_account_id=request.POST.get("email_account")
+            email_account_id=request.POST.get("email_account"),
+            client_id=request.session.get("client")[0]
         )
         return redirect("email_campaign_details", pk=email_campaign.id)
 
-    context["templates"] = EmailTemplates.objects.all()
-    context["email_accounts"] = EmailAccounts.objects.filter(client__in=request.user.clients)
+    context["templates"] = EmailTemplates.objects.filter(client__in=request.session.get("client"))
+    context["email_accounts"] = EmailAccounts.objects.filter(client__in=request.session.get("client"))
 
     return render(request, 'new-campaign.html', context)
 
@@ -215,7 +216,7 @@ def email_campaign_detail(request, pk):
     context["leads"] = []
 
     if request.method == "GET":
-        query = {}
+        query = {"client__in": request.session.get("client")}
         if request.GET.get("start_date"):
             query["created_at__date__gte"] = request.GET.get("start_date")
         if request.GET.get("end_date"):
@@ -235,7 +236,8 @@ def email_campaign_detail(request, pk):
         if request.POST.get("send_by_file") == "true":
             lead_ids = []
             email_campaign_file = EmailCampaignFiles.objects.create(
-                file=request.FILES.get("file"), campaign=email_campaign_obj, created_by=request.user
+                file=request.FILES.get("file"), campaign=email_campaign_obj, created_by=request.user,
+                client_id=request.session.get("client")[0]
             )
 
             email_campaign_obj.status = "Email Sending"
@@ -253,6 +255,7 @@ def email_campaign_detail(request, pk):
                     lead_ids.append(lead_id)
             if lead_ids:
                 email_campaign_obj.status = "Email Sending"
+                email_campaign_obj.client_id = request.session.get("client")[0]
                 email_campaign_obj.save()
                 process_email_campaign.delay(
                     email_campaign_obj.id, lead_ids=lead_ids, email_type=request.POST.get("email_type")
@@ -562,11 +565,28 @@ def export_lead_csv(request):
     writer = csv.writer(response)
     writer.writerow(["Email", "Phone", "Date", "Source", "First Name", "Last Name", "Status", "Note"])
 
-    leads_data = Leads.objects.all().values_list(
+    leads_data = Leads.objects.filter(client__in=request.session.get("client")).values_list(
         "email", "phone", "created_at", "source", "first_name", "last_name", "status", "note"
     )
     for user in leads_data:
         writer.writerow(user)
+
+    return response
+
+
+@login_required
+def export_campaign_mail_delivery_csv(request):
+    response = HttpResponse(content_type='text/csv')
+    response['Content-Disposition'] = 'attachment; filename="campaign-mail-delivery.csv"'
+
+    writer = csv.writer(response)
+    writer.writerow(["Email", "Date", "Status"])
+
+    mailing_list = EmailCampaignMailList.objects.filter(
+        email_campaign=request.GET.get("email_campaign"), client__in=request.session.get("client")
+    ).values_list("email", "created_at", "status")
+    for mailing in mailing_list:
+        writer.writerow(mailing)
 
     return response
 
@@ -620,6 +640,7 @@ class EmailContactListView(CustomListView):
     menu = "email_campaign"
     template_name = "email_campaign/contacts.html"
     fields = "__all__"
+    is_client_filter = True
 
 
 class EmailCampaignContactDeleteView(CustomDeleteView):

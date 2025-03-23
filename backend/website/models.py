@@ -40,6 +40,7 @@ class Leads(models.Model):
     source = models.TextField(default='', null=True, blank=True)
     location = models.TextField(default='', null=True, blank=True)
     email_error = models.TextField(default="", null=True, blank=True)
+    client = models.ForeignKey("user.Clients", null=True, blank=True, on_delete=models.CASCADE)
     interested_in = models.CharField(max_length=100, choices=INTERESTED_IN_CHOICES, default=INTERESTED_IN_CHOICES[0][0])
     status = models.CharField(max_length=100, choices=LEAD_STATUS_CHOICES, default=LEAD_STATUS_CHOICES[0][0])
 
@@ -65,6 +66,7 @@ class Blogs(models.Model):
     time_to_read = models.CharField(max_length=50, default="20 min")
     keywords = models.TextField(null=True, blank=True)
     tags = models.TextField(null=True, blank=True)
+    client = models.ForeignKey("user.Clients", null=True, blank=True, on_delete=models.CASCADE)
 
     class Meta:
         db_table = "blog"
@@ -95,6 +97,7 @@ class EmailTemplates(models.Model):
         "user.User", related_name="email_updated_by", on_delete=models.SET_NULL, null=True, blank=True
     )
     logo = models.FileField(upload_to=upload_email_template_logo, null=True, blank=True)
+    client = models.ForeignKey("user.Clients", null=True, blank=True, on_delete=models.CASCADE)
 
     class Meta:
         db_table = "email_templates"
@@ -117,6 +120,7 @@ class EmailCampaign(models.Model):
         "user.User", related_name="updated_by_%(class)ss", on_delete=models.SET_NULL, null=True, blank=True
     )
     email_account = models.ForeignKey("website.EmailAccounts", on_delete=models.SET_NULL, null=True, blank=True)
+    client = models.ForeignKey("user.Clients", null=True, blank=True, on_delete=models.CASCADE)
 
     class Meta:
         db_table = "email_campaign"
@@ -136,6 +140,7 @@ class EmailCampaignMailList(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     status = models.CharField(max_length=100, default="Draft")
     meta_data = models.JSONField(null=True, blank=True)
+    client = models.ForeignKey("user.Clients", null=True, blank=True, on_delete=models.CASCADE)
 
     class Meta:
         db_table = "email_campaign_list"
@@ -159,6 +164,7 @@ class LoadLogs(models.Model):
     updated_by = models.ForeignKey(
         "user.User", related_name="updated_by_%(class)ss", on_delete=models.SET_NULL, null=True, blank=True
     )
+    client = models.ForeignKey("user.Clients", null=True, blank=True, on_delete=models.CASCADE)
 
     class Meta:
         db_table = "lead_logs"
@@ -183,6 +189,7 @@ class Emails(models.Model):
     )
     meta_data = models.JSONField(null=True, blank=True)
     email_account = models.ForeignKey("website.EmailAccounts", on_delete=models.SET_NULL, null=True, blank=True)
+    client = models.ForeignKey("user.Clients", null=True, blank=True, on_delete=models.CASCADE)
 
     class Meta:
         db_table = "emails"
@@ -194,6 +201,7 @@ class EmailAttachments(models.Model):
     file = models.FileField(upload_to=email_attachment_upload_path)
     email = models.ForeignKey(Emails, related_name="email_attachment", on_delete=models.CASCADE)
     content_type = models.CharField(max_length=100, null=True, blank=True)
+    client = models.ForeignKey("user.Clients", null=True, blank=True, on_delete=models.CASCADE)
 
     class Meta:
         db_table = "email_attachment"
@@ -213,6 +221,7 @@ class BulkLeads(models.Model):
     company = models.ForeignKey(
         "company.Company", related_name="bulk_leads_company", on_delete=models.CASCADE, null=True, blank=True
     )
+    client = models.ForeignKey("user.Clients", null=True, blank=True, on_delete=models.CASCADE)
 
     class Meta:
         db_table = "bulk_leads"
@@ -228,6 +237,7 @@ class EmailList(models.Model):
     email_error = models.TextField(default="", null=True, blank=True)
     custom_fields = models.JSONField(null=True, blank=True, default=None)
     status = models.CharField(max_length=100, choices=EMAIL_STATUS_CHOICES, default=EMAIL_STATUS_CHOICES[0][0])
+    client = models.ForeignKey("user.Clients", null=True, blank=True, on_delete=models.CASCADE)
 
     class Meta:
         db_table = "email_list"
@@ -245,6 +255,7 @@ class UnSubscribeEmailList(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     email = models.EmailField("Leads Email", unique=True)
+    client = models.ForeignKey("user.Clients", null=True, blank=True, on_delete=models.CASCADE)
 
     def __str__(self):
         return "{}".format(self.email)
@@ -259,6 +270,7 @@ class EmailCampaignFiles(models.Model):
     )
     file = models.FileField(upload_to=leads_upload_path)
     campaign = models.ForeignKey(EmailCampaign, related_name="campaign_file", on_delete=models.CASCADE)
+    client = models.ForeignKey("user.Clients", null=True, blank=True, on_delete=models.CASCADE)
 
 
 class EmailAccounts(models.Model):

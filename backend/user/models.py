@@ -116,7 +116,10 @@ class User(PermissionsMixin, AbstractBaseUser):
 
     @property
     def clients(self):
-        return Clients.objects.filter(user=self)
+        if self.is_admin:
+            return Clients.objects.all()
+        else:
+            return Clients.objects.filter(user=self)
 
 
 class Clients(models.Model):

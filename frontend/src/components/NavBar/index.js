@@ -66,6 +66,13 @@ export const INDUSTRIES = [
   },
 ];
 
+export const PRODUCTS = [
+  {
+    name: "Emailer",
+    url: "emailer",
+  },
+];
+
 export const COMPANY = [
   {
     name: "About",
@@ -182,32 +189,42 @@ const NavBar = async () => {
                         </span>
                       </Link>
                     </li>
-                    // <li key={`industry-${industryIndex}`}>
-                    //   <a className="dropdown-item nav-dropdown-item" href="#">
-                    //     {industry.name}
-                    //   </a>
-
-                    //   <div className="row px-5">
-                    //     {industry.child.map(
-                    //       (industryBusiness, industryBusinessIdx) => {
-                    //         return (
-                    //           <div
-                    //             className="col-sm-12"
-                    //             key={`${industryIndex}-${industryBusinessIdx}-${industryBusiness.name}`}
-                    //           >
-                    //             <Link
-                    //               href={`/industries/${industryBusiness.name}`}
-                    //             >
-                    //               <span className="dropdown-item nav-dropdown-item">
-                    //                 {industryBusiness.name}
-                    //               </span>
-                    //             </Link>
-                    //           </div>
-                    //         );
-                    //       }
-                    //     )}
-                    //   </div>
-                    // </li>
+                  );
+                })}
+              </ul>
+            </li>
+            <li className={`nav-item dropdown dropdown-nav px-1`}>
+              <a
+                className="nav-link dropdown-toggle dropdown-nav-toggle"
+                href="#"
+                id="productsDropDown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Products
+              </a>
+              <ul
+                className="dropdown-menu dropdown-nav-menu nav-dropdown-menu w-auto"
+                aria-labelledby="productsDropDown"
+              >
+                {PRODUCTS.map((product, industryIndex) => {
+                  return (
+                    <li key={`products-${industryIndex}`}>
+                      <Link
+                        href={`/products/${
+                          product?.url ? product?.url : product.name
+                        }`}
+                      >
+                        <span
+                          className="dropdown-item nav-dropdown-item"
+                          data-bs-toggle="collapse"
+                          data-bs-target=".navbar-collapse.show"
+                        >
+                          {product?.name}
+                        </span>
+                      </Link>
+                    </li>
                   );
                 })}
               </ul>

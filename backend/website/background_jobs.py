@@ -49,6 +49,7 @@ def send_campaign_email(*args, **kwargs):
                         "email": row.get("email"),
                         "first_name": row.get("first_name"),
                         "last_name": row.get("last_name"),
+                        "client_id": email_campaign_obj.client_id
                     }
 
                     format_campaign_email(
@@ -66,7 +67,7 @@ def send_campaign_email(*args, **kwargs):
                     lead_obj = Leads.objects.get(id=lead_id)
                     email_list = EmailList.objects.create(
                         email=lead_obj.email, first_name=lead_obj.first_name, last_name=lead_obj.last_name,
-                        status="In Progress"
+                        status="In Progress", client_id=email_campaign_obj.client_id
                     )
                 else:
                     email_list = EmailList.objects.get(id=lead_id)
@@ -78,6 +79,7 @@ def send_campaign_email(*args, **kwargs):
                     "email": email_list.email,
                     "first_name": email_list.first_name,
                     "last_name": email_list.last_name,
+                    "client_id": email_campaign_obj.client_id
                 }
 
                 format_campaign_email(

@@ -6,7 +6,7 @@ from django.http import JsonResponse
 
 from website.template_helpers.theme import TemplateHelper
 from django.contrib.auth import authenticate, login, logout
-from django.shortcuts import redirect
+from django.shortcuts import redirect, reverse
 from user.models import User, Clients
 from django.contrib import messages
 
@@ -42,7 +42,8 @@ class AuthView(TemplateView):
             return redirect('auth-login')
         else:
             login(request, user)
-            return redirect('/')
+            request.session['client'] = list(user.clients.all().values_list("id", flat=True))
+            return redirect("/")
 
 
 def logout_view(request):

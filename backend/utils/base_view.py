@@ -19,6 +19,7 @@ class CustomListView(IsLoggedInMixin, ListView):
     search = []
     static_values = {}
     order_by = ("-created_at", )
+    is_client_filter = True
 
     def get_parent_menu(self):
         return self.parent_menu
@@ -28,6 +29,8 @@ class CustomListView(IsLoggedInMixin, ListView):
 
     def get_queryset(self):
         queryset = self.model.objects.all().order_by(*self.order_by)
+        if self.is_client_filter:
+            queryset = queryset.filter(client__in=self.request.session.get("client"))
         if self.pk_filter:
             for key, value in self.pk_filter.items():
                 queryset = queryset.filter(
