@@ -18,6 +18,16 @@ const howItWorksData = [
   },
 ];
 
+export async function generateMetadata({ params, searchParams }, parent) {
+  return {
+    title: "Bot Outreach | The Bot Agency",
+    description:
+      "BOT OUTREACH is India’s leading bulk email service, helping startups, D2C brands, and businesses send high-deliverability emails at scale. Get AI-powered email automation, affordable pricing, and inbox placement optimization.",
+    keywords:
+      "bulk email service India, mass emailing for startups, best email marketing tool India, email automation for D2C brands, high-volume email sender, affordable bulk email marketing, AI-powered email deliverability, best email platform for businesses, email outreach tool India, SMTP email service for marketing",
+  };
+}
+
 const Emailer = () => {
   return (
     <div className={`container common-bg`}>
