@@ -285,7 +285,7 @@ const Emailer = () => {
         description={"Have questions? Call us now at +91 9892969648"}
       />
       <div className="row py-5">
-        <div className="col-md-6">
+        <div className="col-md-6 py-1">
           <div class="card bg-b-blue text-white">
             <div class="card-header">
               <h5 className="card-title d-flex align-items-center">
@@ -306,7 +306,7 @@ const Emailer = () => {
             </div>
           </div>
         </div>
-        <div className="col-md-6">
+        <div className="col-md-6 py-1">
           <div class="card bg-b-blue text-white">
             <div class="card-header">
               <h5 className="card-title d-flex align-items-center">
