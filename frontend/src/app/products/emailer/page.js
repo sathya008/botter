@@ -7,14 +7,32 @@ const howItWorksData = [
   {
     name: "Sign Up for Free",
     content: "No credit card required!",
+    icon: (
+      <CustomImage
+        src={"/emailer/Sign-Up-for-Free.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Upload Your Email List",
     content: "Fully secure & compliant",
+    icon: (
+      <CustomImage
+        src={"/emailer/Upload-Your-Email-List.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
   {
     name: "Start Sending Emails",
     content: "Watch your campaigns perform!",
+    icon: (
+      <CustomImage
+        src={"/emailer/Start-Sending-Emails.png"}
+        wrapperClss="icon_size_png m-auto"
+      />
+    ),
   },
 ];
 
@@ -35,10 +53,10 @@ const Emailer = () => {
         className={`row d-flex align-items-center ${style.product_title_container}`}
       >
         <div className="col-md-6">
-          <div className="pink_text py-3">
+          <h1 className={`pink_text py-3 ${style.product_title}`}>
             BOT OUTREACH – The Ultimate Mass Emailing Solution for Startups &
             D2C Brands
-          </div>
+          </h1>
         </div>
         <div className="col-md-6">
           <div className={`${style.product_title_img} m-auto`}>

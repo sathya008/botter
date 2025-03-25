@@ -11,3 +11,13 @@
 .product_pricing {
   width: 33%;
 }
+
+.product_title {
+}
+
+@media only screen and (max-width: 768px) {
+  .product_title {
+    text-align: center;
+    font-weight: 600;
+  }
+}
