@@ -1,8 +1,6 @@
 "use client";
 import { useEffect } from "react";
 import styles from "./styles.module.css";
-import ContactUsForm from "../ContactUs/form";
-import ContactUsBtn from "../Btn/ContactUs";
 import OutLinedButton from "../custom/OutLinedButton";
 import { useRouter } from "next/navigation";
 
@@ -23,7 +21,7 @@ const OfferPopUp = () => {
           href=""
           class="button "
           data-bs-toggle="modal"
-          data-bs-target="#staticBackdrop"
+          data-bs-target="#offersPopup"
         >
           <div class="buttonDiv bg-b-blue">Get Offers</div>
         </a>
@@ -33,7 +31,7 @@ const OfferPopUp = () => {
 
       <div
         className={`modal fade zoom `}
-        id="staticBackdrop"
+        id="offersPopup"
         data-bs-backdrop="static"
         data-bs-keyboard="false"
         tabIndex="-1"

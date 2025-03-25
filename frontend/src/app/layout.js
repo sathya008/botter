@@ -102,7 +102,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <ContactUs />
           <PhonePopUp />
           <Footer />
-          <OfferPopUp />
         </div>
         <LaunchingModal />
         <Script src="https://code.jquery.com/jquery-2.1.3.min.js"></Script>
