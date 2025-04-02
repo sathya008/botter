@@ -32,6 +32,7 @@
                     <div class="col-md-8">
                         <form method="post">
                             {% csrf_token %}
+                            <input type="hidden" value="{{ uuid }}">
                             <div>
                                 <label for="emailId" class="form-label">Email</label>
                                 <input type="email" class="form-control" id="emailId"

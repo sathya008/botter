@@ -3,7 +3,7 @@
 {% load static %}
 {% load i18n %}
 
-{% block title %}Login{% endblock %}
+{% block title %}Login - The Bot{% endblock %}
 
 {% block page_css %}
   {{ block.super }}
@@ -12,20 +12,6 @@
 {% endblock page_css %}
 
 {% block page_js %}
-    <script>
-    function submitUserForm() {
-    var response = grecaptcha.getResponse();
-    if(response.length == 0) {
-        document.getElementById('g-recaptcha-error').innerHTML = '<span style="color:red;">This field is required.</span>';
-        return false;
-    }
-    return true;
-}
-
-function verifyCaptcha() {
-    document.getElementById('g-recaptcha-error').innerHTML = '';
-}
-    </script>
 {% endblock page_js %}
 
 
@@ -34,22 +20,13 @@ function verifyCaptcha() {
 
     <div class="authentication-wrapper authentication-basic pb-10">
       <div class='container'>
-      <div class="app-brand demo pt-5">
-              <a href="#" class="app-brand-link">
-                <span class="app-brand-logo demo" style='height: 10vh'>
-                  {% include 'partials/logo.html' %}
-                </span>
-                <span
-                  class="app-brand-text demo menu-text"
-                  style='font-size: 2rem'>{% get_theme_variables 'template_name' %}
-                </span>
-              </a>
-            </div>
+
         <div class='row w-100' style='height: 80vh'>
 
           <div class='col-md-6 col-12 d-flex align-items-center'>
 
               <div class='text-black login-title'>
+                  <span class='fw-bold'>{% get_theme_variables 'template_name' %}</span><br>
                 <span class='fw-bold'>Streamlining customer</span> onboarding with verified identities for enterprises</div>
           </div>
           <div class='col-md-6 col-12 d-flex justify-content-center align-items-center'>

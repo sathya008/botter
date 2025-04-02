@@ -95,6 +95,10 @@ def send_campaign_email(*args, **kwargs):
         email_campaign_obj.save()
 
     except Exception as e:
+        import os, sys
+        exc_type, exc_obj, exc_tb = sys.exc_info()
+        fname = os.path.split(exc_tb.tb_frame.f_code.co_filename)[1]
+        print(exc_type, fname, exc_tb.tb_lineno)
         logger.error("ERROR send_campaign_email - {}".format(str(e)))
 
 
@@ -111,7 +115,8 @@ def format_campaign_email(email_template_obj, lead_campaign, un_subscribe_emails
                     "body": get_formatted_email(email_template_obj.body, full_name),
                     "signature": email_template_obj.signature,
                     "link": email_unsubscribe_link,
-                    "logo": email_template_obj.logo.url if email_template_obj.logo else None
+                    "logo": email_template_obj.logo.url if email_template_obj.logo else None,
+                    "client": str(email_template_obj.client.client_id)
                 }
             )
             subject = email_template_obj.subject.replace("{{ full_name }}", full_name)
@@ -139,12 +144,14 @@ def upload_leads(*args, **kwargs):
             for index, row in dataset_df.iterrows():
                 Leads.objects.create(
                     email=row.get("email"), first_name=row.get("first_name"), last_name=row.get("last_name"),
-                    phone=row.get("phone"), note=row.get("note", ""), source=row.get("source", "")
+                    phone=row.get("phone"), note=row.get("note", ""), source=row.get("source", ""),
+                    client=bulk_leads_obj.client
                 )
         else:
             for index, row in dataset_df.iterrows():
                 EmailList.objects.create(
                     email=row.get("email"), first_name=row.get("first_name"), last_name=row.get("last_name"),
+                    client=bulk_leads_obj.client
                 )
         bulk_leads_obj.status = True
         bulk_leads_obj.save()

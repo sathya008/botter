@@ -19,7 +19,7 @@ from django.http import JsonResponse
 
 from .serializers import (
     LeadsSerializers, BlogSerializers, BlogDetailSerializers, LoadLogsSerializers, EmailSerializers,
-    BlogsSerializers, BulkLeadsSerializers, EmailAccountsSerializers
+    BlogsSerializers, BulkLeadsSerializers, EmailAccountsSerializers, EmailTemplatesSerializers
 )
 from utils.base_view import CustomListView, CustomUpdateView, CustomCreateView, CustomDeleteView
 from .models import (
@@ -81,7 +81,7 @@ def generate_lead(request):
 
 
 def email_template(request):
-    return render(request, 'email.html', {"name":"aljsldkjalskdjad", "domain":"adjlaskdjadks"})
+    return render(request, 'email.html', {"name": "aljsldkjalskdjad", "domain": "adjlaskdjadks"})
 
 
 def un_subscribe_view(request):
@@ -90,13 +90,20 @@ def un_subscribe_view(request):
         unsubscribe_email = request.GET.get("link")
         email = base64.b64decode(bytes(unsubscribe_email, "utf-8")).decode("utf-8")
         context["email"] = email
+        context["uuid"] = request.GET.get("uuid")
         return render(request, 'email/unsubscribe.html', context)
     else:
-        if not UnSubscribeEmailList.objects.filter(email=request.POST.get("email")).exists():
-            UnSubscribeEmailList.objects.create(email=request.POST.get("email"))
-            context["msg"] = "You have been successfully unsubscribe !"
+        from user.models import Clients
+        client = Clients.objects.get(client_id=request.POST.get("uuid"))
+        if client:
+            if not UnSubscribeEmailList.objects.filter(
+                    email=request.POST.get("email"), client__client_id=request.POST.get("uuid")).exists():
+                UnSubscribeEmailList.objects.create(email=request.POST.get("email"))
+                context["msg"] = "You have been successfully unsubscribe !"
+            else:
+                context["msg"] = "You are already in unsubscribe list !"
         else:
-            context["msg"] = "You are already in unsubscribe list !"
+            context["msg"] = "Invalid Request !"
         return render(
             request, 'email/unsubscribe-success.html', context
         )
@@ -121,7 +128,7 @@ def blank_layout():
     return context
 
 
-@api_view(['GET',])
+@api_view(['GET', ])
 @permission_classes([])
 def get_blog_list(request):
     paginator = PageNumberPagination()
@@ -132,7 +139,7 @@ def get_blog_list(request):
     return paginator.get_paginated_response(serializer.data)
 
 
-@api_view(['GET',])
+@api_view(['GET', ])
 @permission_classes([])
 def get_blog_detail(request, slug):
     try:
@@ -320,6 +327,7 @@ class LeadCreateView(CustomCreateView):
         context = self.get_context_data(**kwargs)
         if serializer.is_valid():
             instance = serializer.save()
+            instance.client_id = request.session.get("client")[0]
             instance.save()
             return redirect('leads_details', pk=instance.id)
         else:
@@ -432,6 +440,8 @@ class SendEmailFormView(CustomCreateView):
         context = self.get_context_data(**kwargs)
         if serializer.is_valid():
             instance = serializer.save()
+            instance.client_id = request.session.get("client")[0]
+            instance.save()
 
             for file in request.FILES.getlist("file"):
                 try:
@@ -466,7 +476,7 @@ class EmailDetailsView(CustomUpdateView):
 
 
 class BlogsListView(CustomListView):
-    order_by = ("-date", )
+    order_by = ("-date",)
     model = Blogs
     menu = "blog"
     template_name = "blogs/list.html"
@@ -486,6 +496,7 @@ class BlogsCreateView(CustomCreateView):
         context = self.get_context_data(**kwargs)
         if serializer.is_valid():
             instance = serializer.save()
+            instance.client_id = request.session.get("client")[0]
             instance.slug = re.sub(r'\W+', '-', instance.title).strip('-').lower()
             instance.image.save(request.FILES.get("image").name, request.FILES.get("image"))
             instance.save()
@@ -525,6 +536,7 @@ class BlogsDetailsView(CustomUpdateView):
                 instance.slug = re.sub(r'\W+', '-', instance.title).strip('-').lower()
                 if request.FILES.get("image"):
                     instance.image.save(request.FILES.get("image").name, request.FILES.get("image"))
+                instance.save()
                 return redirect('blog_detail', pk=instance.id)
             else:
                 context["errors"] = serializer.errors
@@ -605,6 +617,8 @@ class LeadBulkUploadView(CustomCreateView):
         context = self.get_context_data(**kwargs)
         if serializer.is_valid():
             instance = serializer.save()
+            instance.client_id = request.session.get("client")[0]
+            instance.save()
             process_upload_leads.delay(instance.id, upload_type=upload_type)
             return redirect(upload_type)
         else:
@@ -690,6 +704,7 @@ class EmailAccountsCreateView(CustomCreateView):
         context = self.get_context_data(**kwargs)
         if serializer.is_valid():
             instance = serializer.save()
+            instance.client_id = request.session.get("client")[0]
             instance.save()
             return redirect('email_account_details', pk=instance.id)
         else:
@@ -712,6 +727,8 @@ class EmailAccountsDetailsView(CustomUpdateView):
             context = self.get_context_data(**kwargs)
             if serializer.is_valid():
                 instance = serializer.save()
+                instance.client_id = request.session.get("client")[0]
+                instance.save()
                 return redirect('email_account_details', pk=instance.id)
             else:
                 context["errors"] = serializer.errors
@@ -777,3 +794,61 @@ def send_test_email_view(request):
         email_account_obj = EmailAccounts.objects.get(id=email_account)
         result = send_test_email(email_account_obj, recipient)
         return redirect("email_account_details", pk=email_account)
+
+
+class EmailTemplateListView(CustomListView):
+    model = EmailTemplates
+    menu = "email_template"
+    template_name = "email_template/list.html"
+    fields = "__all__"
+    parent_menu = "email_template"
+
+
+class EmailTemplateCreateView(CustomCreateView):
+    model = EmailTemplates
+    menu = "email_template"
+    template_name = "email_template/create.html"
+    fields = "__all__"
+    parent_menu = "email_template"
+    object = None
+
+    def post(self, request, *args, **kwargs):
+        serializer = EmailTemplatesSerializers(data=request.POST)
+        context = self.get_context_data(**kwargs)
+        if serializer.is_valid():
+            instance = serializer.save()
+            instance.client_id = request.session.get("client")[0]
+            instance.save()
+            return redirect('email_template_details', pk=instance.id)
+        else:
+            context["errors"] = serializer.errors
+        return render(request, self.template_name, context)
+
+
+class EmailTemplateDetailsView(CustomUpdateView):
+    model = EmailTemplates
+    menu = "email_template"
+    template_name = "email_template/detail.html"
+    fields = "__all__"
+    parent_menu = "email_template"
+    object = None
+
+    def post(self, request, *args, **kwargs):
+        try:
+            instance = EmailTemplates.objects.get(id=kwargs.get("pk"))
+            serializer = EmailTemplatesSerializers(data=request.POST, instance=instance)
+            context = self.get_context_data(**kwargs)
+            if serializer.is_valid():
+                instance = serializer.save()
+                return redirect('email_template_details', pk=instance.id)
+            else:
+                context["errors"] = serializer.errors
+            return redirect('email_template_details', pk=instance.id)
+        except Exception as e:
+            return redirect('email_template_list')
+
+    def get(self, request, *args, **kwargs):
+        context = self.get_context_data(**kwargs)
+        instance = self.model.objects.get(id=kwargs.get("pk"))
+        context["data"] = instance
+        return render(request, self.template_name, context)

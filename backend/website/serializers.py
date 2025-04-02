@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Leads, Blogs, LoadLogs, Emails, BulkLeads, EmailList, EmailAccounts
+from .models import Leads, Blogs, LoadLogs, Emails, BulkLeads, EmailList, EmailAccounts, EmailTemplates
 
 
 class LeadsSerializers(serializers.ModelSerializer):
@@ -53,4 +53,10 @@ class BlogsSerializers(serializers.ModelSerializer):
 class EmailAccountsSerializers(serializers.ModelSerializer):
     class Meta:
         model = EmailAccounts
+        fields = "__all__"
+
+
+class EmailTemplatesSerializers(serializers.ModelSerializer):
+    class Meta:
+        model = EmailTemplates
         fields = "__all__"

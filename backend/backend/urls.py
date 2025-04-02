@@ -11,9 +11,11 @@ from website.views import (
     EmailDetailsView, BlogsListView, BlogsCreateView, BlogsDetailsView, BlogsDeleteView, export_lead_csv,
     LeadBulkUploadView, LeadDeleteView, EmailContactListView, un_subscribe_view, email_un_subscribe_success,
     EmailCampaignContactDeleteView, EmailAccountsContactListView, EmailAccountsDetailsView, EmailAccountsCreateView,
-    DeleteView, send_test_email_view, export_campaign_mail_delivery_csv
+    DeleteView, send_test_email_view, export_campaign_mail_delivery_csv, EmailTemplateCreateView,
+    EmailTemplateDetailsView, EmailTemplateListView
 )
 from user.views import register_new_client, register_user_to_client
+
 
 
 urlpatterns = [
@@ -53,10 +55,13 @@ urlpatterns = [
     path('settings/email/accounts/create', EmailAccountsCreateView.as_view(), name='email_account_create'),
     path('create/<str:app_name>/<str:model_name>', DeleteView.as_view(), name='delete'),
     path('send_test_email_view', send_test_email_view, name='send_test_email'),
-    # path('email/smtp/connection', test_email_connection, name='test_smtp_connection'),
+    path('email/templates', EmailTemplateListView.as_view(), name='email_template_list'),
+    path('email/templates/create', EmailTemplateCreateView.as_view(), name='email_template_create'),
+    path('email/templates/<int:pk>', EmailTemplateDetailsView.as_view(), name='email_template_details'),
     path("", include("user.urls")),
+    path("", include("website.urls")),
+    path("", include("erp.urls")),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
-
 
 # urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 

@@ -2,7 +2,7 @@
     <!-- ! Hide app brand if navbar-full -->
     {% if not navbar_full %}
         <div class="app-brand demo">
-            <a href="" class="app-brand-link">
+            <a href="/" class="app-brand-link">
                 <span class="app-brand-text demo menu-text fw-bold ms-2">{% get_theme_variables 'template_name' %}</span>
             </a>
 
@@ -20,6 +20,12 @@
             <a href="{% url 'email_campaign' %}" class="menu-link">
                 <i class="menu-icon tf-icon bx bx-mail-send"></i>
                 <div class="text-truncate" data-i18n="Email Campaign">Email Campaign</div>
+            </a>
+        </li>
+        <li class="menu-item {% if menu == 'email_template' %} active {% endif %}">
+            <a href="{% url 'email_template_list' %}" class="menu-link">
+                <i class="menu-icon tf-icon bx bx-box"></i>
+                <div class="text-truncate" data-i18n="Email Campaign">Email Templates</div>
             </a>
         </li>
         <li class="menu-item {% if menu == 'leads' %} active {% endif %}">
@@ -40,18 +46,19 @@
                 <div class="text-truncate" data-i18n="Blog">Blog & Case Study</div>
             </a>
         </li>
+        {% include "accounts/menu.html" %}
         <li class="menu-item {% if parent_menu == 'settings' %} open {% endif %}" style="">
-          <a href="javascript:void(0);" class="menu-link menu-toggle">
-            <i class="menu-icon tf-icons bx bx-cog"></i>
-            <div class="text-truncate" data-i18n="Layouts">Settings</div>
-          </a>
-          <ul class="menu-sub">
-            <li class="menu-item {% if menu == 'email_accounts' %} active {% endif %}">
-              <a href="{% url 'email_account_list' %}" class="menu-link">
-                <div class="text-truncate" data-i18n="Without menu">Email Accounts</div>
-              </a>
-            </li>
-          </ul>
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons bx bx-cog"></i>
+                <div class="text-truncate" data-i18n="Layouts">Settings</div>
+            </a>
+            <ul class="menu-sub">
+                <li class="menu-item {% if menu == 'email_accounts' %} active {% endif %}">
+                    <a href="{% url 'email_account_list' %}" class="menu-link">
+                        <div class="text-truncate" data-i18n="Without menu">Email Accounts</div>
+                    </a>
+                </li>
+            </ul>
         </li>
         {% if request.user.is_admin %}
             <li class="menu-item">
