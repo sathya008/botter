@@ -9,23 +9,7 @@ admin.site.index_title = 'The Bot Config'
 admin.site.site_title = 'The Bot Administration'
 
 
-@admin.register(User)
-class BotUserAdmin(UserAdmin):
-    ordering = ('email', )
-    list_display = ('email', )
-    # readonly_fields = ("email", )
-    search_fields = ("email", "first_name", "last_name")
-    fieldsets = (
-        (None, {'fields': ('email', 'password')}),
-        ('Info', {'fields': ('first_name', 'last_name',)}),
-        ('Permissions', {'fields': ('is_active', 'is_admin', 'groups', 'user_permissions')}),
-    )
-    add_fieldsets = (
-        ('User Details', {'fields': ('email', 'password')}),
-        ('Permission', {'fields': ('is_active', 'is_admin')}),
-    )
-    list_filter = ("email",)
-
+admin.site.register(User)
 
 class ClientsAdmin(admin.ModelAdmin):
     list_display = ("client_id", "name")

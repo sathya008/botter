@@ -60,8 +60,8 @@ class User(PermissionsMixin, AbstractBaseUser):
         max_length=191,
         unique=True
     )
-    first_name = models.CharField(_('first name'), max_length=30, blank=True)
-    last_name = models.CharField(_('last name'), max_length=30, blank=True)
+    first_name = models.CharField(_('first name'), max_length=30, blank=True, null=True)
+    last_name = models.CharField(_('last name'), max_length=30, blank=True, null=True)
     is_active = models.BooleanField(
         _('active'),
         default=True,
@@ -72,7 +72,7 @@ class User(PermissionsMixin, AbstractBaseUser):
     )
     is_admin = models.BooleanField(default=False)
     is_staff = models.BooleanField(default=False)
-    notes = models.TextField(blank=True)
+    notes = models.TextField(blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     created_by = models.ForeignKey('User', null=True, blank=True, on_delete=models.SET_NULL)
     last_login = models.DateTimeField(null=True, blank=True)
