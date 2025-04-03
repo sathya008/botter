@@ -58,6 +58,9 @@
                                                 <i class="bx bx-trash-alt me-1"></i>
                                                 Delete
                                             </a>
+                                            <a href="{% url 'payment_collection' %}?customer={{ datum.encrypt }}" class="dropdown-item text-gray">
+                                                <i class="bx bx-money me-1"></i>Generate Payment Link
+                                            </a>
                                         </div>
                                     </div>
                                 </td>

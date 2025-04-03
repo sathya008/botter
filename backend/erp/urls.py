@@ -36,4 +36,7 @@ urlpatterns = [
     path('api/save-invoice/', save_invoice, name='save_invoice'),
     path('approve_invoice/<str:pk>', approve_invoice, name='approve_invoice'),
     path('accounts/invoice/print/<str:pk>', invoice_print_template, name='invoice_print_template'),
+    path('accounts/payment/collection', PaymentCollectionLinksView.as_view(), name='payment_collection'),
+    path('accounts/payment/links', PaymentCollectionLinksListView.as_view(), name='payment_collection_links'),
+    path('accounts/payment/links/<str:pk>', PaymentCollectionLinksDetailsView.as_view(), name='payment_collection_links_details'),
 ]

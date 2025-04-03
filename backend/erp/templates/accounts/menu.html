@@ -39,5 +39,10 @@
                 <div class="text-truncate" data-i18n="Invoice">Invoice</div>
             </a>
         </li>
+        <li class="menu-item {% if menu == 'payment_links' %} active {% endif %}">
+            <a href="{% url 'payment_collection_links' %}" class="menu-link">
+                <div class="text-truncate" data-i18n="Invoice">Payment Links</div>
+            </a>
+        </li>
     </ul>
 </li>

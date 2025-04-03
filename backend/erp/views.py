@@ -8,12 +8,12 @@ from django.http import JsonResponse
 from .serializers import (
     TaxTemplateSerializers, ItemsSerializers, TermsAndConditionsSerializers, CustomerSerializers, AddressSerializers,
     QuotationSerializers, CustomerShortSerializers, ItemDetailSerializers, CustomerDetailSerializers,
-    CompanyDetailSerializers, TaxTemplateItemsSerializers, InvoiceSerializers
+    CompanyDetailSerializers, TaxTemplateItemsSerializers, InvoiceSerializers, PaymentCollectionLinksSerializers
 )
 from utils.base_view import CustomListView, CustomUpdateView, CustomCreateView, blank_layout
 from .models import (
     TaxTemplate, Items, TermsAndConditions, Customer, Address, Quotation, QuotationItems, Invoice, InvoiceItems,
-    ActivityLogs
+    ActivityLogs, PaymentCollectionLinks
 )
 from company.models import Company, BankDetails
 
@@ -816,3 +816,114 @@ class InvoiceDetailsView(CustomUpdateView):
         context["PAYLOAD"] = json.dumps(PAYLOAD)
         context["activities"] = ActivityLogs.objects.filter(model="Invoice", model_id=instance.id)
         return render(request, self.template_name, context)
+
+
+class PaymentCollectionLinksView(CustomCreateView):
+    model = PaymentCollectionLinks
+    menu = "customer"
+    template_name = "accounts/payments/generate_payment_link.html"
+    fields = "__all__"
+    parent_menu = "accounts"
+    object = None
+
+    def get_context_data(self, **kwargs):
+        context = self.get_context(**kwargs)
+        context["companies"] = Company.objects.filter(client__in=self.request.session.get("client"))
+        return context
+
+    def post(self, request, *args, **kwargs):
+        serializer = PaymentCollectionLinksSerializers(data=request.POST)
+        context = self.get_context_data(**kwargs)
+        if serializer.is_valid():
+            instance = serializer.save()
+            instance.client_id = request.session.get("client")[0]
+            instance.customer_id = decrypt(request.GET.get("customer")) if request.GET.get("customer") else None
+            instance.invoice_id = decrypt(request.GET.get("invoice")) if request.GET.get("invoice") else None
+            instance.save()
+
+            import requests
+            from django.conf import settings
+
+            url = "https://api.razorpay.com/v1/payment_links"
+
+            payload = {
+                "amount": instance.amount,
+                "currency": instance.currency,
+                "accept_partial": True,
+                "first_min_partial_amount": 100,
+                "description": "Payment For {}".format(instance.company.name),
+                "customer": {
+                    "name": instance.customer.name,
+                    "email": instance.customer.email,
+                    "contact": instance.customer.phone
+                },
+                "notify": {
+                    "sms": True,
+                    "email": True
+                },
+                "reminder_enable": True,
+                "notes": {
+                    "policy_name": "Payment For {}".format(instance.company.name)
+                },
+                "callback_url": "http://portal.botdigitalsolutions.com/link-payment-success?link-uuid={}".format(
+                    instance.id
+                ),
+                "callback_method": "get"
+            }
+            res = requests.post(url, json=payload, auth=(settings.RAZOR_PAY_ID, settings.RAZOR_PAY_KEY))
+            response_data = res.json()
+            instance.payload = payload
+            instance.response = response_data
+            if res.status_code == 200:
+                context["success_url"] = res.json()["short_url"]
+                instance.status = "Generated"
+            else:
+                context["errors"] = ["Payment Link No Generated"]
+                instance.status = "Failed"
+            instance.save()
+        else:
+            context["errors"] = serializer.errors
+        return render(request, self.template_name, context)
+
+
+class PaymentCollectionLinksListView(CustomListView):
+    model = PaymentCollectionLinks
+    menu = "payment_links"
+    template_name = "accounts/payments/list.html"
+    fields = "__all__"
+    parent_menu = "accounts"
+
+
+class PaymentCollectionLinksDetailsView(CustomUpdateView):
+    model = PaymentCollectionLinks
+    menu = "payment_links"
+    template_name = "accounts/payments/detail.html"
+    fields = "__all__"
+    parent_menu = "accounts"
+    object = None
+
+    def get(self, request, *args, **kwargs):
+        context = self.get_context_data(**kwargs)
+        instance = self.model.objects.get(id=self.decrypt(kwargs.get("pk")))
+        context["data"] = instance
+        if instance.response and instance.response.get("id"):
+            if not instance.response.get("payments"):
+                import requests
+                from django.conf import settings
+                url = "https://api.razorpay.com/v1/payment_links/{}".format(instance.response.get("id"))
+                res = requests.get(url, auth=(settings.RAZOR_PAY_ID, settings.RAZOR_PAY_KEY))
+                if res.status_code == 200:
+                    response_data = res.json()
+                    if response_data.get("payments"):
+                        instance.response = response_data
+                        instance.status = "Paid"
+                        instance.save()
+                    else:
+                        context["status"] = "Payment Not Done"
+            else:
+                context["payments"] = instance.response.get("payments")
+        else:
+            context["status"] = "Something Went Wrong"
+        return render(request, self.template_name, context)
+
+

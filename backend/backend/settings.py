@@ -14,9 +14,15 @@ from pathlib import Path
 import os
 from .template import THEME_LAYOUT_DIR, THEME_VARIABLES
 
+import os
+from dotenv import load_dotenv
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+dotenv_path = os.path.join(BASE_DIR, ".env")
+load_dotenv(dotenv_path)
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
@@ -94,12 +100,12 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 
 DATABASES = {
     'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': "postgres",
-            'USER': "postgres.egycraushoegeublvtjf",
-            'PASSWORD': "Evanthebot@4321",
-            'HOST': "aws-0-ap-southeast-1.pooler.supabase.com",
-            'PORT': "5432",
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': "postgres",
+        'USER': "postgres.egycraushoegeublvtjf",
+        'PASSWORD': "Evanthebot@4321",
+        'HOST': "aws-0-ap-southeast-1.pooler.supabase.com",
+        'PORT': "5432",
     }
 }
 
@@ -213,14 +219,12 @@ STORAGES = {
 
 CKEDITOR_BASEPATH = "/static/ckeditor/ckeditor/"
 
-
 THEME_VARIABLES = THEME_VARIABLES
 
 DATA_UPLOAD_MAX_NUMBER_FIELDS = None
 
 CELERY_BROKER_URL = "redis://localhost:6379"
 CELERY_RESULT_BACKEND = "redis://localhost:6379"
-
 
 LOGGING = {
     'version': 1,
@@ -257,8 +261,6 @@ LOGGING = {
     }
 }
 
-
-
 # LOGGING = {
 #     'version': 1,
 #     'disable_existing_loggers': False,
@@ -293,3 +295,6 @@ LOGGING = {
 #         }
 #     }
 # }
+
+RAZOR_PAY_ID = os.getenv('RAZOR_PAY_ID')
+RAZOR_PAY_KEY = os.getenv('RAZOR_PAY_KEY')

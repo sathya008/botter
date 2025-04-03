@@ -205,3 +205,22 @@ class InvoiceItems(CompanyBaseModel):
     class Meta:
         db_table = "invoice_items"
         verbose_name_plural = "Invoice Items"
+
+
+class PaymentCollectionLinks(CompanyBaseModel):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    customer = models.ForeignKey(Customer, on_delete=models.SET_NULL, null=True, blank=True)
+    invoice = models.ForeignKey(Invoice, on_delete=models.SET_NULL, null=True, blank=True)
+    amount = models.FloatField(default=0)
+    status = models.CharField(
+        max_length=100, choices=(
+            ("Failed", "Failed"), ("Generated", "Generated"), ("Paid", "Paid"), ("Draft", "Draft")
+        )
+    )
+    currency = models.CharField(max_length=100, choices=(("INR", "INR"), ("DOLLAR", "DOLLAR")), default="INR")
+    payload = models.JSONField(null=True, blank=True)
+    response = models.JSONField(null=True, blank=True)
+
+    class Meta:
+        db_table = "payment_collection_links"
+        verbose_name_plural = "Payment Collection Links"

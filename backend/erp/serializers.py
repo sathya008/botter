@@ -93,3 +93,9 @@ class InvoiceSerializers(serializers.ModelSerializer):
     class Meta:
         model = Invoice
         fields = "__all__"
+
+
+class PaymentCollectionLinksSerializers(serializers.ModelSerializer):
+    class Meta:
+        model = PaymentCollectionLinks
+        fields = "__all__"

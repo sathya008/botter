@@ -87,6 +87,9 @@
             <div class="head-label text-center">
                 <h5 class="card-title mb-0">Edit Customer</h5>
             </div>
+            <a href="{% url 'payment_collection' %}?customer={{ data.encrypt }}" class="btn btn-outline-primary">
+                <span class="tf-icons bx bx-money bx-18px me-2"></span>Generate Payment Link
+            </a>
         </div>
         <div class="card-body">
             {% if errors %}
