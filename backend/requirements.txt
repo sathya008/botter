@@ -14,3 +14,4 @@ celery==5.4.0
 num2words==0.5.12
 dnspython==2.7.0
 python-dotenv
+requests==2.31.0
