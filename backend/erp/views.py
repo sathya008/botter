@@ -847,10 +847,10 @@ class PaymentCollectionLinksView(CustomCreateView):
             url = "https://api.razorpay.com/v1/payment_links"
 
             payload = {
-                "amount": instance.amount,
+                "amount": int(instance.amount) * 100,
                 "currency": instance.currency,
                 "accept_partial": True,
-                "first_min_partial_amount": 1,
+                "first_min_partial_amount": 100,
                 "description": "Payment For {}".format(instance.company.name),
                 "customer": {
                     "name": instance.customer.name,
