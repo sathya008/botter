@@ -850,7 +850,7 @@ class PaymentCollectionLinksView(CustomCreateView):
                 "amount": instance.amount,
                 "currency": instance.currency,
                 "accept_partial": True,
-                "first_min_partial_amount": 100,
+                "first_min_partial_amount": 1,
                 "description": "Payment For {}".format(instance.company.name),
                 "customer": {
                     "name": instance.customer.name,
