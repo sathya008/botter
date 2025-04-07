@@ -97,6 +97,17 @@ const CLIENT_TESTIMONIAL = [
   },
 ];
 
+export async function generateMetadata({ params, searchParams }, parent) {
+  const id = params.id;
+  // const product = await fetchPosts();
+  return {
+    title: "Build Website in 3 Days | The Bot Agency",
+    description:
+      "At The Bot Agency, we specialize in website development that not only look stunning but also drive traffic, generate leads, and enhance business growth",
+    keywords: "Website, 3 Days, Build",
+  };
+}
+
 const ThreeDaysWebsiteDelivery = () => {
   return (
     <>
