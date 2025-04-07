@@ -39,43 +39,55 @@ from .background_jobs import test_email_connection, send_test_email
 @api_view(['POST'])
 @permission_classes([])
 def generate_lead(request):
-    lead = Leads.objects.filter(email=request.data.get("email")).first()
-    if not lead:
-        serializer = LeadsSerializers(data=request.data)
-        if serializer.is_valid():
-            instance = serializer.save()
-            try:
-                msg_html = render_to_string(
-                    'email.html', {"name": "{} {}".format(
-                        request.data.get("first_name"), request.data.get("last_name")
-                    )}
-                )
-                subject = "Global Growth with Data-Driven Strategies 🚀"
-                message = EmailMessage(subject, msg_html, "harry@thebot.agency", [request.data.get("email")])
-                message.content_subtype = 'html'  # this is required because there is no plain text email version
-                message.send()
-
-            except Exception as e:
-                instance.email_error = str(e)
+    from user.models import Clients
+    client_obj = Clients.objects.filter(client_id=request.data.get("access_key")).first()
+    if client_obj:
+        lead = Leads.objects.filter(email=request.data.get("email")).first()
+        if not lead:
+            serializer = LeadsSerializers(data=request.data)
+            if serializer.is_valid():
+                instance = serializer.save()
+                instance.client = client_obj
                 instance.save()
 
-            return JsonResponse(
-                data={"msg": "Lead Successfully created", "data": {}, "success": True}, status=200
-            )
+                try:
+                    msg_html = render_to_string(
+                        'email.html', {"name": "{} {}".format(
+                            request.data.get("first_name"), request.data.get("last_name")
+                        )}
+                    )
+                    subject = "Global Growth with Data-Driven Strategies 🚀"
+                    message = EmailMessage(subject, msg_html, "harry@thebot.agency", [request.data.get("email")])
+                    message.content_subtype = 'html'  # this is required because there is no plain text email version
+                    message.send()
 
-        return JsonResponse(
-            data={
-                "msg": "Something went wrong", "data": serializer.errors, "success": False
-            }, status=400
-        )
+                except Exception as e:
+                    instance.email_error = str(e)
+                    instance.save()
+
+                return JsonResponse(
+                    data={"msg": "Lead Successfully created", "data": {}, "success": True}, status=200
+                )
+
+            return JsonResponse(
+                data={
+                    "msg": "Something went wrong", "data": serializer.errors, "success": False
+                }, status=400
+            )
+        else:
+            LoadLogs.objects.create(
+                message="Customer Creating Lead from website - {}".format(request.data.get("source")),
+                lead=lead
+            )
+            return JsonResponse(
+                data={
+                    "msg": "You are in our list, shortly will connect with you!", "data": [], "success": False
+                }, status=400
+            )
     else:
-        LoadLogs.objects.create(
-            message="Customer Creating Lead from website - {}".format(request.data.get("source")),
-            lead=lead
-        )
         return JsonResponse(
             data={
-                "msg": "You are in our list, shortly will connect with you!", "data": [], "success": False
+                "msg": "You are not authorized to connect with us", "data": [], "success": False
             }, status=400
         )
 

@@ -7,6 +7,7 @@ INTERESTED_IN_CHOICES = [
     ["Predictive Marketing Strategies", "Predictive Marketing Strategies"],
     ["Marketing Strategies", "Marketing Strategies"],
     ["B2B Manufacturing", "B2B Manufacturing"],
+    ["Website in 3 Days", "Website in 3 Days"],
     ["Other", "Other"]
 ]
 

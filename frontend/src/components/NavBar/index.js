@@ -37,6 +37,10 @@ export const SERVICES = [
     name: "Seo",
     url: "seo",
   },
+  {
+    name: "Website in 3 days",
+    url: "web-development/3-days-delivery",
+  },
 ];
 
 export const INDUSTRIES = [

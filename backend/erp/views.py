@@ -857,7 +857,7 @@ class PaymentCollectionLinksView(CustomCreateView):
                     "email": instance.customer.email,
                     "contact": instance.customer.phone
                 },
-                "notify": {
+                "notify":{
                     "sms": True,
                     "email": True
                 },

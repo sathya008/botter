@@ -3,6 +3,7 @@ import styles from "./styles.module.css";
 
 const CommonContainer = ({
   title = "No Contracts. No Hidden Fees. 100% Focused on Growth.",
+  description = "Let’s Grow Your Business!",
 }) => {
   return (
     <div className="container pb-5">
@@ -10,9 +11,7 @@ const CommonContainer = ({
         <div className="d-flex align-items-center justify-content-center">
           <div className="text-center text-white fs-1 fw-bolder">{title}</div>
         </div>
-        <div className="text-center text-white fs-3">
-          Let’s Grow Your Business!
-        </div>
+        <div className="text-center text-white fs-3">{description}</div>
         {/* <div className={styles.common_img_container}> */}
         <CustomImage
           src={"/bulb.png"}

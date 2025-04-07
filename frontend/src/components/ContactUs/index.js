@@ -39,11 +39,11 @@ const ContactUs = () => {
             <div className="fs-6 fw-normal">
               <div className="">
                 <i class="fa fa-phone pe-4" aria-hidden="true"></i>
-                <span>Sales Enquiry :- +91 80 62522719</span>
+                <span>Sales Enquiry :- +91 9892969658</span>
               </div>
               <div>
                 <i class="fa fa-phone pe-4 pt-2" aria-hidden="true"></i>
-                <span>Support :- +91 80 65100862</span>
+                <span>Support :- +91 9892969658</span>
               </div>
               <div className="py-2">
                 <i class="fa fa-envelope pe-4" aria-hidden="true"></i>
