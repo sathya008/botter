@@ -119,6 +119,9 @@
                         QTY
                     </th>
                     <th width="10%">
+                        Discount
+                    </th>
+                    <th width="10%">
                         Rate
                     </th>
                     <th width="10%">
@@ -127,7 +130,7 @@
                 </tr>
             </thead>
             <tbody>
-                {% for item in data.quotation_item_fk.all %}
+                {% for item in data.invoice_item_fk.all %}
                 	<tr>
                         <td>
                             {{ forloop.counter }}.
@@ -142,17 +145,20 @@
                         <td>
                             {{ item.qty }}
                         </td>
-                        <td class="text-end">
+                        <td>
+                            {{ item.discount_per }} %
+                        </td>
+                        <td>
                             {{ item.price_in_rs|floatformat:2 }}
                         </td>
                         <td class="text-end">
-                            {{ item.gross_amount|floatformat:2 }}
+                            {{ item.net_amount|floatformat:2 }}
                         </td>
                     </tr>
                 {% endfor %}
 
                 <tr>
-                    <td colspan="5" class="text-end fw-bolder">
+                    <td colspan="6" class="text-end fw-bolder">
                         Total
                     </td>
                     <td class="text-end">
@@ -161,7 +167,7 @@
                 </tr>
                 {% if data.customer.shipping_address.state == data.company.state and data.customer.currency == 'INR' %}
                     <tr>
-                        <td class="text-end fw-bolder" colspan="5" style="border-top-color: transparent; border-bottom-color: transparent">
+                        <td class="text-end fw-bolder" colspan="6" style="border-top-color: transparent; border-bottom-color: transparent">
                             SGST ({{ data.tax_data.sgst.per }}%)
                         </td>
                         <td class="text-end" colspan="1">
@@ -169,7 +175,7 @@
                         </td>
                     </tr>
                     <tr>
-                        <td class="text-end fw-bolder" colspan="5" style="border-top-color: transparent; border-bottom-color: transparent">
+                        <td class="text-end fw-bolder" colspan="6" style="border-top-color: transparent; border-bottom-color: transparent">
                             CGST ({{ data.tax_data.cgst.per }}%)
                         </td>
                         <td class="text-end" colspan="1">
@@ -179,7 +185,7 @@
                 {% endif %}
                 {% if data.customer.shipping_address.state != data.company.state and data.customer.currency == 'INR' %}
                     <tr>
-                        <td class="text-end fw-bolder" colspan="5" style="border-top-color: transparent; border-bottom-color: transparent">
+                        <td class="text-end fw-bolder" colspan="6" style="border-top-color: transparent; border-bottom-color: transparent">
                             IGST ({{ data.tax_data.igst.per }}%)
                         </td>
                         <td class="text-end" colspan="1">
@@ -188,7 +194,7 @@
                     </tr>
                 {% endif %}
                 <tr>
-                    <td class="text-end fw-bolder" colspan="5" style="border-top-color: transparent; border-bottom-color: transparent">
+                    <td class="text-end fw-bolder" colspan="6" style="border-top-color: transparent; border-bottom-color: transparent">
                         Grand Total
                     </td>
                     <td class="text-end" colspan="1">
@@ -196,17 +202,17 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="6">
+                    <td colspan="7">
                         Amount in words :- <span class="text-capitalize fw-bolder">{{ amount_in_words}} Only</span>
                         <span style="float: right"> Currency :- <b>{{ data.customer.currency }}</b></span>
                     </td>
                 </tr>
                 <tr class="fs-6">
-                    <th style="font-size: 12px;" rowspan="2" colspan="2">
+                    <th style="font-size: 12px;" rowspan="3" colspan="2">
                         <div class="py-1">
                             Bank Detail :
                         </div>
-                        <div class="fw-lighter">
+                        <div class="fw-lighter" style="font-size: 10px">
                             Bank Name : {{ data.bank_details.bank_name }} <br>
                             A/c Number : {{ data.bank_details.account_number }} <br>
                             Account Name : {{ data.bank_details.account_name }} <br>
@@ -219,16 +225,16 @@
                             {{ data.terms_and_condition.description|safe }}
                         </div>
                     </th>
-                    <td colspan="4">Certified that the particulars given above are true and correct</td>
+                    <td colspan="5">Certified that the particulars given above are true and correct</td>
                 </tr>
                 <tr>
-                    <td class="text-end" colspan="4">
+                    <td class="text-end" colspan="5">
                         <b>For M/s. {{ data.company.name }},</b><br><br><br><br><br>
                         <b>Authorized Signatory</b>
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="6" class="text-center">
+                    <td colspan="7" class="text-center">
                         This is computer generated signature is not required
                     </td>
                 </tr>
