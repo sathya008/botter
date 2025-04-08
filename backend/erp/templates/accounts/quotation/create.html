@@ -272,7 +272,7 @@
                     contentType: "application/json",
                     success: function (data) {
                         startLoad()
-                        if(data.status){
+                        if (data.status) {
                             window.location.href = data.link
                         }
                     }
@@ -334,26 +334,26 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <tr>
-                                <td>
-                                    <b>{{ data.billing_address.name }}</b><br>
-                                    <b>{{ data.billing_address.address }}</b><br>
-                                    <b>Tel</b> : {{ data.billing_address.phone }}<br>
-                                    <b>Email</b> : {{ data.billing_address.email }}<br>
-                                    <b>State</b> : {{ data.billing_address.state }}<br>
-                                    <b>Country</b> : {{ data.billing_address.country }}<br>
-                                    <b>GST No</b> : {{ data.billing_address.gst_no }}<br>
-                                </td>
-                                <td>
-                                    <b>{{ data.shipping_address.name }}</b><br>
-                                    <b>{{ data.shipping_address.address }}</b><br>
-                                    <b>Tel</b> : {{ data.shipping_address.phone }}<br>
-                                    <b>Email</b> : {{ data.shipping_address.email }}<br>
-                                    <b>State</b> : {{ data.shipping_address.state }}<br>
-                                    <b>Country</b> : {{ data.shipping_address.country }}<br>
-                                    <b>GST No</b> : {{ data.shipping_address.gst_no }}<br>
-                                </td>
-                            </tr>
+                                <tr>
+                                    <td>
+                                        <b> [[customer?.billing_address?.name]]</b><br>
+                                        <b>[[customer?.billing_address?.address]]</b><br>
+                                        <b>Tel</b> : [[customer?.billing_address?.phone]]<br>
+                                        <b>Email</b> : [[customer?.billing_address?.email]]<br>
+                                        <b>State</b> : [[customer?.billing_address?.state]]<br>
+                                        <b>Country</b> : [[customer?.billing_address?.country]]<br>
+                                        <b>GST No</b> : [[customer?.billing_address?.gst_no]]<br>
+                                    </td>
+                                    <td>
+                                        <b>[[customer?.shipping_address?.name]]</b><br>
+                                        <b>[[customer?.shipping_address?.address]]</b><br>
+                                        <b>Tel</b> : [[customer?.shipping_address?.phone]]<br>
+                                        <b>Email</b> : [[customer?.shipping_address?.email]]<br>
+                                        <b>State</b> : [[customer?.shipping_address?.state]]<br>
+                                        <b>Country</b> : [[customer?.shipping_address?.country]]<br>
+                                        <b>GST No</b> : [[customer?.shipping_address?.gst_no]]<br>
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -439,7 +439,7 @@
                                     Total
                                 </td>
                                 <td>
-                                    [[gross_amount]]
+                                    [[total_amount]]
                                 </td>
                             </tr>
                             <tr v-if="customer?.shipping_address?.state?.toLowerCase() === company?.state?.toLowerCase() && customer?.currency === 'INR'">
