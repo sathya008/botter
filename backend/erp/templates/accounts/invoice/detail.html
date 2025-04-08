@@ -66,6 +66,7 @@
                     this.calculateTax()
                 },
                 calculateTax: function () {
+                    this.total_amount = 0
                     this.net_amount = 0
                     this.discount_percentage = 0
                     this.discount_amount = 0
@@ -83,6 +84,7 @@
                             this.discount_amount += this.selectedItems[index]["discount_amount"]
                             this.tax_amount += this.selectedItems[index]["tax_amount"]
                             this.net_amount += this.selectedItems[index]["net_amount"]
+                            this.total_amount += (this.selectedItems[index]["gross_amount"] - this.selectedItems[index]["discount_amount"])
                             let tempTaxData = this.selectedItems[index]["tax_data"]
                             this.tax_data.cgst.per = tempTaxData.cgst.per
                             this.tax_data.cgst.tax_amount += tempTaxData.cgst.tax_amount
@@ -90,7 +92,7 @@
                             this.tax_data.sgst.tax_amount += tempTaxData.sgst.tax_amount
                             this.tax_data.igst.per = tempTaxData.igst.per
                             this.tax_data.igst.tax_amount += tempTaxData.igst.tax_amount
-                            this.net_amount += this.tax_amount
+                            this.net_amount += this.selectedItems[index]["tax_amount"]
                         }
                     } else {
 
@@ -446,7 +448,7 @@
                                     Total
                                 </td>
                                 <td>
-                                    [[gross_amount]]
+                                    [[total_amount]]
                                 </td>
                             </tr>
                             <tr v-if="customer?.shipping_address?.state?.toLowerCase() === company?.state?.toLowerCase() && customer?.currency === 'INR'">

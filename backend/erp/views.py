@@ -131,6 +131,7 @@ def save_quotation(request):
             quotation_obj.gross_amount = payload.get("gross_amount")
             quotation_obj.tax_amount = payload.get("tax_amount")
             quotation_obj.tax_data = payload.get("tax_data")
+            quotation_obj.total_amount = payload.get("total_amount")
             quotation_obj.updated_by = request.user
             quotation_obj.save()
 
@@ -149,6 +150,7 @@ def save_quotation(request):
                 gross_amount=payload.get("gross_amount"),
                 tax_amount=payload.get("tax_amount"),
                 tax_data=payload.get("tax_data"),
+                total_amount=payload.get("total_amount"),
                 company_id=company_id,
                 client_id=client_id,
                 created_by=request.user,
@@ -549,6 +551,7 @@ class QuotationDetailsView(CustomUpdateView):
             "discount_percentage": instance.discount_percentage,
             "discount_amount": instance.discount_amount,
             "gross_amount": instance.gross_amount,
+            "total_amount": instance.total_amount,
             "tax_amount": instance.tax_amount,
             "tax_data": instance.tax_data,
             "selectedItems": [],
@@ -655,6 +658,7 @@ def save_invoice(request):
             invoice_obj.tax_data = payload.get("tax_data")
             invoice_obj.po_no = payload.get("po_no")
             invoice_obj.po_date = payload.get("po_date")
+            invoice_obj.total_amount = payload.get("total_amount")
             invoice_obj.updated_by = request.user
             invoice_obj.save()
 
@@ -674,6 +678,7 @@ def save_invoice(request):
                 gross_amount=payload.get("gross_amount"),
                 tax_amount=payload.get("tax_amount"),
                 tax_data=payload.get("tax_data"),
+                total_amount=payload.get("total_amount"),
                 company_id=company_id,
                 client_id=client_id,
                 created_by=request.user,
@@ -779,6 +784,7 @@ class InvoiceDetailsView(CustomUpdateView):
             "gross_amount": instance.gross_amount,
             "tax_amount": instance.tax_amount,
             "tax_data": instance.tax_data,
+            "total_amount": instance.total_amount,
             "selectedItems": [],
             "company": CompanyDetailSerializers(instance.company).data,
             "date": instance.date.isoformat(),

@@ -132,6 +132,7 @@ class Quotation(CompanyBaseModel):
     discount_percentage = models.FloatField(default=0.0)
     discount_amount = models.FloatField(default=0.0)
     gross_amount = models.FloatField(default=0.0)
+    total_amount = models.FloatField(default=0.0)
     tax_amount = models.FloatField(default=0.0)
     tax_data = models.JSONField(default=None)
     approver = models.ForeignKey("user.User", null=True, blank=True, on_delete=models.SET_NULL)
@@ -176,6 +177,7 @@ class Invoice(CompanyBaseModel):
         "company.BankDetails", related_name="invoice_bank_details", on_delete=models.CASCADE
     )
     net_amount = models.FloatField(default=0.0)
+    total_amount = models.FloatField(default=0.0)
     discount_percentage = models.FloatField(default=0.0)
     discount_amount = models.FloatField(default=0.0)
     gross_amount = models.FloatField(default=0.0)

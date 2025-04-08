@@ -34,7 +34,7 @@
                 customer: {},
                 company: {},
                 total_amount: 0,
-                date: null
+                date: null,
             },
             methods: {
                 calculateAmount: function (index, item) {
@@ -82,7 +82,7 @@
                     this.calculateTax()
                 },
                 calculateTax: function () {
-                    console.log(this.selectedItems, "this.selectedItems")
+                    this.total_amount = 0
                     this.net_amount = 0
                     this.discount_percentage = 0
                     this.discount_amount = 0
@@ -99,6 +99,7 @@
                         for (let index = 0; index < this.selectedItems.length; index++) {
                             this.gross_amount += this.selectedItems[index]["gross_amount"]
                             this.discount_amount += this.selectedItems[index]["discount_amount"]
+                            this.total_amount += (this.selectedItems[index]["gross_amount"] - this.selectedItems[index]["discount_amount"])
                             this.tax_amount += this.selectedItems[index]["tax_amount"]
                             this.net_amount += this.selectedItems[index]["net_amount"]
                             let tempTaxData = this.selectedItems[index]["tax_data"]
