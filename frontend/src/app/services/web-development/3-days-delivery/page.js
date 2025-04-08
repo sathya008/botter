@@ -112,173 +112,181 @@ const ThreeDaysWebsiteDelivery = () => {
   return (
     <>
       <div
-        className={`${styles.website_dev_bg_wrapper} ${styles.website_dev_page_planet}`}
+        id="carouselExampleDark"
+        class="carousel carousel-dark slide"
+        data-bs-ride="carousel"
       >
-        <div style={{ background: "linear-gradient(360deg, #1d2a63, #0000);" }}>
-          <div className="container">
-            <div
-              id="carouselExampleInterval"
-              className="carousel slide"
-              data-bs-ride="carousel"
-            >
-              <div className="carousel-inner">
-                <div className="carousel-item active" data-bs-interval="100">
-                  <div className="row">
-                    <div className="col-md-6 text-white d-flex align-items-center p-4 fadeIn">
-                      <div>
-                        <h2 className="fs-bolder ">
-                          Get Your Website LIVE in Just 3 Days — For ₹10,000
-                          Only!
-                        </h2>
-                        <h6>
-                          Attention MSMEs, Professionals & Local Business Owners
-                          – Your Digital Presence Starts Here!
-                        </h6>
-                      </div>
-                    </div>
-                    <div className="col-md-6 bg-transparent p-4 fadeIn">
-                      <CustomImage
-                        src={`/3-days-website/6495319.jpg`}
-                        wrapperClss="d-block w-100"
-                        imgClass={`rounded ${styles.website_dev_banner_img}`}
-                        alt="Three Days Deliver Banner"
-                      />
-                    </div>
-                  </div>
-                  <div className="row justify-content-center d-flex py-4">
-                    <div className="col-md-8 text-center text-white fadeIn">
-                      <h4 className="fw-lighter m-auto">
-                        Great! Based on the diverse audience you’re targeting —
-                        from
-                        <b> MSMEs </b> to{" "}
-                        <b>lawyers and local business owners</b> — here’s a
-                        revised landing page copy tailored to appeal directly to
-                        them:
-                      </h4>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className={`${styles.why_now_section_bg} rounded`}>
-              <div className={`row  rounded mt-4 d-flex align-items-center`}>
+        <div class="carousel-inner">
+          <div class="carousel-item active" data-bs-interval="10000">
+            <CustomImage
+              src={`/3-days-website/animated-geometric-background.svg`}
+              wrapperClss="d-block w-100"
+              imgClass={`rounded ${styles.website_dev_banner_img}`}
+              alt="Three Days Deliver Banner"
+            />
+            <div class="carousel-caption">
+              <div className="d-flex align-items-center h-100 justify-content-center row">
                 <div
-                  className="col-md-8 text-center text-white fadeIn"
-                  style={{ padding: "4.56rem" }}
+                  className={`col-md-8 text-center border-1 border p-5 ${styles.webite_perefect_bg} rounded`}
                 >
-                  <div className="fw-bold fs-2">Why Now ?</div>
-                  <div>
-                    In today’s digital-first world, your website is your
-                    business card. Customers are searching for you online. If
-                    they don’t find you — they find someone else. Whether you’re
-                    a lawyer or a local manufacturer, your digital visibility is
-                    what makes you trustworthy.
-                  </div>
-                </div>
-                <div className="col-md-4 fadeIn">
-                  <CustomImage
-                    src={`/3-days-website/why-now.png`}
-                    wrapperClss="d-block w-100"
-                    imgClass={`rounded`}
-                    alt="The Bot Why Now"
-                  />
-                </div>
-                <hr></hr>
-                <div className="col-md-12 text-white text-center pb-5 fadeIn">
-                  <div className="fs-2 fw-bolder pb-2">Perfect For</div>
-                  <div className="d-flex justify-content-center align-items-center flex-wrap gap-2 fs-5">
-                    <div>Manufacturers & Exporters</div>{" "}
-                    <div className="vr"></div>
-                    <div>MSMEs & SMEs</div> <div className="vr"></div>
-                    <div>Lawyers, Auditors, Company Secretaries</div>{" "}
-                    <div className="vr"></div>
-                    <div>Cafes, Restaurants, Salons & Gyms</div>{" "}
-                    <div className="vr"></div>
-                    <div>Pet Shops & Boutiques</div> <div className="vr"></div>
-                    <div>Coaches, Consultants & Freelancers</div>
-                  </div>
-                </div>
-                <hr></hr>
-
-                <div className="col-md-4">
-                  <CustomImage
-                    src={`/3-days-website/why-choose-us.png`}
-                    wrapperClss="d-block w-100"
-                    imgClass={`rounded`}
-                    alt="The Bot Why Now"
-                  />
-                </div>
-                <div
-                  className="col-md-8 text-center text-white fs-3 fadeIn"
-                  style={{ padding: "4.56rem" }}
-                >
-                  <div className="fw-bold fs-2"> </div>
-                  <div>
-                    We understand small businesses. We’ve built over 100+
-                    websites for companies like yours — and we keep it simple,
-                    affordable, and powerful.
-                  </div>
-                </div>
-
-                <hr></hr>
-                <div className="col-md-12 text-white text-center pb-5 fadeIn">
-                  <div className="fs-2 fw-bolder pb-2">
-                    Our Process is Simple & Efficient
-                  </div>
-                  <div className="d-flex justify-content-center align-items-center flex-wrap gap-2 fs-5">
-                    <div>1. Make Payment (₹10,000)</div>{" "}
-                    <div className="vr"></div>
-                    <div>2. Share Content (We’ll guide you)</div>{" "}
-                    <div className="vr"></div>
-                    <div>3. Approve Framework</div> <div className="vr"></div>
-                    <div>4. Go Live in 3 Days</div>{" "}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="row">
-              <div className="col-md-6 bg-transparent p-4">
-                <CustomImage
-                  src={`/3-days-website/6495319.jpg`}
-                  wrapperClss="d-block w-100"
-                  imgClass={`rounded ${styles.website_dev_banner_img}`}
-                  alt="Three Days Deliver Banner"
-                />
-              </div>
-              <div className="col-md-6 text-white d-flex align-items-center p-4 fadeIn">
-                <div>
-                  <h2 className="fs-bolder">What’s Included </h2>
-                  <div>
-                    <ul className="fs-5">
-                      <li>
-                        Professionally Designed Website (Responsive & Fast)
-                      </li>
-                      <li>SEO-Optimised with Keywords</li>
-                      <li>Admin Panel – Update Your Blog & Content Easily</li>
-                      <li>WhatsApp Chat Button – Get Instant Leads</li>
-                      <li>Contact Form with Auto Email Response</li>
-                      <li>Linked to Social Media Pages</li>
-                      <li>Secure Hosting Guidance & Launch Support</li>
-                    </ul>
-                  </div>
+                  <h1
+                    className={`fs-1 tossing fw-bold ${styles.website_caption}`}
+                  >
+                    Get Your Website LIVE in Just 3 Days <br></br>For ₹10,000
+                    Only!
+                  </h1>
+                  <h1
+                    className={`${styles.right_to_left} fw-light fs-4 py-2 ${styles.website_caption}`}
+                  >
+                    Attention MSMEs, Professionals & Local Business Owners –
+                    Your Digital Presence Starts Here!
+                  </h1>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div className="container">
-        <div className="py-4">
-          <BookYourConsultation
-            name="Limited-Time Offer: ₹10,000 Only"
-            description={`No hidden charges. Just your brand — online, fast, and effective.`}
-          />
-        </div>
-        <div className="py-4">
-          <ClientTestimonial data={CLIENT_TESTIMONIAL} />
-        </div>
-        <div className="py-4">
-          <FaQ data={FAQ_DATA} />
+      <div className={`${styles.website_dev_bg_wrapper} py-4`}>
+        <div className="container">
+          <div className={`${styles.why_now_section_bg} rounded`}>
+            <div className={`row  rounded mt-4 d-flex align-items-center`}>
+              <div
+                className="col-md-8 text-center text-white fadeIn"
+                style={{ padding: "4.56rem" }}
+              >
+                <div className="fw-bold fs-2">Why Now ?</div>
+                <div className={`${styles.right_to_left} tossing`}>
+                  In today’s digital-first world, your website is your business
+                  card. Customers are searching for you online. If they don’t
+                  find you — they find someone else. Whether you’re a lawyer or
+                  a local manufacturer, your digital visibility is what makes
+                  you trustworthy.
+                </div>
+              </div>
+              <div className="col-md-4 fadeIn">
+                <CustomImage
+                  src={`/3-days-website/why-now.png`}
+                  wrapperClss="d-block w-100"
+                  imgClass={`rounded`}
+                  alt="The Bot Why Now"
+                />
+              </div>
+              <div className="col-md-12">
+                {" "}
+                <hr></hr>
+              </div>
+              <div className="col-md-12 text-white text-center pb-5 fadeIn tossing">
+                <div className="fs-2 fw-bolder pb-2">Perfect For</div>
+                <div className="d-flex justify-content-center align-items-center flex-wrap gap-2 fs-5">
+                  <div>Manufacturers & Exporters</div>{" "}
+                  <div className="vr"></div>
+                  <div>MSMEs & SMEs</div> <div className="vr"></div>
+                  <div>Lawyers, Auditors, Company Secretaries</div>{" "}
+                  <div className="vr"></div>
+                  <div>Cafes, Restaurants, Salons & Gyms</div>{" "}
+                  <div className="vr"></div>
+                  <div>Pet Shops & Boutiques</div> <div className="vr"></div>
+                  <div>Coaches, Consultants & Freelancers</div>
+                </div>
+              </div>
+              <div className="col-md-12">
+                {" "}
+                <hr></hr>
+              </div>
+              <div className="col-md-4">
+                <CustomImage
+                  src={`/3-days-website/why-choose-us.png`}
+                  wrapperClss="d-block w-100"
+                  imgClass={`rounded`}
+                  alt="The Bot Why Now"
+                />
+              </div>
+              <div
+                className="col-md-8 text-center text-white fs-3 fadeIn"
+                style={{ padding: "4.56rem" }}
+              >
+                <div className="fw-bold fs-2"> </div>
+                <div className="tossing">
+                  We understand small businesses. We’ve built over 100+ websites
+                  for companies like yours — and we keep it simple, affordable,
+                  and powerful.
+                </div>
+              </div>
+              <div className="col-md-12">
+                {" "}
+                <hr></hr>
+              </div>{" "}
+            </div>
+
+            <div
+              class={`row justify-content-center row-equal-height ${styles.row_equal_height} p-5`}
+            >
+              <div className="col-md-12 text-white text-center pb-1 fadeIn">
+                <div className="fs-2 fw-bolder pb-2">
+                  Our Process is Simple & Efficient
+                </div>
+              </div>
+              <div
+                class={`col-md-2 p_column text-center ${styles.p_column} p-3 d-flex align-items-center`}
+              >
+                <p>Make Payment (₹10,000)</p>
+              </div>
+              <div
+                class={`col-md-2 p_column text-center ${styles.p_column} p-3 d-flex align-items-center`}
+              >
+                <p>Share Content (We’ll guide you)</p>
+              </div>
+              <div
+                class={`col-md-2 p_column text-center ${styles.p_column} p-3 d-flex align-items-center`}
+              >
+                <p>Approve Framework</p>
+              </div>
+              <div
+                class={`col-md-2 p_column text-center ${styles.p_column} p-3 d-flex align-items-center`}
+              >
+                <p>Go Live in 3 Days</p>
+              </div>
+            </div>
+          </div>
+          <div className="row">
+            <div className="col-md-6 bg-transparent p-4">
+              <CustomImage
+                src={`/3-days-website/6495319.jpg`}
+                wrapperClss="d-block w-100"
+                imgClass={`rounded ${styles.website_dev_banner_img}`}
+                alt="Three Days Deliver Banner"
+              />
+            </div>
+            <div className="col-md-6 text-white d-flex align-items-center p-4 fadeIn">
+              <div>
+                <h2 className="fs-bolder">What’s Included </h2>
+                <div>
+                  <ul className="fs-5">
+                    <li>Professionally Designed Website (Responsive & Fast)</li>
+                    <li>SEO-Optimised with Keywords</li>
+                    <li>Admin Panel – Update Your Blog & Content Easily</li>
+                    <li>WhatsApp Chat Button – Get Instant Leads</li>
+                    <li>Contact Form with Auto Email Response</li>
+                    <li>Linked to Social Media Pages</li>
+                    <li>Secure Hosting Guidance & Launch Support</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="py-4">
+            <BookYourConsultation
+              name="Limited-Time Offer: ₹10,000 Only"
+              description={`No hidden charges. Just your brand — online, fast, and effective.`}
+            />
+          </div>
+          <div className="py-4">
+            <ClientTestimonial data={CLIENT_TESTIMONIAL} />
+          </div>
+          <div className="py-4">
+            <FaQ data={FAQ_DATA} />
+          </div>
         </div>
       </div>
     </>
