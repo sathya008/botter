@@ -156,7 +156,7 @@ const ThreeDaysWebsiteDelivery = () => {
                 style={{ padding: "4.56rem" }}
               >
                 <div className="fw-bold fs-2">Why Now ?</div>
-                <div className={`${styles.right_to_left} tossing`}>
+                <div className={`${styles.right_to_left}`}>
                   In today’s digital-first world, your website is your business
                   card. Customers are searching for you online. If they don’t
                   find you — they find someone else. Whether you’re a lawyer or
