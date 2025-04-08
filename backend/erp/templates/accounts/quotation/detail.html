@@ -92,7 +92,7 @@
                             this.tax_data.sgst.tax_amount += tempTaxData.sgst.tax_amount
                             this.tax_data.igst.per = tempTaxData.igst.per
                             this.tax_data.igst.tax_amount += tempTaxData.igst.tax_amount
-                            this.net_amount += this.tax_amount
+                            this.net_amount += this.selectedItems[index]["tax_amount"]
                         }
                     } else {
 
