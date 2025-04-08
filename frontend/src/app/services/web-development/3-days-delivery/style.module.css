@@ -1,13 +1,14 @@
 .website_caption {
 }
 .website_dev_bg_wrapper {
-  /* background: linear-gradient(88deg, rgba(1, 1, 1, 1), rgba(1, 1, 1, 0)), */
-  /* linear-gradient(to bottom, #3500aa, #004a59, rgb(245, 55, 255), #160338), */
   background: url("/3-days-website/wave-background.jpg") no-repeat right top
     #121212;
   background-size: 100% auto;
-  -webkit-animation: animateBackground infinite ease-in-out 55s;
   background-color: black;
+  -webkit-animation: animateBackground infinite ease-in-out 55s;
+  -moz-animation: animateBackground infinite ease-in-out 55s;
+  -o-animation: animateBackground infinite ease-in-out 55s;
+  animation: animateBackground infinite ease-in-out 55s;
 }
 
 @-webkit-keyframes animateBackground {
