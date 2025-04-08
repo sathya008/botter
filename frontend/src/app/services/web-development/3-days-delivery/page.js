@@ -138,8 +138,8 @@ const ThreeDaysWebsiteDelivery = () => {
                   <h1
                     className={`${styles.right_to_left} fw-light fs-4 py-2 ${styles.website_caption}`}
                   >
-                    Attention MSMEs, Professionals & Local Business Owners –
-                    Your Digital Presence Starts Here!
+                    Attention MSMEs, Professionals & Business Owners – Your
+                    Digital Presence Starts Here!
                   </h1>
                 </div>
               </div>
@@ -230,12 +230,12 @@ const ThreeDaysWebsiteDelivery = () => {
               <div
                 class={`col-md-2 p_column text-center ${styles.p_column} p-3 d-flex align-items-center`}
               >
-                <p>Make Payment (₹10,000)</p>
+                <p>Make Payment</p>
               </div>
               <div
                 class={`col-md-2 p_column text-center ${styles.p_column} p-3 d-flex align-items-center`}
               >
-                <p>Share Content (We’ll guide you)</p>
+                <p>Share Content</p>
               </div>
               <div
                 class={`col-md-2 p_column text-center ${styles.p_column} p-3 d-flex align-items-center`}
@@ -262,14 +262,70 @@ const ThreeDaysWebsiteDelivery = () => {
               <div>
                 <h2 className="fs-bolder">What’s Included </h2>
                 <div>
-                  <ul className="fs-5">
-                    <li>Professionally Designed Website (Responsive & Fast)</li>
-                    <li>SEO-Optimised with Keywords</li>
-                    <li>Admin Panel – Update Your Blog & Content Easily</li>
-                    <li>WhatsApp Chat Button – Get Instant Leads</li>
-                    <li>Contact Form with Auto Email Response</li>
-                    <li>Linked to Social Media Pages</li>
-                    <li>Secure Hosting Guidance & Launch Support</li>
+                  <ul className="fs-5" style={{ listStyleType: "none" }}>
+                    <li
+                      className={`cursor-pointer ${styles.what_included_item} py-1`}
+                    >
+                      <i
+                        class="fa fa-check-circle text-success me-2"
+                        aria-hidden="true"
+                      ></i>
+                      Professionally Designed Website (Responsive & Fast)
+                    </li>
+                    <li
+                      className={`cursor-pointer ${styles.what_included_item} py-1`}
+                    >
+                      <i
+                        class="fa fa-check-circle text-success me-2"
+                        aria-hidden="true"
+                      ></i>
+                      SEO-Optimised with Keywords
+                    </li>
+                    <li
+                      className={`cursor-pointer ${styles.what_included_item} py-1`}
+                    >
+                      <i
+                        class="fa fa-check-circle text-success me-2"
+                        aria-hidden="true"
+                      ></i>
+                      Admin Panel – Update Your Blog & Content Easily
+                    </li>
+                    <li
+                      className={`cursor-pointer ${styles.what_included_item} py-1`}
+                    >
+                      <i
+                        class="fa fa-check-circle text-success me-2"
+                        aria-hidden="true"
+                      ></i>
+                      WhatsApp Chat Button – Get Instant Leads
+                    </li>
+                    <li
+                      className={`cursor-pointer ${styles.what_included_item} py-1`}
+                    >
+                      <i
+                        class="fa fa-check-circle text-success me-2"
+                        aria-hidden="true"
+                      ></i>
+                      Contact Form with Auto Email Response
+                    </li>
+                    <li
+                      className={`cursor-pointer ${styles.what_included_item} py-1`}
+                    >
+                      <i
+                        class="fa fa-check-circle text-success me-2"
+                        aria-hidden="true"
+                      ></i>
+                      Linked to Social Media Pages
+                    </li>
+                    <li
+                      className={`cursor-pointer ${styles.what_included_item} py-1`}
+                    >
+                      <i
+                        class="fa fa-check-circle text-success me-2"
+                        aria-hidden="true"
+                      ></i>
+                      Secure Hosting Guidance & Launch Support
+                    </li>
                   </ul>
                 </div>
               </div>
