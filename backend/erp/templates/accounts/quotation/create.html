@@ -245,12 +245,16 @@
 
 
             $('#quotationForm').submit(function (e) {
-                console.log("quotationForm 248")
+                var contactForm = document.getElementById('quotationForm');
+                if (contactForm.checkValidity() === false) {
+                    var list = contactForm.querySelectorAll(':invalid');
+                    for (var item of list) {
+                        item.setAttribute("style", "border: 1px solid red;")
+                        item.focus()
+                    }
+                }
                 e.preventDefault();
-                var $form = $(this);
-                console.log("quotationForm 251")
-                // check if the input is valid using a 'valid' property
-                if (!$form.valid) return false;
+                if (!contactForm.checkValidity()) return false;
                 console.log("quotationForm 254")
                 startLoad()
                 $.ajax({
