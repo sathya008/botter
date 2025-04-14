@@ -252,6 +252,7 @@
                 // check if the input is valid using a 'valid' property
                 if (!$form.valid) return false;
                 console.log("quotationForm 254")
+                startLoad()
                 $.ajax({
                     url: `/api/save-quotation/`,
                     cache: false,
@@ -302,7 +303,7 @@
                     {% endfor %}
                 </ul>
             {% endif %}
-            <form id="quotationForm" onsubmit="startLoad()" method="post" enctype="multipart/form-data">
+            <form id="quotationForm" method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 <input type="hidden" value="{{ request.user.id }}" name="created_by">
                 <input type="hidden" value="{{ request.user.id }}" name="updated_by">
