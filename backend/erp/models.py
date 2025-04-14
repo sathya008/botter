@@ -137,6 +137,7 @@ class Quotation(CompanyBaseModel):
     tax_data = models.JSONField(default=None)
     approver = models.ForeignKey("user.User", null=True, blank=True, on_delete=models.SET_NULL)
     approved_date = models.DateTimeField(blank=True, null=True)
+    quotation_no = models.CharField(null=True, blank=True)
 
     class Meta:
         db_table = "quotation"

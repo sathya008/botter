@@ -119,7 +119,7 @@ def save_quotation(request):
         client_id = request.session.get("client")[0]
         payload = request.data
         company_id = payload.get("company").get("id")
-        message = "Invoice Updated"
+        message = "Quotation Updated"
         if payload.get("id"):
             quotation_obj = Quotation.objects.get(id=payload.get("id"))
             quotation_obj.date = payload.get("date")
@@ -138,6 +138,8 @@ def save_quotation(request):
             QuotationItems.objects.filter(quotation=quotation_obj).delete()
 
         else:
+            year = datetime.date.today().year
+            quotation_count = Quotation.objects.filter(client_id=client_id, date__year=year).count()
             quotation_obj = Quotation.objects.create(
                 date=payload.get("date"), customer_id=payload.get("customer").get("id"),
                 shipping_address_id=payload.get("customer").get("shipping_address").get("id"),
@@ -154,9 +156,10 @@ def save_quotation(request):
                 company_id=company_id,
                 client_id=client_id,
                 created_by=request.user,
-                updated_by=request.user
+                updated_by=request.user,
+                quotation_no="QUO-{}-{}".format(year, quotation_count + 1)
             )
-            message = "Invoice Created"
+            message = "Quotation Created"
         for selectedItem in payload.get("selectedItems"):
             try:
                 if int(selectedItem.get("qty")) > 0:
@@ -173,7 +176,7 @@ def save_quotation(request):
             except Exception as e:
                 print(e, "error")
 
-        quotation_link = reverse("invoice_details", kwargs={"pk": encrypt(str(quotation_obj.id))})
+        quotation_link = reverse("quotation_details", kwargs={"pk": encrypt(str(quotation_obj.id))})
         ActivityLogs.objects.create(
             company_id=company_id, client_id=client_id, message=message, created_by=request.user, url=quotation_link,
             model="Quotation", model_id=quotation_obj.id
@@ -665,7 +668,8 @@ def save_invoice(request):
             InvoiceItems.objects.filter(invoice=invoice_obj).delete()
 
         else:
-            invoices_count = Invoice.objects.filter(client_id=client_id).count()
+            year = datetime.date.today().year
+            invoices_count = Invoice.objects.filter(client_id=client_id, date__year=year).count()
             invoice_obj = Invoice.objects.create(
                 date=payload.get("date"), customer_id=payload.get("customer").get("id"),
                 shipping_address_id=payload.get("customer").get("shipping_address").get("id"),
@@ -685,7 +689,7 @@ def save_invoice(request):
                 updated_by=request.user,
                 po_no=payload.get("po_no"),
                 po_date=payload.get("po_date"),
-                invoice_no="INV-{}-{}".format(datetime.date.today().year, invoices_count+1)
+                invoice_no="INV-{}-{}".format(year, invoices_count+1)
             )
             message = "Invoice Created"
         for selectedItem in payload.get("selectedItems"):

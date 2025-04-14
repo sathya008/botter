@@ -69,8 +69,15 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="2">
+                    <td>
+                        <span><b>Quotation No. </b>: {{ data.quotation_no }} </span> <br>
+                        <span><b>Date. </b>: {{ data.date }}</span> <br>
 
+                    </td>
+                    <td>
+                        <span><b>Approved By </b> : {{ data.approver.full_name }} </span> <br>
+                        <span><b>Approved Date. </b>: {{ data.approved_date }}</span> <br>
+                        <span><b>Prepared By </b>: {{ data.created_by.full_name }}</span> <br>
                     </td>
                 </tr>
                 <tr class="fw-bolder">
