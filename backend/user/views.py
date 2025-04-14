@@ -43,6 +43,11 @@ class AuthView(TemplateView):
         else:
             login(request, user)
             request.session['client'] = list(user.clients.all().values_list("id", flat=True))
+            current_client = user.clients.all().first()
+            request.session['current_client'] = {
+                "id": current_client.id, "key": current_client.key, "client_id": str(current_client.client_id),
+                "secret": str(current_client.secret)
+            }
             return redirect("/")
 
 

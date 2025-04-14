@@ -173,7 +173,7 @@
                         {{ data.total_amount|floatformat:2 }}
                     </td>
                 </tr>
-                {% if data.customer.shipping_address.state == data.company.state and data.customer.currency == 'INR' %}
+                {% if data.is_taxable and data.customer.shipping_address.state == data.company.state and data.customer.currency == 'INR' %}
                     <tr>
                         <td class="text-end fw-bolder" colspan="6" style="border-top-color: transparent; border-bottom-color: transparent">
                             SGST ({{ data.tax_data.sgst.per }}%)
@@ -191,7 +191,7 @@
                         </td>
                     </tr>
                 {% endif %}
-                {% if data.customer.shipping_address.state != data.company.state and data.customer.currency == 'INR' %}
+                {% if data.is_taxable and data.customer.shipping_address.state != data.company.state and data.customer.currency == 'INR' %}
                     <tr>
                         <td class="text-end fw-bolder" colspan="6" style="border-top-color: transparent; border-bottom-color: transparent">
                             IGST ({{ data.tax_data.igst.per }}%)

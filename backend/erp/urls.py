@@ -24,6 +24,7 @@ urlpatterns = [
     path('api/customer/', get_customer_list, name='get_customer_list'),
     path('api/item/', get_items_list, name='item_list_api'),
     path('api/item/<int:pk>', get_item, name='item'),
+    path('api/item/list/<str:site_key>', get_item_list, name='item-list'),
     path('api/customer/<int:pk>', get_customer, name='get_customer'),
     path('api/company/<int:pk>', get_company, name='get_company'),
     path('api/company/', get_company_list, name='get_company_list'),

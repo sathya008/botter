@@ -8,12 +8,13 @@ from django.http import JsonResponse
 from .serializers import (
     TaxTemplateSerializers, ItemsSerializers, TermsAndConditionsSerializers, CustomerSerializers, AddressSerializers,
     QuotationSerializers, CustomerShortSerializers, ItemDetailSerializers, CustomerDetailSerializers,
-    CompanyDetailSerializers, TaxTemplateItemsSerializers, InvoiceSerializers, PaymentCollectionLinksSerializers
+    CompanyDetailSerializers, TaxTemplateItemsSerializers, InvoiceSerializers, PaymentCollectionLinksSerializers,
+    ItemListSerializers
 )
 from utils.base_view import CustomListView, CustomUpdateView, CustomCreateView, blank_layout
 from .models import (
     TaxTemplate, Items, TermsAndConditions, Customer, Address, Quotation, QuotationItems, Invoice, InvoiceItems,
-    ActivityLogs, PaymentCollectionLinks
+    ActivityLogs, PaymentCollectionLinks, ItemImages
 )
 from company.models import Company, BankDetails
 
@@ -24,6 +25,7 @@ from rest_framework.pagination import PageNumberPagination
 from django.db.models import Q
 from rest_framework.authentication import BasicAuthentication, SessionAuthentication
 from utils.encryption import encrypt, decrypt
+from .constants import ITEM_META_DATA
 
 
 @api_view(['GET', ])
@@ -38,6 +40,18 @@ def get_address_list(request):
     ).order_by("-created_by")
     result_page = paginator.paginate_queryset(person_objects, request)
     serializer = AddressSerializers(result_page, many=True)
+    return paginator.get_paginated_response(serializer.data)
+
+
+@api_view(['GET', ])
+@authentication_classes([])
+@permission_classes([])
+def get_item_list(request, site_key):
+    paginator = PageNumberPagination()
+    paginator.page_size = 10
+    item_queryset = Items.objects.filter(client__client_id=site_key)
+    result_page = paginator.paginate_queryset(item_queryset, request)
+    serializer = ItemListSerializers(result_page, many=True)
     return paginator.get_paginated_response(serializer.data)
 
 
@@ -132,6 +146,7 @@ def save_quotation(request):
             quotation_obj.tax_amount = payload.get("tax_amount")
             quotation_obj.tax_data = payload.get("tax_data")
             quotation_obj.total_amount = payload.get("total_amount")
+            quotation_obj.is_taxable = payload.get("is_taxable")
             quotation_obj.updated_by = request.user
             quotation_obj.save()
 
@@ -153,6 +168,7 @@ def save_quotation(request):
                 tax_amount=payload.get("tax_amount"),
                 tax_data=payload.get("tax_data"),
                 total_amount=payload.get("total_amount"),
+                is_taxable=payload.get("is_taxable"),
                 company_id=company_id,
                 client_id=client_id,
                 created_by=request.user,
@@ -226,7 +242,28 @@ class ItemsListView(CustomListView):
     parent_menu = "accounts"
 
 
-class ItemsDetailsView(CustomUpdateView):
+class ItemMetaDataManageClass:
+    @staticmethod
+    def add_or_create_metadata(instance, request):
+
+        TEMP_ITEM_META_DATA = ITEM_META_DATA.get(request.session.get("current_client").get("key"), [])
+        if request.FILES.get("image"):
+            instance.image.save(request.FILES.get("image").name, request.FILES.get("image"))
+        for itemImage in request.FILES.getlist("item_images"):
+            ItemImages.objects.create(
+                image=itemImage, item=instance, client_id=instance.client_id, company_id=instance.company_id,
+                created_by_id=request.user.id
+            )
+        meta_data = []
+        for meta_obj in TEMP_ITEM_META_DATA:
+            if request.POST.get(meta_obj.get("name")):
+                meta_obj["value"] = request.POST.get(meta_obj.get("name"))
+                meta_data.append(meta_obj)
+
+        instance.meta_data = meta_data
+
+
+class ItemsDetailsView(CustomUpdateView, ItemMetaDataManageClass):
     model = Items
     menu = "items"
     template_name = "accounts/item/detail.html"
@@ -240,6 +277,7 @@ class ItemsDetailsView(CustomUpdateView):
         context["data"] = instance
         context["templates"] = TaxTemplate.objects.filter(status=True)
         context["companies"] = Company.objects.filter(client__in=self.request.session.get("client"))
+        context["item_images"] = ItemImages.objects.filter(item=instance)
         return render(request, self.template_name, context)
 
     def post(self, request, *args, **kwargs):
@@ -248,22 +286,27 @@ class ItemsDetailsView(CustomUpdateView):
                 request.POST._mutable = True
                 del request.POST["image"]
                 request.POST._mutable = False
+            if not request.FILES.get("item_images"):
+                request.POST._mutable = True
+                del request.POST["item_images"]
+                request.POST._mutable = False
             instance = self.model.objects.get(id=self.decrypt(kwargs.get("pk")))
             serializer = ItemsSerializers(data=request.POST, instance=instance)
             context = self.get_context_data(**kwargs)
             if serializer.is_valid():
                 instance = serializer.save()
-                if request.FILES.get("image"):
-                    instance.image.save(request.FILES.get("image").name, request.FILES.get("image"))
+                self.add_or_create_metadata(instance, request)
+                instance.save()
                 return redirect('item_detail', pk=self.encrypt(str(instance.id)))
             else:
                 context["errors"] = serializer.errors
             return redirect('item_detail', pk=self.encrypt(str(instance.id)))
         except Exception as e:
+            print(e, "===")
             return redirect('item_list')
 
 
-class ItemsCreateView(CustomCreateView):
+class ItemsCreateView(CustomCreateView, ItemMetaDataManageClass):
     model = Items
     menu = "items"
     template_name = "accounts/item/create.html"
@@ -274,6 +317,7 @@ class ItemsCreateView(CustomCreateView):
     def get_context_data(self, **kwargs):
         context = self.get_context(**kwargs)
         context["templates"] = TaxTemplate.objects.filter(status=True)
+        context["meta_data"] = ITEM_META_DATA.get(self.request.session.get("current_client").get("key"), [])
         context["companies"] = Company.objects.filter(client__in=self.request.session.get("client"))
         return context
 
@@ -283,8 +327,7 @@ class ItemsCreateView(CustomCreateView):
         if serializer.is_valid():
             instance = serializer.save()
             instance.client_id = request.session.get("client")[0]
-            if request.FILES.get("image"):
-                instance.image.save(request.FILES.get("image").name, request.FILES.get("image"))
+            self.add_or_create_metadata(instance, request)
             instance.save()
             return redirect('item_detail', pk=self.encrypt(str(instance.id)))
         else:
@@ -557,6 +600,7 @@ class QuotationDetailsView(CustomUpdateView):
             "total_amount": instance.total_amount,
             "tax_amount": instance.tax_amount,
             "tax_data": instance.tax_data,
+            "is_taxable": instance.is_taxable,
             "selectedItems": [],
             "company": CompanyDetailSerializers(instance.company).data,
             "date": instance.date.isoformat()
@@ -662,6 +706,7 @@ def save_invoice(request):
             invoice_obj.po_no = payload.get("po_no")
             invoice_obj.po_date = payload.get("po_date")
             invoice_obj.total_amount = payload.get("total_amount")
+            invoice_obj.is_taxable = payload.get("is_taxable")
             invoice_obj.updated_by = request.user
             invoice_obj.save()
 
@@ -689,6 +734,7 @@ def save_invoice(request):
                 updated_by=request.user,
                 po_no=payload.get("po_no"),
                 po_date=payload.get("po_date"),
+                is_taxable=payload.get("is_taxable"),
                 invoice_no="INV-{}-{}".format(year, invoices_count+1)
             )
             message = "Invoice Created"
@@ -793,6 +839,7 @@ class InvoiceDetailsView(CustomUpdateView):
             "company": CompanyDetailSerializers(instance.company).data,
             "date": instance.date.isoformat(),
             "po_no": instance.po_no,
+            "is_taxable": instance.is_taxable,
             "po_date": instance.po_date.isoformat(),
         }
 
@@ -935,5 +982,3 @@ class PaymentCollectionLinksDetailsView(CustomUpdateView):
         else:
             context["status"] = "Something Went Wrong"
         return render(request, self.template_name, context)
-
-

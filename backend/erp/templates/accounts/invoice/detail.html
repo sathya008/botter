@@ -26,6 +26,11 @@
             el: '#invoice',
             data: JSON.parse('{{ PAYLOAD | escapejs }}'),
             methods: {
+                reCalculateAmount: function (){
+                    for (let i = 0; i < this.selectedItems.length; i++) {
+                        this.calculateAmount(i, this.selectedItems[i])
+                    }
+                },
                 calculateAmount: function (index, item) {
                     this.selectedItems[index]["gross_amount"] = this.selectedItems[index].qty * item.price_in_rs
                     this.selectedItems[index]["discount_amount"] = parseInt(parseInt(this.selectedItems[index].discount_per * this.selectedItems[index]["net_amount"]) / 100)
@@ -37,25 +42,27 @@
                             igst: {per: 0, tax_amount: 0}
                         }
                         let taxAmount = 0
-                        if (this.customer?.shipping_address?.state?.toLowerCase() === this.company?.state?.toLowerCase()) {
-                            for (let idx = 0; idx < item?.tax_template?.length; idx++) {
-                                if (item?.tax_template[idx].name === 'SGST') {
-                                    tempTaxData.sgst.per = item?.tax_template[idx].tax_percentage
-                                    tempTaxData.sgst.tax_amount = (this.selectedItems[index]["net_amount"] * tempTaxData.sgst.per) / 100
-                                    taxAmount += tempTaxData.sgst.tax_amount
+                        if (this.is_taxable) {
+                            if (this.customer?.shipping_address?.state?.toLowerCase() === this.company?.state?.toLowerCase()) {
+                                for (let idx = 0; idx < item?.tax_template?.length; idx++) {
+                                    if (item?.tax_template[idx].name === 'SGST') {
+                                        tempTaxData.sgst.per = item?.tax_template[idx].tax_percentage
+                                        tempTaxData.sgst.tax_amount = (this.selectedItems[index]["net_amount"] * tempTaxData.sgst.per) / 100
+                                        taxAmount += tempTaxData.sgst.tax_amount
+                                    }
+                                    if (item?.tax_template[idx].name === 'CGST') {
+                                        tempTaxData.cgst.per = item?.tax_template[idx].tax_percentage
+                                        tempTaxData.cgst.tax_amount = (this.selectedItems[index]["net_amount"] * tempTaxData.cgst.per) / 100
+                                        taxAmount += tempTaxData.cgst.tax_amount
+                                    }
                                 }
-                                if (item?.tax_template[idx].name === 'CGST') {
-                                    tempTaxData.cgst.per = item?.tax_template[idx].tax_percentage
-                                    tempTaxData.cgst.tax_amount = (this.selectedItems[index]["net_amount"] * tempTaxData.cgst.per) / 100
-                                    taxAmount += tempTaxData.cgst.tax_amount
-                                }
-                            }
-                        } else {
-                            for (let idx = 0; idx < item?.igst_tax_template?.length; idx++) {
-                                if (item?.igst_tax_template[idx].name === 'IGST') {
-                                    tempTaxData.igst.per = item?.igst_tax_template[idx].tax_percentage
-                                    tempTaxData.igst.tax_amount = (this.selectedItems[index]["net_amount"] * item?.igst_tax_template[idx].tax_percentage) / 100
-                                    taxAmount += tempTaxData.igst.tax_amount
+                            } else {
+                                for (let idx = 0; idx < item?.igst_tax_template?.length; idx++) {
+                                    if (item?.igst_tax_template[idx].name === 'IGST') {
+                                        tempTaxData.igst.per = item?.igst_tax_template[idx].tax_percentage
+                                        tempTaxData.igst.tax_amount = (this.selectedItems[index]["net_amount"] * item?.igst_tax_template[idx].tax_percentage) / 100
+                                        taxAmount += tempTaxData.igst.tax_amount
+                                    }
                                 }
                             }
                         }
@@ -260,7 +267,8 @@
                         date: app.date,
                         id: app.id,
                         po_date: app.po_date,
-                        po_no: app.po_no
+                        po_no: app.po_no,
+                        is_taxable: app.is_taxable
                     }),
                     contentType: "application/json",
                     success: function (data) {
@@ -374,6 +382,16 @@
                         </table>
                     </div>
 
+                    <div class="col-md-12 d-flex justify-content-end">
+                        <div>
+                            <input class="form-check-input " v-model="is_taxable" type="checkbox" name="is_taxable"
+                                   id="is_taxable" @change="reCalculateAmount()">
+                            <label class="form-check-label" for="is_taxable">
+                                Is Taxable
+                            </label>
+                        </div>
+                    </div>
+
                     <div class="col-md-12">
                         <div class="accordion mt-4" id="itemAccordian">
                             <div class="card accordion-item">
@@ -458,7 +476,7 @@
                                     [[total_amount]]
                                 </td>
                             </tr>
-                            <tr v-if="customer?.shipping_address?.state?.toLowerCase() === company?.state?.toLowerCase() && customer?.currency === 'INR'">
+                            <tr v-if="is_taxable && customer?.shipping_address?.state?.toLowerCase() === company?.state?.toLowerCase() && customer?.currency === 'INR'">
                                 <td class="text-end fw-bolder" colspan="5">
                                     SGTS
                                 </td>
@@ -466,7 +484,7 @@
                                     [[tax_data?.sgst?.tax_amount]]
                                 </td>
                             </tr>
-                            <tr v-if="customer?.shipping_address?.state?.toLowerCase() === company?.state?.toLowerCase() && customer?.currency === 'INR'">
+                            <tr v-if="is_taxable && customer?.shipping_address?.state?.toLowerCase() === company?.state?.toLowerCase() && customer?.currency === 'INR'">
                                 <td class="text-end fw-bolder" colspan="5">
                                     CGTS
                                 </td>
@@ -474,7 +492,7 @@
                                     [[tax_data?.cgst?.tax_amount]]
                                 </td>
                             </tr>
-                            <tr v-if="customer?.shipping_address?.state?.toLowerCase() !== company?.state?.toLowerCase() && customer?.currency === 'INR'">
+                            <tr v-if="is_taxable && customer?.shipping_address?.state?.toLowerCase() !== company?.state?.toLowerCase() && customer?.currency === 'INR'">
                                 <td class="text-end fw-bolder" colspan="5">
                                     IGST
                                 </td>

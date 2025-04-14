@@ -11,6 +11,12 @@ def items_file_upload_to(instance, filename):
         instance._meta.db_table, instance.code, "{}.{}".format(uuid.uuid4().hex, ext)
     )
 
+def items_gallery_file_upload_to(instance, filename):
+    ext = filename.split('.')[-1]
+    return '{}/{}/{}'.format(
+        instance._meta.db_table, instance.item.code, "{}.{}".format(uuid.uuid4().hex, ext)
+    )
+
 
 class ActivityLogs(CompanyBaseModel):
     model = models.CharField(max_length=250)
@@ -62,11 +68,21 @@ class Items(CompanyBaseModel):
     )
     price_in_rs = models.FloatField(default=0.0)
     price_in_dollar = models.FloatField(default=0.0)
-    meta_data = models.JSONField(default={}, null=True, blank=True)
+    meta_data = models.JSONField(default=dict, null=True, blank=True)
+    status = models.BooleanField(default=False)
 
     class Meta:
         db_table = "items"
         verbose_name_plural = "Items"
+
+
+class ItemImages(CompanyBaseModel):
+    item = models.ForeignKey(Items, related_name="item_images", on_delete=models.CASCADE)
+    image = models.FileField("Item Image", upload_to=items_gallery_file_upload_to)
+
+    class Meta:
+        db_table = "item_images"
+        verbose_name_plural = "Item Images"
 
 
 class Address(CompanyBaseModel):
@@ -139,6 +155,7 @@ class Quotation(CompanyBaseModel):
     approver = models.ForeignKey("user.User", null=True, blank=True, on_delete=models.SET_NULL)
     approved_date = models.DateTimeField(blank=True, null=True)
     quotation_no = models.CharField(null=True, blank=True)
+    is_taxable = models.BooleanField(default=True)
 
     class Meta:
         db_table = "quotation"
@@ -187,6 +204,7 @@ class Invoice(CompanyBaseModel):
     tax_data = models.JSONField(default=None)
     approver = models.ForeignKey("user.User", null=True, blank=True, on_delete=models.SET_NULL)
     approved_date = models.DateTimeField(blank=True, null=True)
+    is_taxable = models.BooleanField(default=True)
 
     class Meta:
         db_table = "invoice"

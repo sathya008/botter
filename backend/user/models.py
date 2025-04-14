@@ -124,6 +124,7 @@ class User(PermissionsMixin, AbstractBaseUser):
 
 class Clients(models.Model):
     name = models.CharField(max_length=250, unique=True)
+    key = models.CharField(max_length=250, null=True, blank=True)
     client_id = models.UUIDField()
     secret = models.CharField(max_length=250)
     user = models.ManyToManyField(User)

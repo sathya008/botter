@@ -99,3 +99,25 @@ class PaymentCollectionLinksSerializers(serializers.ModelSerializer):
     class Meta:
         model = PaymentCollectionLinks
         fields = "__all__"
+
+
+class ItemShortImagesSerializers(serializers.ModelSerializer):
+
+    class Meta:
+        model = ItemImages
+        fields = ("image", )
+
+
+class ItemListSerializers(serializers.ModelSerializer):
+    gallery_images = serializers.SerializerMethodField()
+
+    @staticmethod
+    def get_gallery_images(item_obj):
+        return ItemShortImagesSerializers(item_obj.item_images.all(), many=True).data
+
+    class Meta:
+        model = Items
+        fields = (
+            "id", "name", "description", "code", "hsn_code", "image", "price_in_rs", "price_in_dollar", "meta_data",
+            "gallery_images", "status"
+        )
