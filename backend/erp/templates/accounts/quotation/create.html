@@ -255,7 +255,6 @@
                 }
                 e.preventDefault();
                 if (!contactForm.checkValidity()) return false;
-                console.log("quotationForm 254")
                 startLoad()
                 $.ajax({
                     url: `/api/save-quotation/`,

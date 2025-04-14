@@ -62,6 +62,7 @@ class Items(CompanyBaseModel):
     )
     price_in_rs = models.FloatField(default=0.0)
     price_in_dollar = models.FloatField(default=0.0)
+    meta_data = models.JSONField(default={}, null=True, blank=True)
 
     class Meta:
         db_table = "items"
