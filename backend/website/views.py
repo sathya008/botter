@@ -50,20 +50,21 @@ def generate_lead(request):
                 instance.client = client_obj
                 instance.save()
 
-                try:
-                    msg_html = render_to_string(
-                        'email.html', {"name": "{} {}".format(
-                            request.data.get("first_name"), request.data.get("last_name")
-                        )}
-                    )
-                    subject = "Global Growth with Data-Driven Strategies 🚀"
-                    message = EmailMessage(subject, msg_html, "harry@thebot.agency", [request.data.get("email")])
-                    message.content_subtype = 'html'  # this is required because there is no plain text email version
-                    message.send()
+                if client_obj.key == "the-bot":
+                    try:
+                        msg_html = render_to_string(
+                            'email.html', {"name": "{} {}".format(
+                                request.data.get("first_name"), request.data.get("last_name")
+                            )}
+                        )
+                        subject = "Global Growth with Data-Driven Strategies 🚀"
+                        message = EmailMessage(subject, msg_html, "harry@thebot.agency", [request.data.get("email")])
+                        message.content_subtype = 'html'  # this is required because there is no plain text email version
+                        message.send()
 
-                except Exception as e:
-                    instance.email_error = str(e)
-                    instance.save()
+                    except Exception as e:
+                        instance.email_error = str(e)
+                        instance.save()
 
                 return JsonResponse(
                     data={"msg": "Lead Successfully created", "data": {}, "success": True}, status=200
@@ -143,21 +144,28 @@ def blank_layout():
 @api_view(['GET', ])
 @permission_classes([])
 def get_blog_list(request):
-    paginator = PageNumberPagination()
-    paginator.page_size = 10
-    person_objects = Blogs.objects.filter(status=True, type=request.GET.get("type", "Blog")).order_by("-date")
-    result_page = paginator.paginate_queryset(person_objects, request)
-    serializer = BlogSerializers(result_page, many=True)
-    return paginator.get_paginated_response(serializer.data)
+    if request.GET.get("access_key"):
+        paginator = PageNumberPagination()
+        paginator.page_size = 1
+        person_objects = Blogs.objects.filter(
+            status=True, client__client_id=request.GET.get("access_key"), type=request.GET.get("type", "Blog")
+        ).order_by("-date")
+        result_page = paginator.paginate_queryset(person_objects, request)
+        serializer = BlogSerializers(result_page, many=True)
+        return paginator.get_paginated_response(serializer.data)
+    else:
+        return JsonResponse(data={"msg": "You are not authorized to access"}, status=400)
 
 
 @api_view(['GET', ])
 @permission_classes([])
 def get_blog_detail(request, slug):
     try:
-        blog_details_qs = Blogs.objects.get(status=True, slug=slug)
-        serializer = BlogDetailSerializers(blog_details_qs)
-        return JsonResponse(data={"data": serializer.data, "success": True}, status=200)
+        if request.GET.get("access_key"):
+            blog_details_qs = Blogs.objects.get(status=True, slug=slug, client__client_id=request.GET.get("access_key"))
+            serializer = BlogDetailSerializers(blog_details_qs)
+            return JsonResponse(data={"data": serializer.data, "success": True}, status=200)
+        return JsonResponse(data={"msg": "You are not authorized to access"}, status=400)
     except Exception as e:
         return JsonResponse(data={"data": {}, "msg": "Blog Not Exists!", "success": False}, status=403)
 

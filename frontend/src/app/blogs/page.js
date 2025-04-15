@@ -1,31 +1,7 @@
 import CustomImage from "@/components/custom/Image";
 import style from "./style.module.css";
-import CommonBanner from "@/components/CommonBanner";
 import TitleBanner from "@/components/TitleBanner";
 import Link from "next/link";
-
-const BLOG_LIST = [
-  {
-    name: "Lead Generation for Small Agencies: A Proven Path to Success",
-    date: new Date(),
-    time_to_read: "12 mins",
-    written_by: "The Bot",
-    slug: "lead-generation-for-small-agencies-a-proven-path-to-success",
-    img: "/blog/start up blog.jpg",
-    description:
-      "Generating high-quality leads can be challenging, especially for small agencies. The key to success lies in a combination of niche identification, strategic branding, and targeted marketing. Here&apos;s how you can scale your agency and achieve remarkable results, with insights from a real success story....",
-  },
-  {
-    name: "How to Build a Profitable Business in the Modern Era",
-    date: new Date(),
-    time_to_read: "12 mins",
-    written_by: "The Bot",
-    slug: "how-to-build-a-profitable-business-in-the-modern-era",
-    img: "/blog/b2b business.jpg",
-    description:
-      "In today&rsquo;s competitive landscape, where customer acquisition costs are soaring, building a profitable business demands a data-driven approach. One of our clients, a small yet ambitious company, onboarded us with the goal of reversing their month-on-month losses and creating a sustainable growth path.......",
-  },
-];
 
 export async function generateMetadata({ params, searchParams }, parent) {
   const id = params.id;
@@ -40,21 +16,9 @@ export async function generateMetadata({ params, searchParams }, parent) {
 }
 
 const BlogListPage = async () => {
-  // const BlogsData = async () => {
-  //   console.log("asldaljsdjklasdj");
-  //   fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/blogs/`, {
-  //     method: "GET",
-  //   })
-  //     .then((response) => response.json())
-  //     .then((result) => {
-  //       console.log(result, "resultresult");
-  //     })
-  //     .catch((error) => {});
-  // };
-
-  // const res = await BlogsData();
-
-  let data = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/blogs/`);
+  let data = await fetch(
+    `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/blogs/?access_key=${process.env.NEXT_PUBLIC_CLIENT_ID}`
+  );
   let blogsData = await data.json();
 
   return (

@@ -49,7 +49,12 @@ def get_address_list(request):
 def get_item_list(request, site_key):
     paginator = PageNumberPagination()
     paginator.page_size = 10
-    item_queryset = Items.objects.filter(client__client_id=site_key)
+    filter_query = {"client__client_id": site_key}
+    if request.GET.get("active") == "true":
+        filter_query["status"] = True
+    if request.GET.get("active") == "false":
+        filter_query["status"] = False
+    item_queryset = Items.objects.filter(**filter_query).order_by("-created_by")
     result_page = paginator.paginate_queryset(item_queryset, request)
     serializer = ItemListSerializers(result_page, many=True)
     return paginator.get_paginated_response(serializer.data)
