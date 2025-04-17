@@ -146,7 +146,7 @@ def blank_layout():
 def get_blog_list(request):
     if request.GET.get("access_key"):
         paginator = PageNumberPagination()
-        paginator.page_size = 1
+        paginator.page_size = 50
         person_objects = Blogs.objects.filter(
             status=True, client__client_id=request.GET.get("access_key"), type=request.GET.get("type", "Blog")
         ).order_by("-date")

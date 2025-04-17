@@ -128,6 +128,7 @@ class Clients(models.Model):
     client_id = models.UUIDField()
     secret = models.CharField(max_length=250)
     user = models.ManyToManyField(User)
+    permitted_modules = models.JSONField(default=dict, null=True, blank=True)
 
     class Meta:
         db_table = "clients"
