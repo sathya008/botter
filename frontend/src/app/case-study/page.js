@@ -76,7 +76,7 @@ const CaseStudyListPage = async () => {
                         </div>
                         <div className={`${style.blog_title}`}>
                           <Link href={`/case-study/${case_study.slug}`}>
-                            {case_study.name}
+                            {case_study.title}
                           </Link>
                         </div>
                         <div
