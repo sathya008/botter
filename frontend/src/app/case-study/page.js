@@ -31,7 +31,7 @@ export async function generateMetadata({ params, searchParams }, parent) {
 
 const CaseStudyListPage = async () => {
   let data = await fetch(
-    `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/blogs/?type=CaseStudy`
+    `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/blogs/?type=CaseStudy&access_key=${process.env.NEXT_PUBLIC_CLIENT_ID}`
   );
   let blogsData = await data.json();
 
