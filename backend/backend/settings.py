@@ -103,7 +103,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': "postgres",
         'USER': "postgres.egycraushoegeublvtjf",
-        'PASSWORD': "Evanthebot@4321",
+        'PASSWORD': "QLhwKzus7JVKnbDt",
         'HOST': "aws-0-ap-southeast-1.pooler.supabase.com",
         'PORT': "5432",
     }
@@ -208,8 +208,8 @@ STORAGES = {
     "default": {
         "BACKEND": "storage.SupabaseStorage",
         "OPTIONS": {
-            "access_key": "c2f731c2e5348b02229cc638bfae840b",
-            "secret_key": "37cc5b27070d1229c969ed80e8accee2987d2816566fbb602df6bad12eace8a7",
+            "access_key": "b003f1629895d54dc3db19f8b1400364",
+            "secret_key": "7bf3ea6afede77da3958f7dd6e04117e9b1b0ce9e9398316eefc1ddab9afb39a",
             "bucket_name": "the-bot-s3-bucket",
             "region_name": "ap-southeast-1",
             "endpoint_url": "https://egycraushoegeublvtjf.supabase.co/storage/v1/s3",
