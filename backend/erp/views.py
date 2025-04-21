@@ -845,7 +845,7 @@ class InvoiceDetailsView(CustomUpdateView):
             "date": instance.date.isoformat(),
             "po_no": instance.po_no,
             "is_taxable": instance.is_taxable,
-            "po_date": instance.po_date.isoformat(),
+            "po_date": instance.po_date.isoformat() if instance.po_date else "NA",
         }
 
         quotationItems = InvoiceItems.objects.filter(invoice=instance)
