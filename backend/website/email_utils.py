@@ -13,7 +13,8 @@ logger = logging.getLogger(__name__)
 def get_mail_connection(config):
     connection = get_connection(
         host=config.host, port=config.port, username=config.username,
-        password=config.password, use_tls=False, use_ssl=True
+        password=config.password, use_tls=True if config.connection_type == "TLS" else False,
+        use_ssl=True if config.connection_type == "SSL" else False
     )
     return connection
 

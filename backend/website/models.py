@@ -290,6 +290,7 @@ class EmailAccounts(models.Model):
     )
     status = models.BooleanField(default=False)
     meta_data = models.JSONField(null=True, blank=True)
+    connection_type = models.CharField(max_length=50, choices=(("TLS", "TLS"), ("SSL", "SSL")), default="SSL")
 
     def __str__(self):
         return "{}".format(self.username)

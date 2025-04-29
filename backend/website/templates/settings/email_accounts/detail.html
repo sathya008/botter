@@ -93,6 +93,20 @@
 
                     </div>
 
+                <div class="col-md-6 py-2">
+                        <label for="connection_type" class="form-label">Connection Type</label>
+                        <select name="connection_type" id="connection_type" class="form-select" required>
+                            <option value="">Connection Type</option>
+                            {% if data.connection_type == "TLS" %}
+                                <option value="TLS" selected>TLS</option>
+                                <option value="SSL">SSL</option>
+                            {% else %}
+                                <option value="SSL" selected>SSL</option>
+                                <option value="TLS">TLS</option>
+                            {% endif %}
+                        </select>
+                    </div>
+
                     <div class="col-md-12 d-flex card-header align-items-center justify-content-between flex-column flex-md-row gap-2">
                         <div class="w-50">
                             {% if data.status %}

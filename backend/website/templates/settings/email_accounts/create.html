@@ -90,6 +90,14 @@
                                name="password"
                         >
                     </div>
+                    <div class="col-md-6 py-2">
+                        <label for="connection_type" class="form-label">Connection Type</label>
+                        <select name="connection_type" id="connection_type" class="form-select" required>
+                            <option value="">Connection Type</option>
+                            <option value="TLS">TLS</option>
+                            <option value="SSL">{{ st.1 }}</option>
+                        </select>
+                    </div>
                     <div class="col-md-12 d-flex card-header align-items-center justify-content-end flex-column flex-md-row gap-2">
                         <a href="{% url 'leads' %}" class="btn btn-outline-primary">
                             <span class="tf-icons bx bx-window-close bx-18px me-2"></span>Cancel

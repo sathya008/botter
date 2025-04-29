@@ -767,9 +767,11 @@ class EmailAccountsDetailsView(CustomUpdateView):
                 response = test_email_connection(config=instance)
                 context["is_success"] = response
                 instance.status = response
+                instance.meta_data = {}
                 instance.save()
                 return redirect("email_account_details", pk=instance.id)
             except Exception as e:
+                instance.meta_data = {"error": str(e)}
                 instance.status = False
                 instance.save()
                 return redirect("email_account_details", pk=instance.id)
