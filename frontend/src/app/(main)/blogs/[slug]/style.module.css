@@ -1,0 +1,27 @@
+.blog_page_bg {
+  background: white;
+}
+
+.blog_page_wrapper {
+  width: 25vw;
+  margin: 0 auto;
+}
+
+.blog_page_bg {
+  background: white;
+  border-radius: 1rem;
+}
+
+.blog_page_wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.blog_image {
+  width: 10%;         /* responsive full width */
+  max-width: 800px;    /* max width */
+  height: 50px;       /* fixed height for uniformity */
+  object-fit: cover;   /* crop without distortion */
+  border-radius: 1rem; /* rounded corners */
+}

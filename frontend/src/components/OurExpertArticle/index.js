@@ -35,19 +35,17 @@ const OurExpertArticle = ({ data = [] }) => {
                       {what_we_offer.description}
                     </div>
                   </div>
-                  {/* <div className="px-3">
-                    <Link
-                      href={""}
-                      className={
-                        "d-flex pink_text align-items-center justify-content-between py-3"
-                      }
-                    >
-                      <span>Read the article</span>
-                      <span>
-                        <CustomImage src={"/rightArrowPink.svg"} />
-                      </span>
-                    </Link>
-                  </div> */}
+                  <div className="px-3">
+                        <Link
+                        href={what_we_offer.link}
+                        className="d-flex pink_text align-items-center justify-content-between py-3"
+                         >
+                        <span>Read more</span>
+                        <span>
+                          <CustomImage src="/rightArrowPink.svg" />
+                        </span>
+                      </Link>
+                  </div>
                 </div>
               </div>
             </div>

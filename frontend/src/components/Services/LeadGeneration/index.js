@@ -1,9 +1,13 @@
+"use client";
+
 import PrCard from "@/components/Pricing/PrPeople/PrCard";
 import styles from "./styles.module.css";
 import CustomImage from "@/components/custom/Image";
 import ClientTestimonial from "@/components/ClientTestimonial";
 import FaQ from "../FAQ";
 import BookYourConsultation from "@/components/custom/BookYourConsultation";
+import HowItMakesCarousel from "@/components/How-it-works";
+import WhyChooseUsCarousel from "@/components/Why-choose-us";
 
 const LEAD_GENERATION_PROCESS = [
   {
@@ -60,21 +64,45 @@ const WHY_CHOOSE_US = [
     name: "High-Quality Leads",
     content:
       "We’ve successfully converted leads for both B2B and B2C businesses across industries.",
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-8 h-8 text-purple-700">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6l4 2" />
+        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth={1.5} />
+      </svg>
+    )
   },
   {
     name: "Data-Driven Approach",
     content:
       "Our strategies are backed by analysis of customer behavior, ensuring precision.",
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-8 h-8 text-purple-700">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M3 3v18h18" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M7 13l3-3 4 4 5-5" />
+      </svg>
+    )
   },
   {
     name: "Customized Plans",
     content:
       "Every business is unique. We craft personalized strategies for maximum impact.",
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-8 h-8 text-purple-700">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M3 3v18h18" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M7 13l3-3 4 4 5-5" />
+      </svg>
+    )
   },
   {
     name: "Proven Success",
     content:
       "We’ve helped businesses not just generate leads but convert them into paying customers.",
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-8 h-8 text-purple-700">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M3 3v18h18" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M7 13l3-3 4 4 5-5" />
+      </svg>
+    )
   },
 ];
 
@@ -83,16 +111,41 @@ const HOW_IT_WORKS = [
     name: "Book a Free Audit",
     content:
       "Let us analyze your current social media presence and lead generation methods.",
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" className="w-12 h-12 m-auto text-purple-700">
+        <rect x="6" y="10" width="36" height="28" rx="4" ry="4" stroke="currentColor" />
+        <line x1="6" y1="16" x2="42" y2="16" stroke="currentColor" />
+        <line x1="16" y1="4" x2="16" y2="10" stroke="currentColor" />
+        <line x1="32" y1="4" x2="32" y2="10" stroke="currentColor" />
+        <path d="M18 26l4 4 8-8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   },
   {
     name: "Get a Customized Plan",
     content:
       "Receive a tailored strategy designed to attract high-quality leads.",
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" className="w-12 h-12 m-auto text-purple-700">
+        <rect x="12" y="8" width="24" height="32" rx="3" ry="3" stroke="currentColor" />
+        <rect x="18" y="4" width="12" height="6" rx="2" ry="2" fill="currentColor" />
+        <line x1="18" y1="20" x2="30" y2="20" stroke="currentColor" />
+        <line x1="18" y1="26" x2="30" y2="26" stroke="currentColor" />
+        <line x1="18" y1="32" x2="26" y2="32" stroke="currentColor" />
+      </svg>
+    ),
   },
   {
     name: "Start Generating Results",
     content:
       "Watch as your business attracts and converts the right customers!",
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" className="w-12 h-12 m-auto text-purple-700">
+        <path d="M24 4c4 4 8 8 8 14 0 8-8 16-8 16s-8-8-8-16c0-6 4-10 8-14Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M20 34c0 4-2 8-4 10 3 0 6-2 8-4 2 2 5 4 8 4-2-2-4-6-4-10" stroke="currentColor" />
+        <circle cx="24" cy="18" r="3" stroke="currentColor" />
+      </svg>
+    ),
   },
 ];
 
@@ -139,55 +192,50 @@ const FAQ_DATA = [
 
 const LeadGeneration = () => {
   return (
-    <div className="container">
-      <div>
-        <div className="py-5">
-          <div className={`${styles.lead_generation_title} lh-sm`}>
-            {/* <div className="text-center fw-bolder fs-1 w-75 m-auto pb-1">
-              <span className="pink_text">
-                Struggling to Generate High-Quality Leads?
-              </span>
-            </div>
-            <div
-              className={`text-white text-center fw-light fs-4 w-75 m-auto py-3 ${styles.lead_generation_sub_title}`}
-            >
-              You’ve tried every method under the sun – yet the leads aren’t
-              flowing in, or worse, they’re just not the right ones.{" "}
-            </div> */}
-            <div
-              className={`text-white text-center fw-bolder fs-2 w-75 m-auto py-3 ${styles.lead_generation_sub_title}`}
-            >
-              It’s time to change the game.
-            </div>
-            <div
-              className={`text-white text-center fw-light fs-4 w-75 m-auto py-3 ${styles.lead_generation_sub_title}`}
-            >
-              Our{" "}
-              <span className="pink_text fw-bolder">
-                Lead Generation Service
-              </span>{" "}
-              is designed for businesses that want results, not just promises.
+    <div className="lead-generation-page-wrapper">
+      {/* 🌈 Animated Background */}
+      <div className="bg-animated-fullpage"></div>
+
+      {/* Page Content with glass effect */}
+      <div className="animated-bg">
+        <div className="container">
+          {/* 🔽 Your existing content unchanged 🔽 */}
+
+          <div className="py-5">
+            <div className={`${styles.lead_generation_title} lh-sm`}>
+              <div
+                className={`text-white text-center fw-bolder fs-2 w-75 m-auto py-3 ${styles.lead_generation_sub_title}`}
+              >
+                It’s time to change the game.
+              </div>
+              <div
+                className={`text-white text-center fw-light fs-4 w-75 m-auto py-3 ${styles.lead_generation_sub_title}`}
+              >
+                Our{" "}
+                <span className="pink_text fw-bolder">
+                  Lead Generation Service
+                </span>{" "}
+                is designed for businesses that want results, not just promises.
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-      <div>
-        <div className="py-5">
-          <div className={`${styles.lead_generation_title} lh-sm pb-4`}>
-            <div className="text-center fw-bolder fs-1 w-75 m-auto pb-1">
-              <span className="pink_text">
-                Our Proven Lead Generation Process
-              </span>
+
+          {/* Process Section */}
+          <div className="py-5">
+            <div className={`${styles.lead_generation_title} lh-sm pb-4`}>
+              <div className="text-center fw-bolder fs-1 w-75 m-auto pb-1">
+                <span className="pink_text">
+                  Our Proven Lead Generation Process
+                </span>
+              </div>
             </div>
-          </div>
-          <div className="row g-0 pt-4">
-            {LEAD_GENERATION_PROCESS.map((row, rowIdx) => {
-              return (
+            <div className="row g-0 pt-4">
+              {LEAD_GENERATION_PROCESS.map((row, rowIdx) => (
                 <div
-                  className={`col-md-6 col-12 p-2 `}
+                  className="col-md-6 col-12 p-2"
                   key={`row-idx-${rowIdx}`}
                 >
-                  <div className="border border-1 rounded-3 p-3 card-hover">
+                  <div className="border border-1 rounded-3 p-3 card-hover glass-card">
                     <div className="pink_text fw-bolder fs-3">{row.name}</div>
                     <div className="text-white fs-6 py-2">
                       {row.description}
@@ -195,107 +243,91 @@ const LeadGeneration = () => {
                     <div className="text-white fs-6 py-2">{row.content}</div>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-      <div>
-        <div className="py-5">
-          <div className={`${styles.marketing_strategies_title} lh-sm`}>
-            <div className="text-center fw-bolder fs-1 w-75 m-auto pb-1">
-              <span className="text-white">Why Choose Us ?</span>
+              ))}
             </div>
           </div>
-          <div
-            className={`d-flex overflow-auto gap-3 py-5 justify-content-center flex-wrap`}
-          >
-            {WHY_CHOOSE_US.map((row, rowIdx) => {
-              return (
-                <PrCard
-                  key={`why-choose-us-${rowIdx}`}
-                  className={"bot-col-4"}
-                  name={row.name}
-                  description={row.content}
-                />
-              );
-            })}
-          </div>
-        </div>
-      </div>
-      <div>
-        <div className="d-flex g-5 align-items-center">
-          <div className={styles.image_container}>
-            <CustomImage src={"/world.png"} />
-          </div>
-          <div
-            className={`text-white ${styles.lead_generation_container} ps-5`}
-          >
-            <div className={styles.lead_generation_title}>
-              <h1 className="fs-1 m-auto pb-2 fw-bolder">
-                Who Is This Service For?
+
+          {/* Why Choose Us */}
+          <div className="py-5">
+            <div className={`${styles.lead_generation_title} lh-sm`}>
+              <h1 className="text-center fw-bolder fs-1 w-75 m-auto pb-5">
+                <span className="text-white">Why Choose Us?</span>
               </h1>
+              <WhyChooseUsCarousel data={WHY_CHOOSE_US} />
+            </div>
+          </div>
+
+          {/* Who Is This Service For */}
+          <div className="d-flex g-5 align-items-center glass-card p-4 mb-4">
+            <div className={styles.image_container}>
+              <CustomImage src={"/Leads/Who-Is-This-Service-For.png"} />
             </div>
             <div
-              className={`${styles.lead_generation_content_description} py-3`}
+              className={`text-white ${styles.lead_generation_container} ps-5`}
             >
-              <ul>
-                <li>
-                  Our Lead Generation Service is perfect for:
-                  <ul>
-                    <li>
-                      B2B Businesses looking for corporate clients.
-                      <ul>
-                        <li className="py-1">
-                          <span className="pink_text">B2C Businesses</span> that
-                          want to connect with retail customers.
-                        </li>
-                        <li className="py-1">
-                          <span className="pink_text">Entrepreneurs</span> who
-                          have tried multiple methods but haven’t seen results.
-                        </li>
-                        <li className="py-1">
-                          <span className="pink_text">Businesses </span>
-                          struggling to build a meaningful digital presence.
-                        </li>
-                      </ul>
-                    </li>
-                  </ul>
-                </li>
-              </ul>
+              <div className={styles.lead_generation_title}>
+                <h1 className="fs-1 m-auto pb-2 fw-bolder">
+                  Who Is This Service For?
+                </h1>
+              </div>
+              <div
+                className={`${styles.lead_generation_content_description} py-3`}
+              >
+                <ul>
+                  <li>
+                    Our Lead Generation Service is perfect for:
+                    <ul>
+                      <li>
+                        B2B Businesses looking for corporate clients.
+                        <ul>
+                          <li className="py-1">
+                            <span className="pink_text">B2C Businesses</span>{" "}
+                            that want to connect with retail customers.
+                          </li>
+                          <li className="py-1">
+                            <span className="pink_text">Entrepreneurs</span> who
+                            have tried multiple methods but haven’t seen
+                            results.
+                          </li>
+                          <li className="py-1">
+                            <span className="pink_text">Businesses </span>
+                            struggling to build a meaningful digital presence.
+                          </li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div className="py-5">
-        <div className={`${styles.lead_generation_title} lh-sm`}>
-          <div className="text-center fw-bolder fs-1 w-75 m-auto pb-1">
-            <span className="text-white">How It Works ? </span>
+          {/* How It Works */}
+          <div className="py-5 glass-card p-4 mb-4">
+            <div className={`${styles.lead_generation_title} lh-sm`}>
+              <HowItMakesCarousel data={HOW_IT_WORKS} />
+            </div>
+          </div>
+
+          {/* Testimonials */}
+          <div className="glass-card p-4 mb-4">
+            <ClientTestimonial data={CLIENT_TESTIMONIAL} />
+          </div>
+
+          {/* FAQ */}
+          <div className="glass-card p-4 mb-4">
+            <FaQ data={FAQ_DATA} />
+          </div>
+
+          {/* CTA */}
+          <div className="glass-card p-4 mb-5">
+            <BookYourConsultation
+              name="Don’t Settle for Low-Quality Leads. Start Converting Today!"
+              description="Let us help you craft a strategy that generates real, high-quality leads for your business."
+            />
           </div>
         </div>
-        <div
-          className={`d-flex overflow-auto gap-3 py-5 justify-content-center flex-wrap`}
-        >
-          {HOW_IT_WORKS.map((row, rowIdx) => {
-            return (
-              <PrCard
-                key={`what-we-offer-${rowIdx}`}
-                className={"bot-col-4"}
-                name={row.name}
-                description={row.content}
-              />
-            );
-          })}
-        </div>
       </div>
-
-      <ClientTestimonial data={CLIENT_TESTIMONIAL} />
-      <FaQ data={FAQ_DATA} />
-      <BookYourConsultation
-        name="Don’t Settle for Low-Quality Leads. Start Converting Today!"
-        description="Let us help you craft a strategy that generates real, high-quality leads for your business."
-      />
     </div>
   );
 };

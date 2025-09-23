@@ -1,10 +1,14 @@
+"use client";
+
 import CustomSubscriptionCard from "@/components/custom/CustomSubscriptionCard";
 import styles from "./styles.module.css";
 import ClientTestimonial from "@/components/ClientTestimonial";
 import BookYourConsultation from "@/components/custom/BookYourConsultation";
 import FaQ from "../Services/FAQ";
-import HowItWorks from "../Services/HowItWorks";
+
 import WhatWeOffer from "../Services/WhatWeOffer";
+import OurProcessCarousel from "@/components/OurProcess";
+import WhyChooseUsCarousel from "@/components/Why-choose-us";
 
 const Industries = ({
   serviceData = [],
@@ -54,29 +58,44 @@ const Industries = ({
             </div>
           );
         })}
-        {whyChooseUs?.length > 0 && (
-          <div className="text-center text-white">
+         <div className="container-fluid py-5" >
+      <div className="container">
+        <div className="row align-items-center g-4">
+          {/* Left Column: Text Content */}
+          <div className="col-md-6 text-white text-center">
             <div className="fw-bolder fs-1 py-4">Why Choose Us</div>
+
             {whyChooseUsSubTitle && (
               <div className="fs-4 py-4 pink_text">{whyChooseUsSubTitle}</div>
             )}
+
             <div className="row g-3 fs-5">
-              {whyChooseUs?.map((why_choose_us, why_choose_idx) => {
-                return (
-                  <div
-                    className="col-md-4 col-12"
-                    key={`why-choose-us-${why_choose_idx}`}
-                  >
-                    <div className="h-100 p-4">
-                      <i class="fa fa-check pe-2" aria-hidden="true"></i>
-                      {why_choose_us.name}
-                    </div>
+              {whyChooseUs?.map((why_choose_us, idx) => (
+                <div className="col-md-12 col-12" key={`why-choose-us-${idx}`}>
+                  <div className="h-100 p-3 d-flex align-items-center justify-content-center">
+                    {why_choose_us.icon}
+                    <span>{why_choose_us.name}</span>
                   </div>
-                );
-              })}
+                </div>
+              ))}
             </div>
           </div>
-        )}
+
+          {/* Right Column: Image */}
+          <div className="col-md-6">
+            <div
+              style={{
+                backgroundImage: `url('/teamwork.jpg')`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                minHeight: "450px",
+                borderRadius: "8px",
+              }}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
 
         {exporterGuarantee && (
           <div>
@@ -96,7 +115,7 @@ const Industries = ({
                     >
                       <div className="card-body text-start text-white">
                         <div className="fw-bolder fs-5 pb-2  pink_text">
-                          <i class="fa fa-bolt me-2" aria-hidden="true"></i>
+                          <i className="fa fa-bolt me-2" aria-hidden="true"></i>
                           Say Goodbye to :
                         </div>
                         <ol>
@@ -126,7 +145,7 @@ const Industries = ({
                     >
                       <div className="card-body text-start text-white">
                         <div className="fw-bolder fs-5 pb-2 pink_text">
-                          <i class="fa fa-flag me-2" aria-hidden="true"></i>
+                          <i className="fa fa-flag me-2" aria-hidden="true"></i>
                           Say Hello to :
                         </div>
                         <ol>
@@ -161,36 +180,20 @@ const Industries = ({
           />
         )}
 
-        {ourProcess?.length > 0 && (
-          <div className="text-center text-white pb-5">
-            <div className="fw-bolder fs-1 py-4">Our Process</div>
-            <div className="row g-3 fs-5">
-              {ourProcess?.map((process, processIdx) => {
-                return (
-                  <div
-                    className="col-md-4 col-12"
-                    key={`our-process-${processIdx}`}
-                  >
-                    <div className="border border-1 rounded-3 p-3 card-hover h-100 p-4">
-                      <div className="fw-bolder fs-5 pb-2">
-                        <i class="fa fa-check pe-3" aria-hidden="true"></i>
-                        {process.name}
-                      </div>
-                      <div className="fw-light fs-6">{process.description}</div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
+{ourProcess?.length > 0 && (
+  <OurProcessCarousel ourProcess={ourProcess} />
+)}
+
         {howItWorks?.length > 0 && (
-          <HowItWorks
+           <div className="text-center text-white pb-5">
+            <div className="fw-bolder fs-1 py-4">How It Works</div>
+          <WhyChooseUsCarousel
             data={howItWorks}
             col={` bot-col-12 ${
               howItWorks?.length > 3 ? "bot-col-4" : "bot-col-3"
             }`}
-          />
+            
+          /></div>  
         )}
 
         {OurResults?.length > 0 && (
@@ -204,7 +207,7 @@ const Industries = ({
                     key={`results-${resultsIdx}`}
                   >
                     <div className="h-100 p-4">
-                      <i class="fa fa-check pe-2" aria-hidden="true"></i>
+                      <i className="fa fa-check pe-2" aria-hidden="true"></i>
                       {results.name}
                     </div>
                   </div>
@@ -214,36 +217,38 @@ const Industries = ({
           </div>
         )}
 
-        {industriesWeServe?.length > 0 && (
-          <div className="text-center text-white pb-5">
-            <div className="fw-bolder fs-1 py-4">Industries We Serve</div>
-            <div className="row g-3 fs-5">
-              {industriesWeServe?.map((process, processIdx) => {
-                return (
-                  <div
-                    className="col-md-4 col-12"
-                    key={`our-process-${processIdx}`}
-                  >
-                    <div className="border border-1 rounded-3 p-3 card-hover h-100 p-4 text-center">
-                      <div className="fw-bolder fs-1 pb-2 m-auto">
-                        {process?.icon ? (
-                          process.icon
-                        ) : (
-                          <i
-                            class="fs-2 fa fa-check pe-3"
-                            aria-hidden="true"
-                          ></i>
-                        )}
-                      </div>
-                      <div className="fw-bolder fs-5 pb-2">{process.name}</div>
-                      <div className="fw-light fs-6">{process.description}</div>
-                    </div>
-                  </div>
-                );
-              })}
+{industriesWeServe?.length > 0 && (
+  <div className="text-center text-white pb-5">
+    <div className="fw-bolder fs-1 py-4">Industries We Serve</div>
+    
+    <div className="container">
+      <div className="row g-3 fs-5 justify-content-center">
+        {industriesWeServe?.map((process, processIdx) => (
+          <div
+            className="col-md-4 col-sm-6 col-12 d-flex"
+            key={`our-process-${processIdx}`}
+          >
+            <div className="border border-1 rounded-3 p-4 card-hover text-center w-100">
+              <div className="fw-bolder fs-1 pb-2 m-auto">
+                {process?.icon ? (
+                  process.icon
+                ) : (
+                  <i
+                    className="fs-2 fa fa-check pe-3"
+                    aria-hidden="true"
+                  ></i>
+                )}
+              </div>
+              <div className="fw-bolder fs-5 pb-2">{process.name}</div>
+              <div className="fw-light fs-6">{process.description}</div>
             </div>
           </div>
-        )}
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+
 
         {clienTestimonialData?.length > 0 && (
           <ClientTestimonial data={clienTestimonialData} />
