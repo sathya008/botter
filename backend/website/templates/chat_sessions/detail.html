@@ -1,0 +1,141 @@
+{% extends layout_path %}
+
+{% load static %}
+{% load i18n %}
+
+{% block title %}Chat Session Details{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">Chat Session Details</h5>
+                <div>
+                    <a href="{% url 'chat_sessions_list' %}" class="btn btn-outline-secondary btn-sm me-2">
+                        <i class="bx bx-arrow-back me-1"></i> Back to List
+                    </a>
+                    <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                        <i class="bx bx-trash me-1"></i> Delete Session
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                {% if session %}
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h6>Session Information</h6>
+                        <p><strong>Session ID:</strong> <code>{{ session.session_id }}</code></p>
+                        <p><strong>Client:</strong> {{ session.client.name }}</p>
+                        <p><strong>User IP:</strong> {{ session.user_ip }}</p>
+                        <p><strong>Started:</strong> {{ session.created_at|date:"M d, Y H:i" }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Statistics</h6>
+                        <p><strong>Total Messages:</strong> {{ session.messages.count }}</p>
+                        <p><strong>Last Activity:</strong> {{ session.updated_at|date:"M d, Y H:i" }}</p>
+                        
+                        {% if user_data %}
+                        <div class="mt-3 p-3 bg-light rounded">
+                            <h6>User Data Collected</h6>
+                            {% if user_data.email %}<p><strong>Email:</strong> {{ user_data.email }}</p>{% endif %}
+                            {% if user_data.phone %}<p><strong>Phone:</strong> {{ user_data.phone }}</p>{% endif %}
+                            {% if user_data.service %}<p><strong>Service:</strong> {{ user_data.service }}</p>{% endif %}
+                            {% if user_data.company %}<p><strong>Company:</strong> {{ user_data.company }}</p>{% endif %}
+                            {% if user_data.budget %}<p><strong>Budget:</strong> {{ user_data.budget }}</p>{% endif %}
+                            {% if user_data.timeline %}<p><strong>Timeline:</strong> {{ user_data.timeline }}</p>{% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <h6>Conversation</h6>
+                <div class="border rounded p-3" style="max-height: 400px; overflow-y: auto;">
+                    {% for message in messages %}
+                    <div class="d-flex mb-3 {% if message.message_type == 'user' %}justify-content-end{% endif %}">
+                        <div class="{% if message.message_type == 'user' %}bg-primary text-white{% else %}bg-light{% endif %} rounded p-3" style="max-width: 70%;">
+                            <div class="d-flex align-items-center mb-1">
+                                <span class="badge {% if message.message_type == 'user' %}bg-light text-primary{% else %}bg-secondary{% endif %} me-2">
+                                    {% if message.message_type == 'user' %}👤 User{% else %}🤖 Bot{% endif %}
+                                </span>
+                                <small class="text-muted">{{ message.timestamp|date:"H:i:s" }}</small>
+                            </div>
+                            <p class="mb-0">{{ message.content }}</p>
+                            {% if message.flow_state %}
+                            <small class="text-muted mt-1 d-block">State: {{ message.flow_state }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="text-center py-4">
+                        <i class="bx bx-message-rounded bx-2x text-muted mb-2"></i>
+                        <p class="text-muted">No messages in this conversation.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="bx bx-error bx-2x text-muted mb-2"></i>
+                    <p class="text-muted">Session not found.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-danger">Confirm Deletion</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning">
+                    <i class="bx bx-alert-circle me-2"></i>
+                    <strong>Warning:</strong> This action cannot be undone.
+                </div>
+                <p>Are you sure you want to delete this chat session?</p>
+                <div class="bg-light p-3 rounded">
+                    <p class="mb-1"><strong>Session ID:</strong> {{ session.session_id }}</p>
+                    <p class="mb-1"><strong>Messages:</strong> {{ session.messages.count }} messages</p>
+                    <p class="mb-0"><strong>Created:</strong> {{ session.created_at|date:"M d, Y H:i" }}</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-disabled="modal">Cancel</button>
+                <form method="post" action="{% url 'chat_session_delete' pk=session.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bx bx-trash me-1"></i> Delete Session
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block page_js %}
+{{ block.super }}
+<script>
+// Auto-scroll to bottom of chat
+document.addEventListener('DOMContentLoaded', function() {
+    const chatContainer = document.querySelector('.border.rounded.p-3');
+    if (chatContainer) {
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+    
+    // Handle modal events
+    const deleteModal = document.getElementById('deleteModal');
+    if (deleteModal) {
+        deleteModal.addEventListener('show.bs.modal', function () {
+            console.log('Delete modal opened for session: {{ session.session_id }}');
+        });
+    }
+});
+</script>
+{% endblock %}

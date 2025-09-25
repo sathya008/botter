@@ -874,3 +874,287 @@ class EmailTemplateDetailsView(CustomUpdateView):
         instance = self.model.objects.get(id=kwargs.get("pk"))
         context["data"] = instance
         return render(request, self.template_name, context)
+
+
+
+# ADD THESE IMPORTS AT THE TOP (if not already there)
+from django.db.models import Q
+from .models import ChatSession, ChatMessage, ChatUserData
+
+# ADD THESE API VIEWS (somewhere in your views.py after existing views)
+
+@api_view(['POST'])
+@permission_classes([])
+def start_chat_session(request):
+    """Start a new chat session and track conversation"""
+    try:
+        from user.models import Clients
+        client_obj = Clients.objects.filter(client_id=request.data.get("access_key")).first()
+        if not client_obj:
+            return JsonResponse({"msg": "Invalid access key", "success": False}, status=400)
+        
+        session_id = request.data.get("session_id")
+        user_ip = request.META.get('REMOTE_ADDR')
+        user_agent = request.META.get('HTTP_USER_AGENT', '')
+        
+        # Create or get session
+        session, created = ChatSession.objects.get_or_create(
+            session_id=session_id,
+            defaults={
+                'user_ip': user_ip,
+                'user_agent': user_agent,
+                'client': client_obj
+            }
+        )
+        
+        return JsonResponse({
+            "msg": "Session started" if created else "Session resumed",
+            "session_id": session.session_id,
+            "success": True
+        }, status=200)
+        
+    except Exception as e:
+        return JsonResponse({"msg": str(e), "success": False}, status=400)
+
+@api_view(['POST'])
+@permission_classes([])
+def track_chat_message(request):
+    """Track individual chat messages"""
+    try:
+        session_id = request.data.get("session_id")
+        message_type = request.data.get("message_type")
+        content = request.data.get("content")
+        flow_state = request.data.get("flow_state")
+        
+        session = ChatSession.objects.get(session_id=session_id)
+        message = ChatMessage.objects.create(
+            session=session,
+            message_type=message_type,
+            content=content,
+            flow_state=flow_state
+        )
+        
+        return JsonResponse({"msg": "Message tracked", "success": True}, status=200)
+        
+    except ChatSession.DoesNotExist:
+        return JsonResponse({"msg": "Session not found", "success": False}, status=404)
+    except Exception as e:
+        return JsonResponse({"msg": str(e), "success": False}, status=400)
+
+@api_view(['POST'])
+@permission_classes([])
+def update_chat_user_data(request):
+    """Update user data collected during chat"""
+    try:
+        session_id = request.data.get("session_id")
+        user_data = request.data.get("user_data", {})
+        
+        session = ChatSession.objects.get(session_id=session_id)
+        user_data_obj, created = ChatUserData.objects.get_or_create(session=session)
+        
+        # Update fields
+        for key, value in user_data.items():
+            if hasattr(user_data_obj, key) and value:
+                setattr(user_data_obj, key, value)
+        user_data_obj.save()
+        
+        return JsonResponse({"msg": "User data updated", "success": True}, status=200)
+        
+    except ChatSession.DoesNotExist:
+        return JsonResponse({"msg": "Session not found", "success": False}, status=404)
+    except Exception as e:
+        return JsonResponse({"msg": str(e), "success": False}, status=400)
+
+# ADD THESE ADMIN VIEWS
+@login_required
+def chat_sessions_list(request):
+    """Custom admin view for chat sessions"""
+    context = {}
+    template_layout = TemplateLayout()
+    context = template_layout.init(context)
+    context["menu"] = "chat_sessions"
+    
+    # Get search query
+    search_query = request.GET.get('search', '')
+    if search_query:
+        sessions = ChatSession.objects.filter(
+            Q(session_id__icontains=search_query) |
+            Q(user_ip__icontains=search_query) |
+            Q(user_agent__icontains=search_query)
+        ).order_by('-created_at')
+    else:
+        sessions = ChatSession.objects.all().order_by('-created_at')
+    
+    # Pagination
+    paginator = Paginator(sessions, 20)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    
+    context["sessions"] = page_obj
+    context["search_query"] = search_query
+    
+    return render(request, 'chat_sessions/list.html', context)
+
+@login_required
+def chat_session_detail(request, pk):
+    """Custom admin view for session details"""
+    context = {}
+    template_layout = TemplateLayout()
+    context = template_layout.init(context)
+    context["menu"] = "chat_sessions"
+    
+    try:
+        session = ChatSession.objects.get(id=pk)
+        context["session"] = session
+        context["messages"] = session.messages.all()
+        context["user_data"] = getattr(session, 'user_data', None)
+    except ChatSession.DoesNotExist:
+        return redirect('chat_sessions_list')
+    
+    return render(request, 'chat_sessions/detail.html', context)
+
+@login_required
+def chat_session_delete(request, pk):
+    """Delete chat session"""
+    if request.method == 'POST':
+        try:
+            session = ChatSession.objects.get(id=pk)
+            session.delete()
+        except ChatSession.DoesNotExist:
+            pass
+    return redirect('chat_sessions_list')
+
+# ========== CHATBOT VIEWS ==========
+from django.core.paginator import Paginator
+from django.db.models import Q
+
+@login_required
+def chat_sessions_list(request):
+    """Custom admin view for chat sessions"""
+    context = {}
+    # Use your existing template layout
+    template_layout = TemplateLayout()
+    context = template_layout.init(context)
+    context["menu"] = "chat_sessions"
+    
+    # Get search query
+    search_query = request.GET.get('search', '')
+    if search_query:
+        sessions = ChatSession.objects.filter(
+            Q(session_id__icontains=search_query) |
+            Q(user_ip__icontains=search_query)
+        ).order_by('-created_at')
+    else:
+        sessions = ChatSession.objects.all().order_by('-created_at')
+    
+    # Pagination
+    paginator = Paginator(sessions, 20)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    
+    context["sessions"] = page_obj
+    context["search_query"] = search_query
+    
+    return render(request, 'chat_sessions/list.html', context)
+
+@login_required
+def chat_session_detail(request, pk):
+    """Custom admin view for session details"""
+    context = {}
+    template_layout = TemplateLayout()
+    context = template_layout.init(context)
+    context["menu"] = "chat_sessions"
+    
+    try:
+        session = ChatSession.objects.get(id=pk)
+        context["session"] = session
+        context["messages"] = session.messages.all()
+        context["user_data"] = getattr(session, 'user_data', None)
+    except ChatSession.DoesNotExist:
+        return redirect('chat_sessions_list')
+    
+    return render(request, 'chat_sessions/detail.html', context)
+
+@login_required
+def chat_session_delete(request, pk):
+    """Delete chat session"""
+    if request.method == 'POST':
+        try:
+            session = ChatSession.objects.get(id=pk)
+            session_name = session.session_id
+            session.delete()
+            # Optional: Add success message
+            from django.contrib import messages
+            messages.success(request, f'Session "{session_name}" deleted successfully.')
+        except ChatSession.DoesNotExist:
+            from django.contrib import messages
+            messages.error(request, 'Session not found.')
+    
+    return redirect('chat_sessions_list')
+
+# API functions for chatbot
+@api_view(['POST'])
+@permission_classes([])
+def start_chat_session(request):
+    try:
+        from user.models import Clients
+        client_obj = Clients.objects.filter(client_id=request.data.get("access_key")).first()
+        if not client_obj:
+            return JsonResponse({"msg": "Invalid access key", "success": False}, status=400)
+        
+        session_id = request.data.get("session_id")
+        session, created = ChatSession.objects.get_or_create(
+            session_id=session_id,
+            defaults={
+                'user_ip': request.META.get('REMOTE_ADDR'),
+                'user_agent': request.META.get('HTTP_USER_AGENT', ''),
+                'client': client_obj
+            }
+        )
+        
+        return JsonResponse({"msg": "Session started", "success": True}, status=200)
+    except Exception as e:
+        return JsonResponse({"msg": str(e), "success": False}, status=400)
+
+@api_view(['POST'])
+@permission_classes([])
+def track_chat_message(request):
+    try:
+        session_id = request.data.get("session_id")
+        session = ChatSession.objects.get(session_id=session_id)
+        ChatMessage.objects.create(
+            session=session,
+            message_type=request.data.get("message_type"),
+            content=request.data.get("content"),
+            flow_state=request.data.get("flow_state")
+        )
+        return JsonResponse({"msg": "Message tracked", "success": True}, status=200)
+    except Exception as e:
+        return JsonResponse({"msg": str(e), "success": False}, status=400)
+
+@api_view(['POST'])
+@permission_classes([])
+def update_chat_user_data(request):
+    try:
+        session_id = request.data.get("session_id")
+        session = ChatSession.objects.get(session_id=session_id)
+        user_data = request.data.get("user_data", {})
+        
+        user_data_obj, created = ChatUserData.objects.get_or_create(session=session)
+        for key, value in user_data.items():
+            if hasattr(user_data_obj, key) and value:
+                setattr(user_data_obj, key, value)
+        user_data_obj.save()
+        
+        return JsonResponse({"msg": "User data updated", "success": True}, status=200)
+    except Exception as e:
+        return JsonResponse({"msg": str(e), "success": False}, status=400)
+    
+
+{
+    'name': 'Chat Sessions',
+    'url': 'chat_sessions_list',
+    'icon': 'bx bx-chat',
+    'menu': 'reports'
+}
+

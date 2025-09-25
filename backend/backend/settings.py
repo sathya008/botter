@@ -168,8 +168,9 @@ REST_FRAMEWORK = {
 
 CORS_ORIGIN_WHITELIST = [
     'http://localhost:8080', 'https://www.thebot.agency', 'https://www.botdigitalsolutions.com',
-    'https://admin.thebot.agency', 'http://localhost:3000', 'https://www.usedcars24x7.com', 'https://www.wincityinfraworks.com'
+    'https://admin.thebot.agency','https://17d46f76d647.ngrok-free.app','https://www.evangelingladin.com', 'http://localhost:3000', 'https://www.usedcars24x7.com','https://bot-chatbot-3irl.vercel.app','http://localhost:3001', "http://127.0.0.1:3000","http://127.0.0.1:8000",'https://www.wincityinfraworks.com'
 ]
+
 
 CSRF_TRUSTED_ORIGINS = ['http://*', 'https://*']
 

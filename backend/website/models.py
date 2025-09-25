@@ -298,3 +298,49 @@ class EmailAccounts(models.Model):
     class Meta:
         db_table = "email_account"
         verbose_name_plural = "Email Accounts"
+
+
+
+# ADD TO website/models.py
+class ChatSession(models.Model):
+    session_id = models.CharField(max_length=255, unique=True)
+    user_ip = models.GenericIPAddressField(null=True, blank=True)
+    user_agent = models.TextField(null=True, blank=True)
+    client = models.ForeignKey('user.Clients', on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    
+    class Meta:
+        ordering = ['-created_at']
+
+class ChatMessage(models.Model):
+    MESSAGE_TYPES = (
+        ('user', 'User Message'),
+        ('bot', 'Bot Response'),
+    )
+    
+    session = models.ForeignKey(ChatSession, on_delete=models.CASCADE, related_name='messages')
+    message_type = models.CharField(max_length=10, choices=MESSAGE_TYPES)
+    content = models.TextField()
+    flow_state = models.CharField(max_length=100, null=True, blank=True)
+    timestamp = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        ordering = ['timestamp']
+
+class ChatUserData(models.Model):
+    session = models.OneToOneField(ChatSession, on_delete=models.CASCADE, related_name='user_data')
+    service = models.CharField(max_length=255, null=True, blank=True)
+    phone = models.CharField(max_length=20, null=True, blank=True)
+    email = models.EmailField(null=True, blank=True)
+    company = models.CharField(max_length=255, null=True, blank=True)
+    skills = models.TextField(null=True, blank=True)
+    timeline = models.CharField(max_length=100, null=True, blank=True)
+    budget = models.CharField(max_length=100, null=True, blank=True)
+    website_type = models.CharField(max_length=100, null=True, blank=True)
+    seo_type = models.CharField(max_length=100, null=True, blank=True)
+    job_type = models.CharField(max_length=100, null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        ordering = ['-created_at']

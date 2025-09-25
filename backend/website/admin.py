@@ -55,3 +55,18 @@ admin.site.register(EmailList)
 admin.site.register(UnSubscribeEmailList)
 admin.site.register(EmailCampaignFiles)
 admin.site.register(EmailAccounts)
+
+
+# ADD TO website/admin.py
+@admin.register(ChatSession)
+class ChatSessionAdmin(admin.ModelAdmin):
+    list_display = ['session_id', 'client', 'user_ip', 'created_at']
+    list_filter = ['client', 'created_at']
+
+@admin.register(ChatMessage)
+class ChatMessageAdmin(admin.ModelAdmin):
+    list_display = ['session', 'message_type', 'content', 'timestamp']
+
+@admin.register(ChatUserData)
+class ChatUserDataAdmin(admin.ModelAdmin):
+    list_display = ['session', 'email', 'phone', 'service']
