@@ -58,7 +58,7 @@ class Blogs(models.Model):
     description = models.TextField()
     content = models.TextField()
     type = models.CharField(max_length=200, choices=(("Blog", "Blog"), ("CaseStudy", "CaseStudy")), default="Blog")
-    status = models.BooleanField(default=False)
+    status = models.BooleanField(default=False)  # This should be False by default
     slug = models.CharField(max_length=200, null=True, blank=True)
     author = models.ForeignKey("user.User", on_delete=models.CASCADE)
     date = models.DateTimeField()
@@ -72,7 +72,9 @@ class Blogs(models.Model):
         db_table = "blog"
         verbose_name_plural = "Blogs"
 
-
+    def __str__(self):
+        return self.title
+        
 @receiver(pre_delete, sender=Blogs, dispatch_uid='blog_file_delete')
 def blog_file_deletion(sender, instance, using, **kwargs):
     if instance.image:
@@ -344,3 +346,4 @@ class ChatUserData(models.Model):
     
     class Meta:
         ordering = ['-created_at']
+        

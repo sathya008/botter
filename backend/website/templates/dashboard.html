@@ -42,6 +42,32 @@
       </div>
     </div>
   </div>
+
+  <!-- Chatbot Sessions Section -->
+<div class="col-md-4">
+  <a href="{% url 'chat_sessions_list' %}" class="text-decoration-none">
+    <div class="card hover-shadow">
+      <div class="card-body text-center">
+        <h3>{{ sessions_count }}</h3>
+        <p class="text-muted mb-0">Chatbot Sessions</p>
+      </div>
+    </div>
+  </a>
+</div>
+
+{% block extra_css %}
+<style>
+.hover-shadow {
+  transition: box-shadow 0.3s ease;
+}
+.hover-shadow:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  cursor: pointer;
+}
+</style>
+{% endblock %}
+
+
 {#  <div class="col-lg-4 col-md-4 order-1">#}
 {#    <div class="row">#}
 {#      <div class="col-lg-6 col-md-12 col-6 mb-6">#}

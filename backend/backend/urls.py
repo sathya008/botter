@@ -4,6 +4,7 @@ from django.urls import path, include
 from . import settings
 from django.conf.urls.static import static
 
+from website import views
 from website.views import (
     generate_lead, get_blog_list, get_blog_detail, dynamic_email_template, email_campaign_list,
     DashboardView, new_campaign, email_campaign_detail, campaign_lead_details, LeadListView, LeadDetailsView,
@@ -15,8 +16,6 @@ from website.views import (
     EmailTemplateDetailsView, EmailTemplateListView
 )
 from user.views import register_new_client, register_user_to_client
-
-
 
 urlpatterns = [
     path('', DashboardView.as_view(), name='index'),
@@ -58,6 +57,12 @@ urlpatterns = [
     path('email/templates', EmailTemplateListView.as_view(), name='email_template_list'),
     path('email/templates/create', EmailTemplateCreateView.as_view(), name='email_template_create'),
     path('email/templates/<int:pk>', EmailTemplateDetailsView.as_view(), name='email_template_details'),
+
+    # ✅ Chatbot Sessions Section
+    path('chat-sessions/', views.chat_sessions_list, name='chat_sessions_list'),
+    path('chat-sessions/<int:pk>/', views.chat_session_detail, name='chat_session_detail'),
+    path('chat-sessions/<int:pk>/delete/', views.chat_session_delete, name='chat_session_delete'),
+
     path("", include("user.urls")),
     path("", include("website.urls")),
     path("", include("erp.urls")),

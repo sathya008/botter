@@ -3,7 +3,7 @@
 {% load static %}
 {% load i18n %}
 
-{% block title %}Send Email{% endblock %}
+{% block title %}Create Blog{% endblock %}
 
 {% block vendor_css %}
     {{ block.super }}
@@ -20,130 +20,171 @@
     <script src="https://cdn.ckeditor.com/ckeditor5/40.2.0/super-build/ckeditor.js"></script>
 
     <script type="text/javascript">
+        let editor;
 
-        CKEDITOR.ClassicEditor.create(document.getElementById("content"), {
-            toolbar: {
-                items: [
-                    'heading', '|',
-                    'bold', 'italic', 'strikethrough', 'underline', 'code', 'subscript', 'superscript', 'removeFormat', '|',
-                    'bulletedList', 'numberedList', 'todoList', '|',
-                    'outdent', 'indent', '|',
-                    'undo', 'redo',
-                    '-',
-                    'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor', 'highlight', '|',
-                    'alignment', 'insertImage', 'toggleImageCaption', 'imageTextAlternative', 'ckboxImageEdit', '|',
-                    'link', 'blockQuote', 'insertTable', 'mediaEmbed', 'codeBlock', 'htmlEmbed', '|',
-                    'specialCharacters', 'horizontalLine', 'pageBreak', '|',
-                    'textPartLanguage', '|',
-                    'sourceEditing'
-                ],
-                shouldNotGroupWhenFull: true
-            },
-            list: {
-                properties: {
-                    styles: true,
-                    startIndex: true,
-                    reversed: true
-                }
-            },
-            heading: {
-                options: [
-                    {model: 'paragraph', title: 'Paragraph', class: 'ck-heading_paragraph'},
-                    {model: 'heading1', view: 'h1', title: 'Heading 1', class: 'ck-heading_heading1'},
-                    {model: 'heading2', view: 'h2', title: 'Heading 2', class: 'ck-heading_heading2'},
-                    {model: 'heading3', view: 'h3', title: 'Heading 3', class: 'ck-heading_heading3'},
-                    {model: 'heading4', view: 'h4', title: 'Heading 4', class: 'ck-heading_heading4'},
-                    {model: 'heading5', view: 'h5', title: 'Heading 5', class: 'ck-heading_heading5'},
-                    {model: 'heading6', view: 'h6', title: 'Heading 6', class: 'ck-heading_heading6'}
-                ]
-            },
-            placeholder: 'Welcome to CKEditor 5!',
-            fontFamily: {
-                options: [
-                    'default',
-                    'Arial, Helvetica, sans-serif',
-                    'Courier New, Courier, monospace',
-                    'Georgia, serif',
-                    'Lucida Sans Unicode, Lucida Grande, sans-serif',
-                    'Tahoma, Geneva, sans-serif',
-                    'Times New Roman, Times, serif',
-                    'Trebuchet MS, Helvetica, sans-serif',
-                    'Verdana, Geneva, sans-serif'
-                ],
-                supportAllValues: true
-            },
-            fontSize: {
-                options: [10, 12, 14, 'default', 18, 20, 22],
-                supportAllValues: true
-            },
-            htmlSupport: {
-                allow: [
-                    {
-                        name: /.*/,
-                        attributes: true,
-                        classes: true,
-                        styles: true
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize CKEditor
+            CKEDITOR.ClassicEditor.create(document.getElementById("content"), {
+                toolbar: {
+                    items: [
+                        'heading', '|',
+                        'bold', 'italic', 'strikethrough', 'underline', 'code', 'subscript', 'superscript', 'removeFormat', '|',
+                        'bulletedList', 'numberedList', 'todoList', '|',
+                        'outdent', 'indent', '|',
+                        'undo', 'redo',
+                        '-',
+                        'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor', 'highlight', '|',
+                        'alignment', 'insertImage', 'toggleImageCaption', 'imageTextAlternative', 'ckboxImageEdit', '|',
+                        'link', 'blockQuote', 'insertTable', 'mediaEmbed', 'codeBlock', 'htmlEmbed', '|',
+                        'specialCharacters', 'horizontalLine', 'pageBreak', '|',
+                        'textPartLanguage', '|',
+                        'sourceEditing'
+                    ],
+                    shouldNotGroupWhenFull: true
+                },
+                list: {
+                    properties: {
+                        styles: true,
+                        startIndex: true,
+                        reversed: true
                     }
-                ]
-            },
-            htmlEmbed: {
-                showPreviews: true
-            },
-            link: {
-                decorators: {
-                    addTargetToExternalLinks: true,
-                    defaultProtocol: 'https://',
-                    toggleDownloadable: {
-                        mode: 'manual',
-                        label: 'Downloadable',
-                        attributes: {
-                            download: 'file'
+                },
+                heading: {
+                    options: [
+                        {model: 'paragraph', title: 'Paragraph', class: 'ck-heading_paragraph'},
+                        {model: 'heading1', view: 'h1', title: 'Heading 1', class: 'ck-heading_heading1'},
+                        {model: 'heading2', view: 'h2', title: 'Heading 2', class: 'ck-heading_heading2'},
+                        {model: 'heading3', view: 'h3', title: 'Heading 3', class: 'ck-heading_heading3'},
+                        {model: 'heading4', view: 'h4', title: 'Heading 4', class: 'ck-heading_heading4'},
+                        {model: 'heading5', view: 'h5', title: 'Heading 5', class: 'ck-heading_heading5'},
+                        {model: 'heading6', view: 'h6', title: 'Heading 6', class: 'ck-heading_heading6'}
+                    ]
+                },
+                placeholder: 'Enter your content here...',
+                fontFamily: {
+                    options: [
+                        'default',
+                        'Arial, Helvetica, sans-serif',
+                        'Courier New, Courier, monospace',
+                        'Georgia, serif',
+                        'Lucida Sans Unicode, Lucida Grande, sans-serif',
+                        'Tahoma, Geneva, sans-serif',
+                        'Times New Roman, Times, serif',
+                        'Trebuchet MS, Helvetica, sans-serif',
+                        'Verdana, Geneva, sans-serif'
+                    ],
+                    supportAllValues: true
+                },
+                fontSize: {
+                    options: [10, 12, 14, 'default', 18, 20, 22],
+                    supportAllValues: true
+                },
+                htmlSupport: {
+                    allow: [
+                        {
+                            name: /.*/,
+                            attributes: true,
+                            classes: true,
+                            styles: true
+                        }
+                    ]
+                },
+                htmlEmbed: {
+                    showPreviews: true
+                },
+                link: {
+                    decorators: {
+                        addTargetToExternalLinks: true,
+                        defaultProtocol: 'https://',
+                        toggleDownloadable: {
+                            mode: 'manual',
+                            label: 'Downloadable',
+                            attributes: {
+                                download: 'file'
+                            }
                         }
                     }
-                }
-            },
-            mention: {
-                feeds: [
-                    {
-                        marker: '@',
-                        feed: [
-                            '@apple', '@bears', '@brownie', '@cake', '@cake', '@candy', '@canes', '@chocolate', '@cookie', '@cotton', '@cream',
-                            '@cupcake', '@danish', '@donut', '@dragée', '@fruitcake', '@gingerbread', '@gummi', '@ice', '@jelly-o',
-                            '@liquorice', '@macaroon', '@marzipan', '@oat', '@pie', '@plum', '@pudding', '@sesame', '@snaps', '@soufflé',
-                            '@sugar', '@sweet', '@topping', '@wafer'
-                        ],
-                        minimumCharacters: 1
-                    }
+                },
+                mention: {
+                    feeds: [
+                        {
+                            marker: '@',
+                            feed: [
+                                '@apple', '@bears', '@brownie', '@cake', '@cake', '@candy', '@canes', '@chocolate', '@cookie', '@cotton', '@cream',
+                                '@cupcake', '@danish', '@donut', '@dragée', '@fruitcake', '@gingerbread', '@gummi', '@ice', '@jelly-o',
+                                '@liquorice', '@macaroon', '@marzipan', '@oat', '@pie', '@plum', '@pudding', '@sesame', '@snaps', '@soufflé',
+                                '@sugar', '@sweet', '@topping', '@wafer'
+                            ],
+                            minimumCharacters: 1
+                        }
+                    ]
+                },
+                removePlugins: [
+                    'AIAssistant',
+                    'CKBox',
+                    'CKFinder',
+                    'EasyImage',
+                    'RealTimeCollaborativeComments',
+                    'RealTimeCollaborativeTrackChanges',
+                    'RealTimeCollaborativeRevisionHistory',
+                    'PresenceList',
+                    'Comments',
+                    'TrackChanges',
+                    'TrackChangesData',
+                    'RevisionHistory',
+                    'Pagination',
+                    'WProofreader',
+                    'MathType',
+                    'SlashCommand',
+                    'Template',
+                    'DocumentOutline',
+                    'FormatPainter',
+                    'TableOfContents',
+                    'PasteFromOfficeEnhanced'
                 ]
-            },
-            removePlugins: [
-                'AIAssistant',
-                'CKBox',
-                'CKFinder',
-                'EasyImage',
-                'RealTimeCollaborativeComments',
-                'RealTimeCollaborativeTrackChanges',
-                'RealTimeCollaborativeRevisionHistory',
-                'PresenceList',
-                'Comments',
-                'TrackChanges',
-                'TrackChangesData',
-                'RevisionHistory',
-                'Pagination',
-                'WProofreader',
-                'MathType',
-                'SlashCommand',
-                'Template',
-                'DocumentOutline',
-                'FormatPainter',
-                'TableOfContents',
-                'PasteFromOfficeEnhanced'
-            ]
+            }).then(editorInstance => {
+                editor = editorInstance;
+                
+                // Update the hidden textarea before form submission
+                const form = document.querySelector('form');
+                form.addEventListener('submit', function(e) {
+                    // Update the textarea with CKEditor content
+                    document.getElementById('content').value = editor.getData();
+                    
+                    // Validate required fields
+                    const requiredFields = form.querySelectorAll('[required]');
+                    let allValid = true;
+                    
+                    requiredFields.forEach(field => {
+                        if (!field.value.trim()) {
+                            allValid = false;
+                            field.style.borderColor = 'red';
+                        } else {
+                            field.style.borderColor = '';
+                        }
+                    });
+                    
+                    // Validate CKEditor content
+                    const content = editor.getData().trim();
+                    if (!content) {
+                        allValid = false;
+                        alert('Please enter content for the blog');
+                        return false;
+                    }
+                    
+                    if (!allValid) {
+                        e.preventDefault();
+                        alert('Please fill all required fields');
+                        return false;
+                    }
+                });
+            }).catch(error => {
+                console.error('CKEditor initialization error:', error);
+            });
         });
     </script>
     <script src="{% static 'dropzone.js' %}"></script>
     <script src="{% static 'forms-file-upload.js' %}"></script>
-
 {% endblock page_js %}
 
 {% block content %}
@@ -154,13 +195,24 @@
             </div>
         </div>
         <div class="card-body">
-            <form onsubmit="startLoad()" method="post" enctype="multipart/form-data">
+            {% if errors %}
+                <div class="alert alert-danger">
+                    <h6>Errors:</h6>
+                    <ul>
+                        {% for field, error_list in errors.items %}
+                            <li><strong>{{ field }}:</strong> {{ error_list.0 }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+            
+            <form onsubmit="startLoad()" method="post" enctype="multipart/form-data" id="blogForm">
                 {% csrf_token %}
                 <input type="hidden" value="{{ request.user.id }}" name="author">
                 <div class='row'>
                     <div class="col-md-12 py-2 d-flex align-items-center justify-content-between">
                         <div class="form-check mt-4">
-                            <input class="form-check-input" type="checkbox" name="status" value="" id="status" required>
+                            <input class="form-check-input" type="checkbox" name="status" value="true" id="status">
                             <label class="form-check-label" for="status">
                                 Active / Inactive
                             </label>
@@ -174,15 +226,20 @@
                             </select>
                         </div>
                         <div>
+                            <label for="time_to_read" class="form-label">Time to Read</label>
+                            <input type="text" class="form-control" id="time_to_read" 
+                                   name="time_to_read" value="20 min" required>
+                        </div>
+                        <div>
                             <label for="date-flatpickr-date" class="form-label">Date</label>
                             <input name="date" type="datetime-local" class="form-control" placeholder="YYYY-MM-DD"
                                    id="date-flatpickr-date" required>
                         </div>
                     </div>
                     <div class="col-md-12 py-2">
-                        <label for="title" class="form-label">Title</label>
+                        <label for="title" class="form-label">Title *</label>
                         <input type="text" class="form-control" id="title"
-                               placeholder="Please Enter Ttitle"
+                               placeholder="Please Enter Title"
                                name="title"
                                required
                         >
@@ -194,23 +251,18 @@
                                name="description"
                         >
                     </div>
-                    {#                    <div class="col-md-12 py-2">#}
-                    {#                        <label for="slug" class="form-label">Slug</label>#}
-                    {#                        <input type="text" class="form-control" id="slug"#}
-                    {#                               placeholder="Please Enter Slug"#}
-                    {#                               name="slug"#}
-                    {#                        >#}
-                    {#                    </div>#}
                     <div class="col-md-12 py-2">
-                        <label for="imageFile" class="form-label">Blog Image</label>
+                        <label for="imageFile" class="form-label">Blog Image *</label>
                         <input class="form-control" name="image" type="file" id="imageFile" required>
                     </div>
                     <div class="col-md-12 py-2">
-                        <label for="content" class="form-label">Content</label>
-                        <textarea id="content" name="content"></textarea>
+                        <label for="content" class="form-label">Content *</label>
+                        <textarea id="content" name="content" style="display: none;"></textarea>
+                        <div id="content-editor"></div>
+                        <small class="text-muted">Please enter content for your blog</small>
                     </div>
                     <div class="col-md-12 py-2">
-                        <label for="keywords" class="form-label">Keywords</label>
+                        <label for="keywords" class="form-label">Keywords *</label>
                         <textarea class="form-control" id="keywords"
                                   placeholder="Please Enter Keywords"
                                   name="keywords"
@@ -220,7 +272,7 @@
                         ></textarea>
                     </div>
                     <div class="col-md-12 py-2">
-                        <label for="tags" class="form-label">Tags</label>
+                        <label for="tags" class="form-label">Tags *</label>
                         <textarea class="form-control" id="tags"
                                   placeholder="Please Enter Tags"
                                   name="tags"

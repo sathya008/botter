@@ -94,7 +94,7 @@ export default function ChatbotEmbed() {
         </AnimatePresence>
 
         <iframe
-          src="https://bot-chatbot-3irl.vercel.app/"
+          src="https://bot-chatbot-785q.vercel.app/"
           style={{
             width: '100%',
             height: '100%',

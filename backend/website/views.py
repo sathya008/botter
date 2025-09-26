@@ -494,6 +494,31 @@ class EmailDetailsView(CustomUpdateView):
             context["fileUrl"] = instance.email_attachment.get(id=request.GET.get("attachment")).file.url
         return render(request, self.template_name, context)
 
+# In your api/views.py or website/views.py
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from .models import Blogs
+from .serializers import BlogSerializers
+
+class BlogListView(APIView):
+    def get(self, request):
+        # Check what query is being executed
+        print("=== API BLOG LIST ===")
+        
+        # Get ALL active blogs ordered by date (newest first)
+        blogs = Blogs.objects.filter(status=True).order_by('-date')
+        
+        # Debug: Print what we're returning
+        print(f"Returning {blogs.count()} blogs:")
+        for blog in blogs:
+            print(f" - {blog.title} | {blog.date} | {blog.status}")
+        
+        serializer = BlogSerializers(blogs, many=True)
+        return Response({
+            "results": serializer.data,
+            "count": blogs.count()
+        })
+
 
 class BlogsListView(CustomListView):
     order_by = ("-date",)
@@ -512,21 +537,97 @@ class BlogsCreateView(CustomCreateView):
     object = None
 
     def post(self, request, *args, **kwargs):
-        serializer = BlogsSerializers(data=request.POST)
+        # Debugging
+        print("=== DEBUGGING BLOG CREATE ===")
+        print("POST data:", dict(request.POST))
+        print("FILES:", dict(request.FILES))
+        print("Session client:", request.session.get("client"))
+        print("=== END DEBUGGING ===")
+        
         context = self.get_context_data(**kwargs)
-        if serializer.is_valid():
-            instance = serializer.save()
-            instance.client_id = request.session.get("client")[0]
-            instance.slug = re.sub(r'\W+', '-', instance.title).strip('-').lower()
-            instance.image.save(request.FILES.get("image").name, request.FILES.get("image"))
-            instance.save()
-            return redirect('blog_detail', pk=instance.id)
+        
+        # Create mutable copy of POST data
+        post_data = request.POST.copy()
+        
+        # FIX 1: Ensure status is properly set to True when checkbox is checked
+        if 'status' in post_data and post_data['status'] == 'true':
+            post_data['status'] = True
+            print("✅ Status set to: True (checkbox checked)")
         else:
-            context["errors"] = serializer.errors
-        print(serializer.errors, "serializer.errors")
+            post_data['status'] = False  # Default to False if checkbox not checked
+            print("❌ Status set to: False (checkbox not checked)")
+        
+        # FIX 2: Force status to True for all new blogs (temporarily for testing)
+        post_data['status'] = True
+        print("🔧 STATUS FORCED TO TRUE FOR TESTING")
+        
+        # Handle client assignment properly
+        client_data = request.session.get("client")
+        if client_data:
+            client_id = client_data[0] if isinstance(client_data, list) else client_data
+            post_data['client'] = client_id
+            print("Setting client to:", client_id)
+        
+        # Handle author assignment
+        if request.user.is_authenticated:
+            post_data['author'] = request.user.id
+            print("Setting author to:", request.user.id)
+        
+        # Fix time_to_read - set default if not provided
+        if 'time_to_read' not in post_data or not post_data['time_to_read']:
+            post_data['time_to_read'] = "20 min"
+        
+        # Generate slug if not provided
+        if not post_data.get('slug') and post_data.get('title'):
+            title = post_data['title']
+            slug = re.sub(r'[^\w\s-]', '', title).strip().lower()
+            slug = re.sub(r'[-\s]+', '-', slug)
+            post_data['slug'] = slug
+            print("Generated slug:", slug)
+        
+        # FIX 3: Handle image upload properly
+        try:
+            # Prepare data for serializer
+            serializer = BlogSerializers(data=post_data, context={'request': request})
+            
+            if serializer.is_valid():
+                try:
+                    # Save the instance with proper image handling
+                    instance = serializer.save()
+                    
+                    # FIX 4: Manual image handling if serializer doesn't handle it
+                    if request.FILES.get('image'):
+                        print("🖼️ Handling image upload...")
+                        instance.image = request.FILES['image']
+                        instance.save()
+                        print("✅ Image saved successfully")
+                    
+                    print("🎉 Blog saved successfully!")
+                    print(f"ID: {instance.id}")
+                    print(f"Title: {instance.title}")
+                    print(f"Status: {instance.status}")
+                    print(f"Slug: {instance.slug}")
+                    print(f"Image: {instance.image}")
+                    
+                    return redirect('blog_detail', pk=instance.id)
+                    
+                except Exception as e:
+                    context["errors"] = f"Error saving blog: {str(e)}"
+                    print(f"❌ Error saving blog: {e}")
+                    import traceback
+                    traceback.print_exc()
+            else:
+                context["errors"] = serializer.errors
+                print("❌ Serializer errors:", serializer.errors)
+                
+        except Exception as e:
+            context["errors"] = f"Error processing form: {str(e)}"
+            print(f"❌ Error processing form: {e}")
+            import traceback
+            traceback.print_exc()
+        
         return render(request, self.template_name, context)
-
-
+       
 class BlogsDetailsView(CustomUpdateView):
     model = Blogs
     menu = "blog"
@@ -542,28 +643,41 @@ class BlogsDetailsView(CustomUpdateView):
 
     def post(self, request, *args, **kwargs):
         try:
+            print("=== DEBUGGING BLOG UPDATE ===")
+            print("POST data:", dict(request.POST))
+            print("FILES:", dict(request.FILES))
+            print("=== END DEBUGGING ===")
+            
             instance = Blogs.objects.get(id=kwargs.get("pk"))
-
-            if not request.FILES.get("image"):
-                request.POST._mutable = True
-                del request.POST["image"]
-                request.POST._mutable = False
-
-            serializer = BlogsSerializers(data=request.POST, instance=instance)
             context = self.get_context_data(**kwargs)
+            
+            # Create mutable copy
+            post_data = request.POST.copy()
+            
+            # Fix checkbox value for status
+            if 'status' in post_data:
+                post_data['status'] = True
+            else:
+                post_data['status'] = False
+            
+            # Prepare data for serializer
+            serializer = BlogSerializers(instance=instance, data=post_data, context={'request': request}, partial=True)
+            
             if serializer.is_valid():
                 instance = serializer.save()
-                instance.slug = re.sub(r'\W+', '-', instance.title).strip('-').lower()
-                if request.FILES.get("image"):
-                    instance.image.save(request.FILES.get("image").name, request.FILES.get("image"))
-                instance.save()
+                print("Blog updated successfully")
                 return redirect('blog_detail', pk=instance.id)
             else:
                 context["errors"] = serializer.errors
-            return redirect('blog_detail', pk=instance.id)
+                context["data"] = instance
+                print("Update errors:", serializer.errors)
+                return render(request, self.template_name, context)
+                
         except Exception as e:
+            print(f"Error updating blog: {e}")
+            import traceback
+            traceback.print_exc()
             return redirect('blog_list')
-
 
 class BlogsDeleteView(CustomDeleteView):
     model = Blogs
@@ -580,14 +694,11 @@ class BlogsDeleteView(CustomDeleteView):
 
     def post(self, request, *args, **kwargs):
         try:
-
             instance = Blogs.objects.get(id=kwargs.get("pk"))
             instance.delete()
-
             return redirect('blog_list')
         except Exception as e:
             return redirect('blog_list')
-
 
 @login_required
 def export_lead_csv(request):
@@ -1158,3 +1269,10 @@ def update_chat_user_data(request):
     'menu': 'reports'
 }
 
+
+def dashboard(request):
+    sessions_count = ChatSession.objects.count()
+    context = {
+        "sessions_count": sessions_count,
+    }
+    return render(request, "dashboard.html", context)

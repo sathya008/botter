@@ -1,7 +1,10 @@
 import Footer from "@/components/Footer";
-import ContactUs from "@/components/ContactUs";
+
+const { default: ContactUs } = require("@/components/ContactUs");
 
 export async function generateMetadata({ params, searchParams }, parent) {
+  const id = params.id;
+  // const product = await fetchPosts();
   return {
     title: "Contact Us | The Bot Agency",
     description:
@@ -11,21 +14,7 @@ export async function generateMetadata({ params, searchParams }, parent) {
 }
 
 const ContactUsPage = () => {
-  return (
-    <div className="contact-page-wrapper">
-      {/* Full Page Animated Gradient Background */}
-      <div className="bg-animated-fullpage"></div>
-
-      {/* Page Content */}
-      <div className="animated-bg">
-        {/* Contact Form Component */}
-        <ContactUs />
-
-        {/* Footer */}
-        <Footer />
-      </div>
-    </div>
-  );
+  return <div></div>;
 };
 
 export default ContactUsPage;

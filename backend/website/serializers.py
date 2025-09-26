@@ -23,13 +23,28 @@ class EmailListSerializers(serializers.ModelSerializer):
 class BlogSerializers(serializers.ModelSerializer):
     class Meta:
         model = Blogs
-        fields = ("title", "slug", "image", "description", "date", "time_to_read", "keywords")
-
+        fields = "__all__"
+    
+    # Ensure image field is properly handled
+    def create(self, validated_data):
+        # Get the uploaded file from context
+        request = self.context.get('request')
+        if request and hasattr(request, 'FILES'):
+            validated_data['image'] = request.FILES.get('image')
+        
+        return super().create(validated_data)
+    
+    def update(self, instance, validated_data):
+        request = self.context.get('request')
+        if request and hasattr(request, 'FILES') and request.FILES.get('image'):
+            validated_data['image'] = request.FILES.get('image')
+        
+        return super().update(instance, validated_data)
 
 class BlogDetailSerializers(serializers.ModelSerializer):
     class Meta:
         model = Blogs
-        fields = ("title", "slug", "image", "description", "content", "date", "time_to_read", "keywords")
+        fields = "__all__"
 
 
 class LoadLogsSerializers(serializers.ModelSerializer):
